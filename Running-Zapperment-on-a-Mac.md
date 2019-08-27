@@ -7,7 +7,7 @@ Make sure you have the following installed on your Mac:
 * [SoundFlower](https://soundflower.en.softonic.com/mac) at least version 2.0.b2
 * [Propellerheads Reason](https://www.propellerheads.com/reason) at least version 10.0.0
 * [Git](https://git-scm.com) source code manager at least version 2.22.0
-* [FFmpeg](https://ffmpeg.zeranoe.com/builds/) at least version 4.2
+* [FFmpeg](https://ffmpeg.zeranoe.com/builds/) at least version 4.2 (the command `ffmpeg` needs to be available on the command line) 
 
 # Installation
 
