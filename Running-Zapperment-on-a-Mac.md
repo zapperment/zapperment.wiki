@@ -10,12 +10,16 @@ Make sure you have the following installed on your Mac:
 
 # Installation
 
+## MacOS
+
+In the MacOS system settings, go to the sound settings and select “Soundflower (2ch)” as input device.
+
 ## Reason
 
 In Reason, load the file [brief-erasure-failure.reason](https://github.com/pahund/zapperment/blob/master/assets/brief-erasure-failure.reason) from the `assets` 
 folder of your local Git repository copy.
 
-In the audio settings menu, select the audio device _Soundflower (2ch)_.
+In the audio settings menu, select the audio output device “Soundflower (2ch)”.
 
 On Reason's transport bar at the bottom of the window, select sync mode _MIDI-Clock_.
 
