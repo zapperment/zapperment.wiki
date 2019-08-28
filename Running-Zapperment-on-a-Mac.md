@@ -1,3 +1,5 @@
+This page explains how to run the first prototype of Zapperment (version 0.0.2) on a MacOS computer.
+
 # Prerequisites
 
 Make sure you have the following installed on your Mac:
@@ -15,6 +17,12 @@ Make sure you have the following installed on your Mac:
 
 In the MacOS system settings, go to the sound settings and select “Soundflower (2ch)” as input device.
 
+## MongoDB
+
+In the assets folder of this repository, there is a [data dump in JSON format](https://github.com/pahund/zapperment/blob/master/assets/zapperment-dump-2019-05-07.json) that Zapperment can use to re-train its machine learning model when the backend server is started.
+
+Create a new database named `zapperment` with a collection `loops` and import the data from the JSON file into that collection.
+
 ## Reason
 
 In Reason, load the file [brief-erasure-failure.reason](https://github.com/pahund/zapperment/blob/master/assets/brief-erasure-failure.reason) from the `assets` 
@@ -29,7 +37,9 @@ On Reason's transport bar at the bottom of the window, select sync mode _MIDI-Cl
 Clone the master branch of this GitHub repository to your local machine:
 
 ```
-git clone git@github.com:pahund/zapperment.git && cd zapperment
+git clone git@github.com:pahund/zapperment.git
+cd zapperment
+git checkout v0.0.2
 ```
 
 Install npm package dependencies with Yarn:
