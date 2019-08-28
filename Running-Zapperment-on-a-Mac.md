@@ -37,19 +37,20 @@ Install npm package dependencies with Yarn:
 yarn
 ```
 
-Build the frontend part of the application:
+# Running the servers
 
-```
-cd packages/frontend
-yarn build
-cd ../..
-```
-
-# Running the server
-
-Run the backend (web server) of the application:
+Run the backend server of the application:
 
 ```
 cd packages/backend
 yarn start
 ```
+
+Leave it running – in another tab, run the frontend server:
+
+```
+cd packages/frontend
+yarn start
+```
+
+The Zapperment web page should open in your browser automatically, if it doesn't, go to this URL: http://localhost:3000
