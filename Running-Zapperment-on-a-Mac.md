@@ -41,6 +41,8 @@ yarn build
 cd ../..
 ```
 
+# Running the server
+
 Run the backend (web server) of the application:
 
 ```
