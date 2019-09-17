@@ -9,10 +9,10 @@ Make sure you have the following installed on your Mac:
 
 * [Node.js](https://nodejs.org/) must be at least version 11.17.0
 * [Yarn](https://yarnpkg.com/) package manager at least version 1.17.0
-* [SoundFlower](https://soundflower.en.softonic.com/mac) at least version 2.0.b2
-* [Propellerheads Reason](https://www.propellerheads.com/reason) at least version 10.0.0
-* [Git](https://git-scm.com) source code manager at least version 2.22.0
-* [MongoDB](https://www.mongodb.com) at least version 3.4.0
+* [SoundFlower](https://soundflower.en.softonic.com/mac) (allows different applications to access your soundcard) at least version 2.0.b2
+* [Propellerhead Reason](https://www.reasonstudios.com) (digital audio workstation for music production) at least version 10.0.0
+* [Git](https://git-scm.com) (source code manager) at least version 2.22.0
+* [MongoDB](https://www.mongodb.com) (database) at least version 3.4.0
 * [FFmpeg](https://ffmpeg.org) (cross-platform solution to stream audio) at least version 4.1.0
 * [Icecast](https://icecast.org) (free server software for streaming multimedia) at least version 2.4.0
 
@@ -55,20 +55,31 @@ yarn
 
 ## Icecast
 
+* In the `zapperment` root directory, copy the file [icecast.xml.example](icecast.xml.example) to a new file `icecast.xml`
+* Edit `icecast.xml`, replace all occurences of `CHANGEME_MY_SECRET_PASSWORD` to appropriate passwords, should be different each time 
+
 # Running the servers
 
+Start Icecast, specifying the `icecast.xml` config file you have set up:
 
+```
+icecast -c icecast.xml
+```
 
-Start the FFmpeg stream from the Soundflower input device to the Icecast server 
+Leave it running, in another console, start the FFmpeg stream from the Soundflower input device to the Icecast server, prepending the `source-password` you have specified in your `icecast.xml` config file:
 
-Run the backend server of the application:
+```
+password=secret666 ./stream.sh
+```
+
+Leave it running, in another console, run the backend server of the application:
 
 ```
 cd packages/backend
 yarn start
 ```
 
-Leave it running – in another tab, run the frontend server:
+Leave it running – in another console, run the frontend server:
 
 ```
 cd packages/frontend
