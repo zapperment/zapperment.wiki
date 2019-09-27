@@ -7,7 +7,7 @@ This includes the following versions:
 
 Make sure you have the following installed on your Mac:
 
-* [Node.js](https://nodejs.org/) must be at least version 11.17.0
+* [Node.js](https://nodejs.org/) must be at least version 12.11.0
 * [Yarn](https://yarnpkg.com/) package manager at least version 1.17.0
 * [SoundFlower](https://soundflower.en.softonic.com/mac) (allows different applications to access your soundcard) at least version 2.0.b2
 * [Propellerhead Reason](https://www.reasonstudios.com) (digital audio workstation for music production) at least version 10.0.0
