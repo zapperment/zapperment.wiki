@@ -2,6 +2,8 @@ This page explains how to run the first prototype of Zapperment on a MacOS compu
 
 This includes the following versions:
 * [0.0.7](https://github.com/technology-ebay-de/zapperment/releases/tag/v0.0.7)
+* [0.0.8](https://github.com/technology-ebay-de/zapperment/releases/tag/v0.0.8)
+* [0.0.9](https://github.com/technology-ebay-de/zapperment/releases/tag/v0.0.9)
 
 # Prerequisites
 
