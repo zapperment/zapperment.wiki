@@ -39,12 +39,12 @@ On Reason's transport bar at the bottom of the window, select sync mode _MIDI-Cl
 
 ## Command line
 
-Clone this GitHub repository to your local machine and check out version `v0.0.7` (or later):
+Clone this GitHub repository to your local machine and check out version `v0.0.10` (or later):
 
 ```
 git clone git@github.com:pahund/zapperment.git
 cd zapperment
-git checkout v0.0.7
+git checkout v0.0.10
 ```
 
 Install npm package dependencies with Yarn:
@@ -59,7 +59,7 @@ Both the frontend and backend servers are configured through environment variabl
 
 These files are not included in the Git repository and need to be created manually.
 
-The easiest way to do this is to copy the files `.env.example`, which **are** included in the Git repository and adjust them to your needs. 
+The easiest way to do this is to copy the files `.env.example`, which **are** included in the Git repository, and adjust them to your needs. 
 
 What configuration options are available is explained in comments in the `.env.example` files.
 
