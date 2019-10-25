@@ -24,7 +24,7 @@ In the MacOS system settings, go to the sound settings and select “Soundflower
 
 ## MongoDB
 
-In the assets folder of this repository, there is a [data dump in JSON format](https://github.com/pahund/zapperment/blob/master/assets/zapperment-dump-2019-05-07.json) that Zapperment can use to re-train its machine learning model when the backend server is started.
+In the assets folder of this repository, there is a [data dump in JSON format](https://github.com/technology-ebay-de/zapperment/blob/master/assets/zapperment-dump-bef-2019-10-25.json) that Zapperment can use to train its neural network when the backend server is started.
 
 Create a new database named `zapperment` with a collection `loops` and import the data from the JSON file into that collection.
 
