@@ -1,20 +1,45 @@
 This document explains how to define a Zapperment track.
 
+The Zapperment track definition explains to Zapperment what the Reason track
+that is playing sounds like and how Zapperment can take control of the sound.
+
+Track definition is done through files in
+[JSON format](https://en.wikipedia.org/wiki/JSON) (JavaScript object notation).
+
+To get an idea what the track definition files and the accompanying Reason files
+look like, take a look at the
+[tracks](https://github.com/technology-ebay-de/zapperment/tree/master/tracks)
+directory, which contains several examples.
+
+# Basic Structure
+
+The basic structure of a Zapperment track definition looks like this:
+
+```json
+{
+  "[meta](#meta)": { … },
+
+}
+```
+
+## meta
+
+### meta.name
+
+### meta.description
+
+### meta.author
+
+### meta.copyright
+
+### meta.license
+
 ## tempo
 
 The tempo at which this Zapperment track is playing.
 
 - Type: number
 - Default: `120`
-- Controllable: yes
-
-## beatsPerBar
-
-Number of beats per musical measure. In 99% of all cases, you'll want to use the
-default 4, which defines common four-four time.
-
-- Type: number (integers only, not zero)
-- Default: `4`
 - Controllable: yes
 
 ## barsPerLoop
@@ -24,7 +49,17 @@ you'll want to use multiples of 4 for this, e.g. 4, 8, 16 or 32.
 
 - Type: number (integers only, not zero)
 - Default: `4`
-- Controllable: yes
+- Controllable: yes – while it is not recommended to let Zapperment control
+  this, it may make for interesting experiments
+
+## beatsPerBar
+
+Number of beats per musical measure. In 99.99% of all cases, you'll want to use the
+default 4, which defines common four-four time.
+
+- Type: number (integers only, not zero)
+- Default: `4`
+- Controllable: no
 
 ## channels
 
@@ -41,10 +76,12 @@ to create a musical mix. You might have, for example, a channel setup like this:
 At the most basic level, you can configure which channels are playing, for
 example: “Let's just have the bass and drums playing.”
 
-In Reason, you should set up one Combinator device for each channel, which can contain as many instruments,
-effects or players as you like. The devices in the combinator can be connected to as many mixer channels
-as you like. The mixer is irrelevant to Zapperment – control of Zapperment over the channels is exacted 
-exclusively over the Combinators controls (in most cases, the rotary knobs and buttons)
+In Reason, you should set up one Combinator device for each channel, which can
+contain as many instruments, effects or players as you like. The devices in the
+combinator can be connected to as many mixer channels as you like. The mixer is
+irrelevant to Zapperment – control of Zapperment over the channels is exacted
+exclusively over the Combinators controls (in most cases, the rotary knobs and
+buttons)
 
 In our basic example, the Reason rack would look like this:
 
@@ -86,8 +123,8 @@ JSON config relates to which parts in Reason more quickly.
 - Controllable: no
 
 **Tip:** You can use any value you like, since this is just for reference and is
-ignored by Zapperment, _however_, it makes sense to stick to the 32
-“Reason colors”, which are:
+ignored by Zapperment, _however_, it makes sense to stick to the 32 “Reason
+colors”, which are:
 
 1. Burgundy
 1. Red
@@ -124,10 +161,11 @@ ignored by Zapperment, _however_, it makes sense to stick to the 32
 
 ### channels.midi
 
-This part of the track configuration determines how Zapperment connects to reason through MIDI.
+This part of the track configuration determines how Zapperment connects to
+reason through MIDI.
 
-The settings for bus and channel correspond to the configuration in Reason in the “Advanced MIDI Device” in the
-Reason rack.
+The settings for bus and channel correspond to the configuration in Reason in
+the “Advanced MIDI Device” in the Reason rack.
 
 ### channels.midi.channel
 
@@ -141,10 +179,11 @@ The MIDI channel over which Zapperment controls this channel – 1 to 16.
 
 The MIDI bus over which Zapperment controls this channel – A to D.
 
-You only need to bother with this if you want to set up a Zapperment track that has more than 16 channels,
-otherwise the default setting `"A"` is sufficient.
+You only need to bother with this if you want to set up a Zapperment track that
+has more than 16 channels, otherwise the default setting `"A"` is sufficient.
 
-By using multiple buses, you can create tracks with up to 64 channels (4 MIDI buses x 16 MIDI channels).
+By using multiple buses, you can create tracks with up to 64 channels (4 MIDI
+buses x 16 MIDI channels).
 
 - Type: string (valid values are `"A"`, `"B"`, `"C"` or `"D"`)
 - Default: `"A"`
@@ -160,6 +199,9 @@ you use for configuration.
 Determines whether or not a channel is playing – if its sound output can be
 heard.
 
+This is the most important way for Zapperment to control the mix of your Reason
+track, so in most cases, you want to make this a controllable element.
+
 - Type: boolean
 - Default: `false`
 - Controllable: yes – **recommended**
@@ -169,15 +211,15 @@ heard.
 | `true`  | The channel is playing, its sound output can be heard        |
 | `false` | The channel is not playing, its sound output cannot be heard |
 
-For our basic example, where only the bass and drums are playing, this would mean the
-[playing](#channelselementsplaying) element is set like this:
+For our basic example, where only the bass and drums are playing, this would
+mean the [playing](#channelselementsplaying) element is set like this:
 
 | Channel | `channels.elements.playing` |
-| ------- | ------------------------- |
-| 1       | `false`                   |
-| 2       | `false`                   |
-| 3       | `true`                    |
-| 4       | `true`                    |
+| ------- | --------------------------- |
+| 1       | `false`                     |
+| 2       | `false`                     |
+| 3       | `true`                      |
+| 4       | `true`                      |
 
 The resulting track definition JSON file:
 
@@ -232,11 +274,12 @@ The resulting track definition JSON file:
 }
 ```
 
-Note that while this is a valid track definition, it will produce extremely boring results – you will only ever
-hear the drums and bass channels, because the `playing` elements are set to fixed values.
+Note that while this is a valid track definition, it will produce extremely
+boring results – you will only ever hear the drums and bass channels, because
+the `playing` elements are set to fixed values.
 
-Things become more interesting if you let zapperment control which channels are playing. You do this by defining
-the `playing` element as a controlled element:
+Things become more interesting if you let zapperment control which channels are
+playing. You do this by defining the `playing` element as a controlled element:
 
 ```json
 {
@@ -309,20 +352,41 @@ the `playing` element as a controlled element:
 }
 ```
 
-With this track configuration, for every loop iteration, Zapperment will create a different combination of the 
-four channels by deciding for each channel's combinator device whether to turn button 1 on or off.
+With this track configuration, for every loop iteration, Zapperment will create
+a different combination of the four channels by deciding for each channel's
+combinator device whether to turn button 1 on or off.
 
 ### channels.elements.pitch
 
 The pitch range of the music this channel is playing, specified by `min` and
 `max`.
 
+To find out the best values for this element, look at the sequencer track that
+is playing playing the channel and find the highest and lowest notes.
+
+If your channel is playing something that does not have a musical pitch in the
+traditional sense, just omit this element. Its `min` and `max` settings will
+then default to `null`.
+
+This makes sense for channel content like drums, percussion, sound effects or
+noise.
+
+This element is mainly used to describe to Zapperment what the channel sounds
+like, so in most cases, you won't have to make this a controllable element.
+
+That being said, there are scenarios where it _does_ make sense, for example:
+
+- You have a rotary knob that switches sequencer or arpeggiator patterns,
+  changing the notes being played
+- You have knobs that add additional voice being played, for example a bass line
+
 #### channels.elements.pitch.min
 
 The lowest musical note this channel is playing.
 
-- Type: string or `null`
+- Type: string or `null` (see table below for valid values)
 - Default: `null`
+- Controllable: yes
 
 | Value    | Description                                                                                      |
 | -------- | ------------------------------------------------------------------------------------------------ |
@@ -377,3 +441,4 @@ The highest musical note this channel is playing.
 - Type: string
 - Values table: see [channels.elements.pitch.min](#channelselementspitchmin)
   above
+- Controllable: yes
