@@ -362,6 +362,12 @@ Use one of the 32 “Reason colors”, by using these strings:
 1. `"Graphite"`
 1. `"Bright grey"`
 
+##### Tip
+
+If you want to colorize not only the mixer channels of your Reason track, but
+also the Combinators that play your Zapperment channels,
+[you can download custom Combinator skins for each color for free](https://drive.google.com/drive/folders/1ChWc36Ps6xFvFYi7-aiRpjEaogcAuGeC?fbclid=IwAR15kGwTB4Kb8-LDSpW1D4Ab2xstI9WFjaCSy1UcjPoqXgRcEFAq1slChPc).
+
 ### channels.midi
 
 This part of the track configuration determines how Zapperment connects to
@@ -413,6 +419,8 @@ track, so in most cases, you want to make this a controllable element.
 | ------- | ------------------------------------------------------------ |
 | `true`  | The channel is playing, its sound output can be heard        |
 | `false` | The channel is not playing, its sound output cannot be heard |
+
+##### Example
 
 For our basic example, where only the bass and drums are playing, this would
 mean the [playing](#channelselementsplaying) element is set like this:
@@ -599,7 +607,7 @@ The lowest musical note this channel is playing.
   used at all
 - Controllable: yes
 
-##### Value Table
+##### Valid Values
 
 | Value    | Description  |
 | -------- | ------------ |
