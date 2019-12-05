@@ -48,7 +48,7 @@ exclusively over the Combinators controls (in most cases, the rotary knobs and b
 
 In our basic example, the Reason rack would look like this:
 
-
+![Basic example of a Zapperment track's rack in Reason](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/basic-zapperment-rack.png)
 
 ### channels.meta
 
