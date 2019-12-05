@@ -627,11 +627,11 @@ occupies.
 This element describes how dull or bright the channel sounds. Technically, this
 means how many overtones the sound has.
 
-A classical example is a synthesizer's cutoff frequency: if the cutoff is turned
+A classical example is a synthesizer's cutoff frequency: If the cutoff is turned
 down, the sound is dull, when is turned up, it gets brighter.
 
-It is recommended to always use this element. If you omit it, Zapperment will
-assume that the sound is moderately bright.
+It is recommended to always use this, be it as a fixed or controlled element. If
+you omit it, Zapperment will assume that the sound is moderately bright.
 
 - Type: number (integer 0-127)
 - Default: `95`
@@ -667,15 +667,57 @@ will be heard, and if it is cranked up all the way, the sound is too harsh.
 While you could also limit the range in the Combinator controller, it is always
 best to limit the range on the end of Zapperment. Remember, the track definition
 is not just for defining how to control the sound, but also for describing what
-the sound is like.
+the sound is like – so setting _brightness_ to 127 should always mean: “Wow,
+it's super bright, it hurts!”
 
 ### channels.elements.effects
 
+Reason has many, many effects devices to spice up the sound. This element
+describes which effects are used for the channel to which extend and allows you
+to tell Zapperment to take control of effect settings.
+
+If you omit this or set it to `null`, Zapperment will assume that the channels
+sound is absolutely clean and dry.
+
+- Type: object or `null`
+- Default: `null`
+- Controllable: no (but the sub-elements are controllable)
+
+You can configure as many of the effects listed below at the same time, just
+like you can slap as many effects devices on a sound source in the Reason rack.
+For each device, you define a numerical value that describes how much of the
+effect is applied, or define a control that lets Zapperment decide for itself.
+
 #### channels.elements.effects.distortion
+
+This defines how distorted the sound is. Typical Reason rack devices for
+distortion are
+[Scream 4](https://www.reasonstudios.com/en/reason/effects/scream-4) and
+[Pulverizer Demolition](https://www.reasonstudios.com/en/reason/effects/pulveriser).
+
+- Type: number (integer 0-127)
+- Default: `0`
+- Controllable: yes
 
 #### channels.elements.effects.reverb
 
+Defines how much reverb is applied to the channel's sound. Typical Reason rack
+device: [RV7000 MkII](https://www.reasonstudios.com/en/reason/effects/rv7000).
+
+- Type: number (integer 0-127)
+- Default: `0`
+- Controllable: yes
+
 #### channels.elements.effects.echo
+
+Defines how much echo is applied to the channel's sound, also known as delay.
+Typical Reason rack devices:
+[The Echo](https://www.reasonstudios.com/en/reason/effects/the-echo) or
+[RV7000 MkII](https://www.reasonstudios.com/en/reason/effects/rv7000)
+
+- Type: number (integer 0-127)
+- Default: `0`
+- Controllable: yes
 
 #### channels.elements.effects.tremolo
 
