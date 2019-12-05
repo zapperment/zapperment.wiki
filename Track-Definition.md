@@ -6,6 +6,7 @@ The tempo at which this Zapperment track is playing.
 
 - Type: number
 - Default: `120`
+- Controllable: yes
 
 ## beatsPerBar
 
@@ -14,6 +15,7 @@ default 4, which defines common four-four time.
 
 - Type: number (integers only, not zero)
 - Default: `4`
+- Controllable: yes
 
 ## barsPerLoop
 
@@ -22,6 +24,7 @@ you'll want to use multiples of 4 for this, e.g. 4, 8, 16 or 32.
 
 - Type: number (integers only, not zero)
 - Default: `4`
+- Controllable: yes
 
 ## channels
 
@@ -38,6 +41,15 @@ to create a musical mix. You might have, for example, a channel setup like this:
 At the most basic level, you can configure which channels are playing, for
 example: “Let's just have the bass and drums playing.”
 
+In Reason, you should set up one Combinator device for each channel, which can contain as many instruments,
+effects or players as you like. The devices in the combinator can be connected to as many mixer channels
+as you like. The mixer is irrelevant to Zapperment – control of Zapperment over the channels is exacted 
+exclusively over the Combinators controls (in most cases, the rotary knobs and buttons)
+
+In our basic example, the Reason rack would look like this:
+
+
+
 ### channels.meta
 
 For each channel, you can define a meta object that explains to human readers
@@ -52,6 +64,7 @@ The name of the channel, e.g. `"Synthesizer lead (melody)"`,
 
 - Type: string or `null`
 - Default: `null`
+- Controllable: no
 
 #### channels.meta.name
 
@@ -60,6 +73,7 @@ Additional description of the channel, e.g.
 
 - Type: string or `null`
 - Default: `null`
+- Controllable: no
 
 #### channels.meta.color
 
@@ -69,6 +83,7 @@ JSON config relates to which parts in Reason more quickly.
 
 - Type: string or `null`
 - Default: `null`
+- Controllable: no
 
 **Tip:** You can use any value you like, since this is just for reference and is
 ignored by Zapperment, _however_, it makes sense to stick to the 32
@@ -107,16 +122,44 @@ ignored by Zapperment, _however_, it makes sense to stick to the 32
 1. Graphite
 1. Bright grey
 
+### channels.midi
+
+This part of the track configuration determines how Zapperment connects to reason through MIDI.
+
+The settings for bus and channel correspond to the configuration in Reason in the “Advanced MIDI Device” in the
+Reason rack.
+
+### channels.midi.bus
+
+The MIDI bus, A to D.
+
+- Type: string (valid values are `"A"`, `"B"`, `"C"` or `"D"`)
+- Default: `"A"`
+- Controllable: no
 
 ### channels.elements
 
 Each channel definition contains an [elements](#channelselements) object, which
 you use for configuration.
 
-For our example, where only the bass and drums are playing, this would mean the
+### channels.elements.playing
+
+Determines whether or not a channel is playing – if its sound output can be
+heard.
+
+- Type: boolean
+- Default: `false`
+- Controllable: yes – **recommended**
+
+| Value   | Description                                                  |
+| ------- | ------------------------------------------------------------ |
+| `true`  | The channel is playing, its sound output can be heard        |
+| `false` | The channel is not playing, its sound output cannot be heard |
+
+For our basic example, where only the bass and drums are playing, this would mean the
 [playing](#channelselementsplaying) element is set like this:
 
-| Channel | channels.elements.playing |
+| Channel | `channels.elements.playing` |
 | ------- | ------------------------- |
 | 1       | `false`                   |
 | 2       | `false`                   |
@@ -129,29 +172,130 @@ The resulting track definition JSON file:
 {
   "channels": [
     {
+      "meta": {
+        "name": "Synthesizer lead (melody)"
+      },
+      "midi": {
+        "channel": 1
+      },
       "elements": {
         "playing": false
+      }
+    },
+    {
+      "meta": {
+        "name": "Synthesizer pad (chords)"
+      },
+      "midi": {
+        "channel": 2
+      },
+      "elements": {
+        "playing": false
+      }
+    },
+    {
+      "meta": {
+        "name": "Bass"
+      },
+      "midi": {
+        "channel": 3
+      },
+      "elements": {
+        "playing": true
+      }
+    },
+    {
+      "meta": {
+        "name": "Drums"
+      },
+      "midi": {
+        "channel": 4
+      },
+      "elements": {
+        "playing": true
       }
     }
   ]
 }
 ```
 
-You can, however, let Zapperment take more finely grained control of the mix of
-your track by letting it vary any of the channel elements.
+Note that while this is a valid track definition, it will produce extremely boring results – you will only ever
+hear the drums and bass channels, because the `playing` elements are set to fixed values.
 
-### channels.elements.playing
+Things become more interesting if you let zapperment control which channels are playing. You do this by defining
+the `playing` element as a controlled element:
 
-Determines whether or not a channel is playing – if its sound output can be
-heard.
+```json
+{
+  "channels": [
+    {
+      "meta": {
+        "name": "Synthesizer lead (melody)"
+      },
+      "midi": {
+        "channel": 1
+      },
+      "elements": {
+        "playing": {
+          "button1": {
+            "on": true,
+            "off": false
+          }
+        }
+      }
+    },
+    {
+      "meta": {
+        "name": "Synthesizer pad (chords)"
+      },
+      "midi": {
+        "channel": 2
+      },
+      "elements": {
+        "playing": {
+          "button1": {
+            "on": true,
+            "off": false
+          }
+        }
+      }
+    },
+    {
+      "meta": {
+        "name": "Bass"
+      },
+      "midi": {
+        "channel": 3
+      },
+      "elements": {
+        "playing": {
+          "button1": {
+            "on": true,
+            "off": false
+          }
+        }
+      }
+    },
+    {
+      "meta": {
+        "name": "Drums"
+      },
+      "midi": {
+        "channel": 4
+      },
+      "elements": {
+        "playing": {
+          "button1": {
+            "on": true,
+            "off": false
+          }
+        }
+      }
+    }
+  ]
+}
+```
 
-- Type: boolean
-- Default: `false`
-
-| Value   | Description                                                  |
-| ------- | ------------------------------------------------------------ |
-| `true`  | The channel is playing, its sound output can be heard        |
-| `false` | The channel is not playing, its sound output cannot be heard |
 
 ### channels.elements.pitch
 
