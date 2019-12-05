@@ -602,65 +602,20 @@ That being said, there are scenarios where it _does_ make sense, for example:
 
 The lowest musical note this channel is playing.
 
-- Type: string (see table below for valid values)
+- Type: string – the note name plus octave, e.g. `"C#3"` – see
+  [Note Names](#note-names) in the addendum below
 - Required (no default) if [channels.elements.pitch](#channelselementspitch) is
   used at all
 - Controllable: yes
 
 ##### Valid Values
 
-| Value    | Description  |
-| -------- | ------------ |
-| `"C-2"`  | MIDI note 0  |
-| `"C#-2"` | MIDI note 1  |
-| `"D-2"`  | MIDI note 2  |
-| `"D#-2"` | MIDI note 3  |
-| `"E-2"`  | MIDI note 4  |
-| `"F-2"`  | MIDI note 5  |
-| `"F#-2"` | MIDI note 6  |
-| `"G-2"`  | MIDI note 7  |
-| `"G#-2"` | MIDI note 8  |
-| `"A-2"`  | MIDI note 9  |
-| `"A#-2"` | MIDI note 10 |
-| `"B-2"`  | MIDI note 11 |
-
-(…)
-
-| Value   | Description  |
-| ------- | ------------ |
-| `"C3"`  | MIDI note 60 |
-| `"C#3"` | MIDI note 61 |
-| `"D3"`  | MIDI note 62 |
-| `"D#3"` | MIDI note 63 |
-| `"E3"`  | MIDI note 64 |
-| `"F3"`  | MIDI note 65 |
-| `"F#3"` | MIDI note 66 |
-| `"G3"`  | MIDI note 67 |
-| `"G#3"` | MIDI note 68 |
-| `"A3"`  | MIDI note 69 |
-| `"A#3"` | MIDI note 70 |
-| `"B3"`  | MIDI note 71 |
-
-(…)
-
-| Value   | Description   |
-| ------- | ------------- |
-| `"C8"`  | MIDI note 120 |
-| `"C#8"` | MIDI note 121 |
-| `"D8"`  | MIDI note 122 |
-| `"D#8"` | MIDI note 123 |
-| `"83"`  | MIDI note 124 |
-| `"F8"`  | MIDI note 125 |
-| `"F#8"` | MIDI note 126 |
-| `"G8"`  | MIDI note 127 |
-
 #### channels.elements.pitch.max
 
 The highest musical note this channel is playing.
 
-- Type: string
-- Values table: see [channels.elements.pitch.min](#channelselementspitchmin)
-  above
+- Type: string – the note name plus octave, e.g. `"C#3"` – see
+  [Note Names](#note-names) in the addendum below
 - Required (no default) if [channels.elements.pitch](#channelselementspitch) is
   used at all
 - Controllable: yes
@@ -745,3 +700,276 @@ occupies.
 ### channels.elements.rhythm
 
 ### channels.elements.mood
+
+# Addendum
+
+## Value Scale from 0 to 127
+
+Most numerical values used for Zapperment track definitions are integers from 0
+to 127. This has historical reasons: the MIDI standard uses 7 bits for
+transmitting controller data, which allows for 128 distinct values. To continue
+the tradition and to make controlling Reason with MIDI easier, most instrument
+settings in Reason use this number range, as well, including the Combinator's
+rotary knobs. If you crank a Combinator rotary all the way up and hover the
+mouse over it, it will show you that the knob is set to value 127.
+
+The downside of this is that sometimes you have to ponder: “Hm, if I set this
+knob to 75% percent, what value would that be? Umm... 128 divided by four,
+multiplied by three, minus one…“
+
+To spare you too much calculating in your head, here's a handy table:
+
+| Value | Percentage | Description        |
+| ----- | ---------- | ------------------ |
+| 0     | 0%         | nought             |
+| 15    | 12.5%      | ⅛ – one eighth     |
+| 31    | 25%        | ¼ – one quarter    |
+| 47    | 37.5%      | ⅜ – three eighths  |
+| 63    | 50%        | ½ – half           |
+| 79    | 62.5%      | ⅝ – five eighths   |
+| 95    | 75%        | ¾ – three quarters |
+| 111   | 87.5%      | ⅞ – seven eighths  |
+| 127   | 100%       | full               |
+
+## General MIDI Instruments
+
+For setting timbres of channels in the Zapperment configuration, use the values
+in the list below. These are based on the
+[General MIDI standard](https://en.wikipedia.org/wiki/General_MIDI), with some
+changes or additions.
+
+### Piano
+
+- `"Acoustic Grand Piano"`
+- `"Bright Acoustic Piano"`
+- `"Rhodes Electric Piano"`
+- `"Pianet Electric Piano"`
+- `"Wurlitzer Electric Piano"`
+- `"Digital Electric Piano"`
+- `"Harpsichord"`
+- `"Clavinet"`
+
+### Chromatic Percussion
+
+- `"Celesta"`
+- `"Glockenspiel"`
+- `"Music Box"`
+- `"Vibraphone"`
+- `"Marimba"`
+- `"Xylophone"`
+- `"Tubular Bells"`
+- `"Dulcimer"`
+
+### Organ
+
+- `"Drawbar Organ"`
+- `"Percussive Organ"`
+- `"Rock Organ"`
+- `"Church Organ"`
+- `"Reed Organ"`
+- `"Accordion"`
+- `"Harmonica"`
+- `"Tango Accordion"`
+
+### Guitar
+
+- `"Nylon Acoustic Guitar"`
+- `"Steel Acoustic Guitar"`
+- `"Jazz Electric Guitar"`
+- `"Clean Electric Guitar"`
+- `"Muted Electric Guitar"`
+- `"Overdriven Guitar"`
+- `"Distortion Guitar"`
+- `"Guitar Harmonics"`
+- `"Guitar Fret Noise"`
+
+### Bass
+
+- `"Acoustic Bass"`
+- `"Fingered Electric Bass"`
+- `"Picked Electric Bass"`
+- `"Fretless Bass"`
+- `"Slap Bass"`
+- `"Bass Fret Noise"`
+- `"Synth Bass"`
+
+### Strings
+
+- `"Violin"`
+- `"Viola"`
+- `"Cello"`
+- `"Contrabass"`
+- `"Tremolo Strings"`
+- `"Pizzicato Strings"`
+- `"Orchestral Harp"`
+- `"Timpani"`
+
+### Ensemble
+
+- `"String Ensemble"`
+- `"Synth Strings"`
+- `"Aah Choir Aahs"`
+- `"Ooh Choir"`
+- `"Synth Choir"`
+- `"Orchestra Hit"`
+
+### Brass
+
+- `"Trumpet"`
+- `"Trombone"`
+- `"Tuba"`
+- `"Muted Trumpet"`
+- `"French Horn"`
+- `"Brass Section"`
+- `"Synth Brass"`
+
+### Reed
+
+- `"Soprano Sax"`
+- `"Alto Sax"`
+- `"Tenor Sax"`
+- `"Baritone Sax"`
+- `"Oboe"`
+- `"English Horn"`
+- `"Bassoon"`
+- `"Clarinet"`
+
+### Pipe
+
+- `"Piccolo"`
+- `"Flute"`
+- `"Recorder"`
+- `"Pan Flute"`
+- `"Blown Bottle"`
+- `"Shakuhachi"`
+- `"Whistle"`
+- `"Ocarina"`
+
+### Synth Lead
+
+- `"Square Lead"`
+- `"Sawtooth Lead"`
+- `"Calliope Lead"`
+- `"Chiff Lead"`
+- `"Charang Lead"`
+- `"Voice Lead"`
+- `"Fifth Lead"`
+
+### Synth Pad
+
+- `"New Age Pad"`
+- `"Warm Pad"`
+- `"Polysynth Pad"`
+- `"Choir Pad"`
+- `"Bowed Pad"`
+- `"Metallic Pad"`
+- `"Halo Pad"`
+- `"Sweep Pad"`
+
+### Ethnic
+
+- `"Sitar"`
+- `"Banjo"`
+- `"Shamisen"`
+- `"Koto"`
+- `"Kalimba"`
+- `"Bagpipe"`
+- `"Fiddle"`
+- `"Shanai"`
+
+### Percussive
+
+- `"Tinkle Bell"`
+- `"Agogo"`
+- `"Steel Drums"`
+- `"Woodblock"`
+- `"Taiko Drum"`
+- `"Melodic Tom"`
+- `"Synth Drum"`
+- `"Reverse Cymbal"`
+
+### Sound Effects
+
+- `"Synth Sound Effect"`
+- `"Natural Sound Effect"`
+- `"Noise"`
+
+### Drums and Percussion
+
+- `"Bass Drum"`
+- `"Rimshot"`
+- `"Snare Drum"`
+- `"Hand Clap"`
+- `"Tom-tom"`
+- `"Closed Hi-Hat"`
+- `"Open Hi-Hat"`
+- `"Crash Cymbal"`
+- `"Ride Cymbal"`
+- `"Ride Bell"`
+- `"Splash Cymbal"`
+- `"Tamborine"`
+- `"Cowbell"`
+- `"Vibra Slap"`
+- `"Bongo"`
+- `"Conga"`
+- `"Timbale"`
+- `"Agogo"`
+- `"Cabasa"`
+- `"Maracas"`
+- `"Whistle"`
+- `"Guiro"`
+- `"Claves"`
+- `"Wood Block"`
+- `"Cuica"`
+- `"Triangle"`
+
+## Note Names
+
+For defining the [pitch element](#channelselementspitch) of a channel, use the
+musical note from C to B, combined with the octave from -2 to 8. This
+corresponds to the MIDI standard.
+
+| Value    | Description  |
+| -------- | ------------ |
+| `"C-2"`  | MIDI note 0  |
+| `"C#-2"` | MIDI note 1  |
+| `"D-2"`  | MIDI note 2  |
+| `"D#-2"` | MIDI note 3  |
+| `"E-2"`  | MIDI note 4  |
+| `"F-2"`  | MIDI note 5  |
+| `"F#-2"` | MIDI note 6  |
+| `"G-2"`  | MIDI note 7  |
+| `"G#-2"` | MIDI note 8  |
+| `"A-2"`  | MIDI note 9  |
+| `"A#-2"` | MIDI note 10 |
+| `"B-2"`  | MIDI note 11 |
+
+(…)
+
+| Value   | Description  |
+| ------- | ------------ |
+| `"C3"`  | MIDI note 60 |
+| `"C#3"` | MIDI note 61 |
+| `"D3"`  | MIDI note 62 |
+| `"D#3"` | MIDI note 63 |
+| `"E3"`  | MIDI note 64 |
+| `"F3"`  | MIDI note 65 |
+| `"F#3"` | MIDI note 66 |
+| `"G3"`  | MIDI note 67 |
+| `"G#3"` | MIDI note 68 |
+| `"A3"`  | MIDI note 69 |
+| `"A#3"` | MIDI note 70 |
+| `"B3"`  | MIDI note 71 |
+
+(…)
+
+| Value   | Description   |
+| ------- | ------------- |
+| `"C8"`  | MIDI note 120 |
+| `"C#8"` | MIDI note 121 |
+| `"D8"`  | MIDI note 122 |
+| `"D#8"` | MIDI note 123 |
+| `"83"`  | MIDI note 124 |
+| `"F8"`  | MIDI note 125 |
+| `"F#8"` | MIDI note 126 |
+| `"G8"`  | MIDI note 127 |
