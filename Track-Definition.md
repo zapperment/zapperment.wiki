@@ -15,12 +15,14 @@ directory, which contains several examples.
 
 The basic structure of a Zapperment track definition looks like this:
 
-```json
-{
-  "[meta](#meta)": { … },
+<small><pre>
+    {
+      "[meta](#meta)": { … },
+    }
+</pre></small>
 
-}
-```
+
+# Reference
 
 ## meta
 
