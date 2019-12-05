@@ -5,7 +5,7 @@ This document explains how to define a Zapperment track.
 The tempo at which this Zapperment track is playing.
 
 - Type: number
-- Default: 120
+- Default: `120`
 
 ## beatsPerBar
 
@@ -13,7 +13,7 @@ Number of beats per musical measure. In 99% of all cases, you'll want to use the
 default 4, which defines common four-four time.
 
 - Type: number (integers only, not zero)
-- Default: 4
+- Default: `4`
 
 ## barsPerLoop
 
@@ -21,7 +21,7 @@ How many bars Zapperment will play before changing the scene. Most likely,
 you'll want to use multiples of 4 for this, e.g. 4, 8, 16 or 32.
 
 - Type: number (integers only, not zero)
-- Default: 4
+- Default: `4`
 
 ## channels
 
@@ -71,41 +71,41 @@ JSON config relates to which parts in Reason more quickly.
 - Default: `null`
 
 **Tip:** You can use any value you like, since this is just for reference and is
-ignored by Zapperment, _however_, it probably makes sense to stick to the 32
+ignored by Zapperment, _however_, it makes sense to stick to the 32
 “Reason colors”, which are:
 
-- Burgundy
-- Red
-- Orange
-- Brown
-- Ochre
-- Peach
-- Wheat
-- Tangerine
-- Pineapple
-- Lemon
-- Bright lime
-- Light olive
-- Moss green
-- Kelly green
-- Asparagus
-- Dark green
-- Camouflage green
-- Turquoise
-- Blue in green
-- Powder blue
-- Light blue
-- Sky blue
-- Steel blue
-- Slate blue
-- Dark blue
-- Pink
-- Lilac
-- Plum
-- Neon violet
-- Deep purple
-- Graphite
-- Bright grey
+1. Burgundy
+1. Red
+1. Orange
+1. Brown
+1. Ochre
+1. Peach
+1. Wheat
+1. Tangerine
+1. Pineapple
+1. Lemon
+1. Bright lime
+1. Light olive
+1. Moss green
+1. Kelly green
+1. Asparagus
+1. Dark green
+1. Camouflage green
+1. Turquoise
+1. Blue in green
+1. Powder blue
+1. Light blue
+1. Sky blue
+1. Steel blue
+1. Slate blue
+1. Dark blue
+1. Pink
+1. Lilac
+1. Plum
+1. Neon violet
+1. Deep purple
+1. Graphite
+1. Bright grey
 
 
 ### channels.elements
