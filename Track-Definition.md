@@ -15,20 +15,87 @@ directory, which contains several examples.
 
 The basic structure of a Zapperment track definition looks like this:
 
-<small><pre>
     {
-      "[meta](#meta)": { … },
+      "meta": { … },
+      "tempo": …,
+      "baryPerLoop": …,
+      "beatsPerBar": …,
+      "channels": [
+        {
+          "meta": { … },
+          "midi": { … },
+          "elements": {
+            "playing": …,
+            "pitch": …,
+            "volume": …,
+            "pan" …,
+            "brighness": …,
+            "effects": …,
+            "timbre": …,
+            "texture": …,
+            "rhythm": …,
+            "mood": …
+        }
+      ]
     }
-</pre></small>
-
 
 # Reference
+
+Each of the parts of a Zapperment track definition are explained in this
+reference section.
+
+## Table of Contents
+
+- [meta](#meta)
+  - [name](#metaname)
+  - [description](#metadescription)
+  - [author](#metaauthor)
+  - [copyright](#metacopyright)
+  - [license](#metalicense)
+- [tempo](#tempo)
+- [barsPerLoop](#barsperloop)
+- [beatsPerBar](#beatsperbar)
+- [channels](#channels)
+  - [meta](#channelsmeta)
+    - [name](#channelsmetaname)
+    - [description](#channelsmetadescription)
+    - [color](#channelsmetacolor)
+  - [midi](#channelsmidi)
+    - [channel](#channelsmidichannel)
+    - [bus](#channelsmidibus)
+  - [elements](#channelselements)
+    - [playing](#channelselementsplaying)
+    - [pitch](#channelselementspitch)
+      - [min](#channelselementspitchmin)
+      - [max](#channelselementspitchmax)
+    - [volume](#channelselementsvolume)
+    - [pan](#channelselementspan)
+      - [left](#channelselementspanleft)
+      - [right](#channelselementspanright)
+    - [brightness](#channelselementsbrightness)
+    - [effects](#channelselementseffects)
+      - [distortion](#channelselementseffectsdistortion)
+      - [reverb](#channelselementseffectsreverb)
+      - [echo](#channelselementseffectsecho)
+      - [tremolo](#channelselementseffectstremolo)
+      - [chorus](#channelselementseffectschorus)
+      - [flanger](#channelselementseffectsflanger)
+      - [phaser](#channelselementseffectsphaser)
+      - [vocoder](#channelselementseffectsvocoder)
+      - [filter](#channelselementseffectsfilter)
+      - [sidechain](#channelselementseffectssidechain)
+    - [timbre](#channelselementstimbre)
+    - [texture](#channelselementstexture)
+    - [rhythm](#channelselementsrhythm)
+    - [mood](#channelselementsmood)
 
 ## meta
 
 ### meta.name
 
 ### meta.description
+
+### meta.url
 
 ### meta.author
 
@@ -56,8 +123,8 @@ you'll want to use multiples of 4 for this, e.g. 4, 8, 16 or 32.
 
 ## beatsPerBar
 
-Number of beats per musical measure. In 99.99% of all cases, you'll want to use the
-default 4, which defines common four-four time.
+Number of beats per musical measure. In 99.99% of all cases, you'll want to use
+the default 4, which defines common four-four time.
 
 - Type: number (integers only, not zero)
 - Default: `4`
@@ -105,7 +172,7 @@ The name of the channel, e.g. `"Synthesizer lead (melody)"`,
 - Default: `null`
 - Controllable: no
 
-#### channels.meta.name
+#### channels.meta.description
 
 Additional description of the channel, e.g.
 `"Melod line, sound adjustable from synthesizer to natural (strings)"`
@@ -444,3 +511,45 @@ The highest musical note this channel is playing.
 - Values table: see [channels.elements.pitch.min](#channelselementspitchmin)
   above
 - Controllable: yes
+
+### channels.elements.volume
+
+### channels.elements.pan
+
+#### channels.elements.pan.left
+
+#### channels.elements.pan.right
+
+### channels.elements.brightness
+
+### channels.elements.effects
+
+#### channels.elements.effects.distortion
+
+#### channels.elements.effects.reverb
+
+#### channels.elements.effects.echo
+
+#### channels.elements.effects.tremolo
+
+#### channels.elements.effects.chorus
+
+#### channels.elements.effects.flanger
+
+#### channels.elements.effects.phaser
+
+#### channels.elements.effects.vocoder
+
+#### channels.elements.effects.filter
+
+#### channels.elements.effects.sidechain
+
+### channels.elements.timbre
+
+### channels.elements.texture
+
+### channels.elements.rhythm
+
+### channels.elements.mood
+
+
