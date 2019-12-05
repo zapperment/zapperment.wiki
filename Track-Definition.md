@@ -624,6 +624,51 @@ occupies.
 
 ### channels.elements.brightness
 
+This element describes how dull or bright the channel sounds. Technically, this
+means how many overtones the sound has.
+
+A classical example is a synthesizer's cutoff frequency: if the cutoff is turned
+down, the sound is dull, when is turned up, it gets brighter.
+
+It is recommended to always use this element. If you omit it, Zapperment will
+assume that the sound is moderately bright.
+
+- Type: number (integer 0-127)
+- Default: `95`
+- Controllable: yes
+
+##### Example
+
+Let's say your channel is playing a
+[Moog](https://en.wikipedia.org/wiki/Moog_synthesizer) type synth bass, using a
+[Subtractor](https://www.reasonstudios.com/en/reason/instruments/subtractor)
+device. The subtractor is sitting in a Combinator. You assign rotary knob 1 to
+the Subtractor's filter frequency. You can now make the sound brighter by
+rotating the knob, yay!
+
+To make Zapperment understand that it, too, can rotate that knob to make the
+sound brighter, you use the _brightness_ element like this:
+
+```json
+{
+  "brightness": {
+    "rotary1": {
+      "min": 31,
+      "max": 95
+    }
+  }
+}
+```
+
+Note how we are not setting min to 0 and max to 127 – we are restricting the
+range here because if the filter is turned all the way down, no sound at all
+will be heard, and if it is cranked up all the way, the sound is too harsh.
+
+While you could also limit the range in the Combinator controller, it is always
+best to limit the range on the end of Zapperment. Remember, the track definition
+is not just for defining how to control the sound, but also for describing what
+the sound is like.
+
 ### channels.elements.effects
 
 #### channels.elements.effects.distortion
