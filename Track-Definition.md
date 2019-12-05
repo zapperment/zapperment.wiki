@@ -321,46 +321,9 @@ The color that this channel's mixer channels, rack devices and sequencer tracks
 have been set to in Reason. You can use this to identify which channel in the
 JSON config relates to which parts in Reason more quickly.
 
-- Type: string or `null`
+- Type: string or `null` (use one of Reason's channel colors, see [Colors](#colors) in Addendum)
 - Default: `null`
 - Controllable: no
-
-##### Valid Values
-
-Use one of the 32 “Reason colors”, by using these strings:
-
-1. `"Burgundy"`
-1. `"Red"`
-1. `"Orange"`
-1. `"Brown"`
-1. `"Ochre"`
-1. `"Peach"`
-1. `"Wheat"`
-1. `"Tangerine"`
-1. `"Pineapple"`
-1. `"Lemon"`
-1. `"Bright lime"`
-1. `"Light olive"`
-1. `"Moss green"`
-1. `"Kelly green"`
-1. `"Asparagus"`
-1. `"Dark green"`
-1. `"Camouflage green"`
-1. `"Turquoise"`
-1. `"Blue in green"`
-1. `"Powder blue"`
-1. `"Light blue"`
-1. `"Sky blue"`
-1. `"Steel blue"`
-1. `"Slate blue"`
-1. `"Dark blue"`
-1. `"Pink"`
-1. `"Lilac"`
-1. `"Plum"`
-1. `"Neon violet"`
-1. `"Deep purple"`
-1. `"Graphite"`
-1. `"Bright grey"`
 
 ##### Tip
 
@@ -1037,3 +1000,41 @@ corresponds to the MIDI standard.
 | `"F8"`  | MIDI note 125 |
 | `"F#8"` | MIDI note 126 |
 | `"G8"`  | MIDI note 127 |
+
+## Colors
+
+Use one of the 32 “Reason colors” in [channels.meta.color](#channelsmetacolor) to determine what the
+channel looks like in the Reason rack:
+
+1. `"Burgundy"`
+1. `"Red"`
+1. `"Orange"`
+1. `"Brown"`
+1. `"Ochre"`
+1. `"Peach"`
+1. `"Wheat"`
+1. `"Tangerine"`
+1. `"Pineapple"`
+1. `"Lemon"`
+1. `"Bright lime"`
+1. `"Light olive"`
+1. `"Moss green"`
+1. `"Kelly green"`
+1. `"Asparagus"`
+1. `"Dark green"`
+1. `"Camouflage green"`
+1. `"Turquoise"`
+1. `"Blue in green"`
+1. `"Powder blue"`
+1. `"Light blue"`
+1. `"Sky blue"`
+1. `"Steel blue"`
+1. `"Slate blue"`
+1. `"Dark blue"`
+1. `"Pink"`
+1. `"Lilac"`
+1. `"Plum"`
+1. `"Neon violet"`
+1. `"Deep purple"`
+1. `"Graphite"`
+1. `"Bright grey"`
