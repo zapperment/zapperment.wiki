@@ -1,5 +1,3 @@
-# Track Definition
-
 This document explains how to define a Zapperment track.
 
 ## channels
