@@ -26,15 +26,15 @@ The basic structure of a Zapperment track definition looks like this:
           "midi": { … },
           "elements": {
             "playing": …,
-            "pitch": …,
+            "pitch": { … },
             "volume": …,
-            "pan" …,
+            "pan": { … },
             "brighness": …,
-            "effects": …,
-            "timbre": …,
-            "texture": …,
-            "rhythm": …,
-            "mood": …
+            "effects": { … },
+            "timbre": { … },
+            "texture": { … },
+            "rhythm": { … },
+            "mood": { … }
         }
       ]
     }
