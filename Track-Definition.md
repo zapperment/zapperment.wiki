@@ -24,8 +24,8 @@ The basic structure of a Zapperment track definition looks like this:
         {
           "meta": { … },
           "midi": { … },
+          "playing": …,
           "elements": {
-            "playing": …,
             "pitch": { … },
             "volume": …,
             "pan": { … },
@@ -69,8 +69,8 @@ reference section.
   - [midi](#channelsmidi)
     - [channel](#channelsmidichannel)
     - [bus](#channelsmidibus)
+  - [playing](#channelsplaying)
   - [elements](#channelselements)
-    - [playing](#channelselementsplaying)
     - [pitch](#channelselementspitch)
       - [min](#channelselementspitchmin)
       - [max](#channelselementspitchmax)
@@ -398,18 +398,15 @@ buses x 16 MIDI channels).
 - Default: `"A"`
 - Controllable: no
 
-### channels.elements
-
-Each channel definition contains an [elements](#channelselements) object, which
-you use for configuration.
-
-### channels.elements.playing
+## channels.playing
 
 Determines whether or not a channel is playing – if its sound output can be
 heard.
 
 This is the most important way for Zapperment to control the mix of your Reason
-track, so in most cases, you want to make this a controllable element.
+track, so in most cases, you want to make this controllable.
+
+By convention, Combinator button 1 is used to turn _playing_ on and off.
 
 - Type: boolean
 - Default: `false`
@@ -423,14 +420,14 @@ track, so in most cases, you want to make this a controllable element.
 ##### Example
 
 For our basic example, where only the bass and drums are playing, this would
-mean the [playing](#channelselementsplaying) element is set like this:
+mean the [playing](#channelsplaying) element is set like this:
 
-| Channel | `channels.elements.playing` |
-| ------- | --------------------------- |
-| 1       | `false`                     |
-| 2       | `false`                     |
-| 3       | `true`                      |
-| 4       | `true`                      |
+| Channel | `channels.playing` |
+| ------- | ------------------ |
+| 1       | `false`            |
+| 2       | `false`            |
+| 3       | `true`             |
+| 4       | `true`             |
 
 The resulting track definition JSON file:
 
@@ -438,48 +435,24 @@ The resulting track definition JSON file:
 {
   "channels": [
     {
-      "meta": {
-        "name": "Synthesizer lead (melody)"
-      },
-      "midi": {
-        "channel": 1
-      },
-      "elements": {
-        "playing": false
-      }
+      "meta": { "name": "Synthesizer lead (melody)" },
+      "midi": { "channel": 1 },
+      "playing": false
     },
     {
-      "meta": {
-        "name": "Synthesizer pad (chords)"
-      },
-      "midi": {
-        "channel": 2
-      },
-      "elements": {
-        "playing": false
-      }
+      "meta": { "name": "Synthesizer pad (chords)" },
+      "midi": { "channel": 2 },
+      "playing": false
     },
     {
-      "meta": {
-        "name": "Bass"
-      },
-      "midi": {
-        "channel": 3
-      },
-      "elements": {
-        "playing": true
-      }
+      "meta": { "name": "Bass" },
+      "midi": { "channel": 3 },
+      "playing": true
     },
     {
-      "meta": {
-        "name": "Drums"
-      },
-      "midi": {
-        "channel": 4
-      },
-      "elements": {
-        "playing": true
-      }
+      "meta": { "name": "Drums" },
+      "midi": { "channel": 4 },
+      "playing": true
     }
   ]
 }
@@ -487,76 +460,40 @@ The resulting track definition JSON file:
 
 Note that while this is a valid track definition, it will produce extremely
 boring results – you will only ever hear the drums and bass channels, because
-the `playing` elements are set to fixed values.
+`playing` is set to fixed values on all channels.
 
-Things become more interesting if you let zapperment control which channels are
-playing. You do this by defining the `playing` element as a controlled element:
+Things become more interesting if you let Zapperment control which channels are
+playing. You do this by defining `playing` as controlled:
 
 ```json
 {
   "channels": [
     {
-      "meta": {
-        "name": "Synthesizer lead (melody)"
-      },
-      "midi": {
-        "channel": 1
-      },
-      "elements": {
-        "playing": {
-          "button1": {
-            "on": true,
-            "off": false
-          }
-        }
+      "meta": { "name": "Synthesizer lead (melody)" },
+      "midi": { "channel": 1 },
+      "playing": {
+        "button1": { "on": true, "off": false }
       }
     },
     {
-      "meta": {
-        "name": "Synthesizer pad (chords)"
-      },
-      "midi": {
-        "channel": 2
-      },
-      "elements": {
-        "playing": {
-          "button1": {
-            "on": true,
-            "off": false
-          }
-        }
+      "meta": { "name": "Synthesizer pad (chords)" },
+      "midi": { "channel": 2 },
+      "playing": {
+        "button1": { "on": true, "off": false }
       }
     },
     {
-      "meta": {
-        "name": "Bass"
-      },
-      "midi": {
-        "channel": 3
-      },
-      "elements": {
-        "playing": {
-          "button1": {
-            "on": true,
-            "off": false
-          }
-        }
+      "meta": { "name": "Bass" },
+      "midi": { "channel": 3 },
+      "playing": {
+        "button1": { "on": true, "off": false }
       }
     },
     {
-      "meta": {
-        "name": "Drums"
-      },
-      "midi": {
-        "channel": 4
-      },
-      "elements": {
-        "playing": {
-          "button1": {
-            "on": true,
-            "off": false
-          }
-        }
+      "meta": { "name": "Drums" },
+      "midi": { "channel": 4 },
+      "playing": {
+        "button1": { "on": true, "off": false }
       }
     }
   ]
@@ -566,6 +503,22 @@ playing. You do this by defining the `playing` element as a controlled element:
 With this track configuration, for every loop iteration, Zapperment will create
 a different combination of the four channels by deciding for each channel's
 combinator device whether to turn button 1 on or off.
+
+### channels.elements
+
+Each channel definition contains an elements object, which you use to describe
+the music the channel is playing and determine how it can be changed through the
+Combinator controls.
+
+While it _is_ possible to omit _elements_, this is not recommended – a channel
+with no elements will not be included in Zapperment's machine learning
+algorithms. If it is turned off or on will always be totally random and not
+influenced by feedback from the audience.
+
+- Type: object or `null`
+- Default: `null`
+- Controllable: no (only the elements themselves are controllable, not the whole
+  elements object)
 
 ### channels.elements.pitch
 
