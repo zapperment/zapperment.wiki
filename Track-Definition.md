@@ -47,9 +47,15 @@ reference section.
 ## Table of Contents
 
 - [meta](#meta)
-  - [name](#metaname)
+  - [title](#metatitle)
   - [description](#metadescription)
-  - [author](#metaauthor)
+  - [artists](#metaartists)
+    - [name](#metaartistsname)
+    - [role](#metaartistsrole)
+    - [url](#metaartistsurl)
+  - [link](#metalink)
+    - [text](#metalinktext)
+    - [url](#metalinkurl)
   - [copyright](#metacopyright)
   - [license](#metalicense)
 - [tempo](#tempo)
@@ -93,53 +99,119 @@ reference section.
 
 The meta section of your Zapperment file is used for general information about
 your track. It is irrelevant for Zapperment's music mixing algorithms, but may
-be interesting for human readers of your configuration.
+be interesting for human readers of your configuration, and may be displayed on
+the Zapperment website when the track is playing.
 
-**Example:**
+##### Example
 
 ```json
 {
   "meta": {
-    "name": "Hamburg in Autumn",
+    "title": "Hamburg in Autumn",
     "description": "Moderate tempo chill-out track for concentrating at work",
-    "url": "http://zapperment.rocks/",
-    "author": "Patrick Hund",
+    "artists": [
+      {
+        "name": "Patrick Hund",
+        "role": "Producer",
+        "url": "https://www.twitter.com/wiekatz"
+      }
+    ],
+    "link": {
+      "text": "Visit Zapperment!",
+      "url": "http://zapperment.rocks/"
+    },
     "copyright": "©2019 Patrick Hund",
     "license": "Creative Commons Attribution 4.0 International"
   }
 }
 ```
 
-### meta.name
+##### Please Note
 
-The name of your track (also known as title).
+- **Meta information may be displayed publicly** – do not include any
+  information you do not want to be shown on the Zapperment website or anywhere
+  else. Do not include personal contact information anywhere (email address,
+  phone number, etc.)
+- **Do not include any HTML code** in any string you provide in the meta data or
+  anywhere else. HTML code will not cause any formatting of the information on
+  the front-end website of Zapperment.
+
+### meta.title
+
+The title of your track.
 
 - Type: string or `null`
-- Default: `null`
+- Required (no default)
 - Controllable: no
 
 ### meta.description
 
-Description of your track, use 1-3 short sentences. Don't include HTML code.
+Description of your track, use 1-3 short sentences.
 
 - Type: string or `null`
 - Default: `null`
 - Controllable: no
 
-### meta.url
+### meta.artists
 
-URL of a website that relates to the track or the track's author.
+Information about the artists that created this track.
+
+- Type: array of objects or `null`
+- Default: `null`
+- Controllable: no
+
+#### meta.artists.name
+
+The name of the artist. Remember that this is public information, if the artist
+wishes to remain anonymous, do not include them in the list of artists.
+
+The name does not have to be a clear name, nick names or pseudonyms are fine.
+
+- Type: string or `null`
+- Required (no default)
+- Controllable: no
+
+#### meta.artists.role
+
+The role of the artist, optional. Use this to describe what the artist
+contributed to this track, for example, what instrument they played.
+
+- Type: string or `null`
+- Default: `"Producer"`
+- Controllable: no
+
+#### meta.artists.url
+
+URL of publicly accessible website for this artist, optional. Use this for
+example for links to their SoundCloud page or Twitter profile.
 
 - Type: string or `null`
 - Default: `null`
 - Controllable: no
 
-### meta.author
+### meta.link
 
-The name of the author. Specify multiple authors with an array of strings. Do
-not include personal information like email addresses or phone numbers.
+Optional link for this track. Use it to promote this or other music on
+SoundCloud, Spotify, etc. Please be reasonable and don't spam. Don't link to
+sexual or offensive content.
 
-- Type: string, array of strings or `null`
+- Type: object or `null`
+- Default: `null`
+- Controllable: no
+
+#### meta.link.url
+
+URL of the link.
+
+- Type: string or `null`
+- Default: `null`
+- Controllable: no
+
+#### meta.link.text
+
+Text of the link.
+
+- Type: string or `null`
 - Default: `null`
 - Controllable: no
 
@@ -162,7 +234,7 @@ Pull requests to Zapperment with Reason tracks that are not published under the
 Creative Commons license will be rejected.
 
 - Type: string or `null`
-- Default: `null`
+- Default: `"Creative Commons Attribution 4.0 International"`
 - Controllable: no
 
 ## tempo
@@ -253,42 +325,42 @@ JSON config relates to which parts in Reason more quickly.
 - Default: `null`
 - Controllable: no
 
-**Tip:** You can use any value you like, since this is just for reference and is
-ignored by Zapperment, _however_, it makes sense to stick to the 32 “Reason
-colors”, which are:
+##### Valid Values
 
-1. Burgundy
-1. Red
-1. Orange
-1. Brown
-1. Ochre
-1. Peach
-1. Wheat
-1. Tangerine
-1. Pineapple
-1. Lemon
-1. Bright lime
-1. Light olive
-1. Moss green
-1. Kelly green
-1. Asparagus
-1. Dark green
-1. Camouflage green
-1. Turquoise
-1. Blue in green
-1. Powder blue
-1. Light blue
-1. Sky blue
-1. Steel blue
-1. Slate blue
-1. Dark blue
-1. Pink
-1. Lilac
-1. Plum
-1. Neon violet
-1. Deep purple
-1. Graphite
-1. Bright grey
+Use one of the 32 “Reason colors”, by using these strings:
+
+1. `"Burgundy"`
+1. `"Red"`
+1. `"Orange"`
+1. `"Brown"`
+1. `"Ochre"`
+1. `"Peach"`
+1. `"Wheat"`
+1. `"Tangerine"`
+1. `"Pineapple"`
+1. `"Lemon"`
+1. `"Bright lime"`
+1. `"Light olive"`
+1. `"Moss green"`
+1. `"Kelly green"`
+1. `"Asparagus"`
+1. `"Dark green"`
+1. `"Camouflage green"`
+1. `"Turquoise"`
+1. `"Blue in green"`
+1. `"Powder blue"`
+1. `"Light blue"`
+1. `"Sky blue"`
+1. `"Steel blue"`
+1. `"Slate blue"`
+1. `"Dark blue"`
+1. `"Pink"`
+1. `"Lilac"`
+1. `"Plum"`
+1. `"Neon violet"`
+1. `"Deep purple"`
+1. `"Graphite"`
+1. `"Bright grey"`
 
 ### channels.midi
 
