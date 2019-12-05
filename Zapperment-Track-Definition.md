@@ -1016,25 +1016,25 @@ channel looks like in the Reason rack:
 1. `"Tangerine"`
 1. `"Pineapple"`
 1. `"Lemon"`
-1. `"Bright lime"`
-1. `"Light olive"`
-1. `"Moss green"`
-1. `"Kelly green"`
+1. `"Bright Lime"`
+1. `"Light Olive"`
+1. `"Moss Green"`
+1. `"Kelly Green"`
 1. `"Asparagus"`
-1. `"Dark green"`
-1. `"Camouflage green"`
+1. `"Dark Green"`
+1. `"Camouflage Green"`
 1. `"Turquoise"`
-1. `"Blue in green"`
-1. `"Powder blue"`
-1. `"Light blue"`
-1. `"Sky blue"`
-1. `"Steel blue"`
-1. `"Slate blue"`
-1. `"Dark blue"`
+1. `"Blue in Green"`
+1. `"Powder Blue"`
+1. `"Light Blue"`
+1. `"Sky Blue"`
+1. `"Steel Blue"`
+1. `"Slate Blue"`
+1. `"Dark Blue"`
 1. `"Pink"`
 1. `"Lilac"`
 1. `"Plum"`
-1. `"Neon violet"`
-1. `"Deep purple"`
+1. `"Neon Violet"`
+1. `"Deep Purple"`
 1. `"Graphite"`
-1. `"Bright grey"`
+1. `"Bright Grey"`
