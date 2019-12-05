@@ -129,9 +129,22 @@ This part of the track configuration determines how Zapperment connects to reaso
 The settings for bus and channel correspond to the configuration in Reason in the “Advanced MIDI Device” in the
 Reason rack.
 
+### channels.midi.channel
+
+The MIDI channel over which Zapperment controls this channel – 1 to 16.
+
+- Type: number (integer, valid values are 1 to 16)
+- Default: `1`
+- Controllable: no
+
 ### channels.midi.bus
 
-The MIDI bus, A to D.
+The MIDI bus over which Zapperment controls this channel – A to D.
+
+You only need to bother with this if you want to set up a Zapperment track that has more than 16 channels,
+otherwise the default setting `"A"` is sufficient.
+
+By using multiple buses, you can create tracks with up to 64 channels (4 MIDI buses x 16 MIDI channels).
 
 - Type: string (valid values are `"A"`, `"B"`, `"C"` or `"D"`)
 - Default: `"A"`
@@ -296,6 +309,8 @@ the `playing` element as a controlled element:
 }
 ```
 
+With this track configuration, for every loop iteration, Zapperment will create a different combination of the 
+four channels by deciding for each channel's combinator device whether to turn button 1 on or off.
 
 ### channels.elements.pitch
 
