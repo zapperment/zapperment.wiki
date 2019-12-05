@@ -91,23 +91,85 @@ reference section.
 
 ## meta
 
+The meta section of your Zapperment file is used for general information about
+your track. It is irrelevant for Zapperment's music mixing algorithms, but may
+be interesting for human readers of your configuration.
+
+**Example:**
+
+```json
+{
+  "meta": {
+    "name": "Hamburg in Autumn",
+    "description": "Moderate tempo chill-out track for concentrating at work",
+    "url": "http://zapperment.rocks/",
+    "author": "Patrick Hund",
+    "copyright": "©2019 Patrick Hund",
+    "license": "Creative Commons Attribution 4.0 International"
+  }
+}
+```
+
 ### meta.name
+
+The name of your track (also known as title).
+
+- Type: string or `null`
+- Default: `null`
+- Controllable: no
 
 ### meta.description
 
+Description of your track, use 1-3 short sentences. Don't include HTML code.
+
+- Type: string or `null`
+- Default: `null`
+- Controllable: no
+
 ### meta.url
+
+URL of a website that relates to the track or the track's author.
+
+- Type: string or `null`
+- Default: `null`
+- Controllable: no
 
 ### meta.author
 
+The name of the author. Specify multiple authors with an array of strings. Do
+not include personal information like email addresses or phone numbers.
+
+- Type: string, array of strings or `null`
+- Default: `null`
+- Controllable: no
+
 ### meta.copyright
 
+Copyright information, commonly comprised of the creation date and the copyright
+owner's name.
+
+- Type: string or `null`
+- Default: `null`
+- Controllable: no
+
 ### meta.license
+
+Licensing information. Since Zapperment is an open source project, we strongly
+recommend using a permissive, open license for your work, such as
+[Creative Commons](https://creativecommons.org/).
+
+Pull requests to Zapperment with Reason tracks that are not published under the
+Creative Commons license will be rejected.
+
+- Type: string or `null`
+- Default: `null`
+- Controllable: no
 
 ## tempo
 
 The tempo at which this Zapperment track is playing.
 
-- Type: number
+- Type: number (integer or floating point, not zero)
 - Default: `120`
 - Controllable: yes
 
@@ -551,5 +613,3 @@ The highest musical note this channel is playing.
 ### channels.elements.rhythm
 
 ### channels.elements.mood
-
-
