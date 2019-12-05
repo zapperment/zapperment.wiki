@@ -134,7 +134,7 @@ the Zapperment website when the track is playing.
   phone number, etc.)
 - **Do not include any HTML code** in any string you provide in the meta data or
   anywhere else. HTML code will not cause any formatting of the information on
-  the front-end website of Zapperment.
+  the Zapperment website.
 
 ### meta.title
 
@@ -309,7 +309,7 @@ The name of the channel, e.g. `"Synthesizer lead (melody)"`,
 #### channels.meta.description
 
 Additional description of the channel, e.g.
-`"Melod line, sound adjustable from synthesizer to natural (strings)"`
+`"Melody line, sound adjustable from synthesizer to natural (strings)"`
 
 - Type: string or `null`
 - Default: `null`
@@ -568,11 +568,16 @@ To find out the best values for this element, look at the sequencer track that
 is playing playing the channel and find the highest and lowest notes.
 
 If your channel is playing something that does not have a musical pitch in the
-traditional sense, just omit this element. Its `min` and `max` settings will
-then default to `null`.
+traditional sense, just omit this element or set it to `null`.
 
 This makes sense for channel content like drums, percussion, sound effects or
 noise.
+
+- Type: object or `null`
+- Default: `null`
+- Controllable: yes
+
+##### Tip
 
 This element is mainly used to describe to Zapperment what the channel sounds
 like, so in most cases, you won't have to make this a controllable element.
@@ -581,31 +586,35 @@ That being said, there are scenarios where it _does_ make sense, for example:
 
 - You have a rotary knob that switches sequencer or arpeggiator patterns,
   changing the notes being played
-- You have knobs that add additional voice being played, for example a bass line
+- You have buttons that add additional voice being played, for example a piano
+  channel that plays the right hand only unless you activate the “left hand”
+  button
 
 #### channels.elements.pitch.min
 
 The lowest musical note this channel is playing.
 
-- Type: string or `null` (see table below for valid values)
-- Default: `null`
+- Type: string (see table below for valid values)
+- Required (no default) if [channels.elements.pitch](#channelselementspitch) is
+  used at all
 - Controllable: yes
 
-| Value    | Description                                                                                      |
-| -------- | ------------------------------------------------------------------------------------------------ |
-| `null`   | Pitch does not apply to this channel; use this for drums, percussion, noise, sound effects, etc. |
-| `"C-2"`  | MIDI note 0                                                                                      |
-| `"C#-2"` | MIDI note 1                                                                                      |
-| `"D-2"`  | MIDI note 2                                                                                      |
-| `"D#-2"` | MIDI note 3                                                                                      |
-| `"E-2"`  | MIDI note 4                                                                                      |
-| `"F-2"`  | MIDI note 5                                                                                      |
-| `"F#-2"` | MIDI note 6                                                                                      |
-| `"G-2"`  | MIDI note 7                                                                                      |
-| `"G#-2"` | MIDI note 8                                                                                      |
-| `"A-2"`  | MIDI note 9                                                                                      |
-| `"A#-2"` | MIDI note 10                                                                                     |
-| `"B-2"`  | MIDI note 11                                                                                     |
+##### Value Table
+
+| Value    | Description  |
+| -------- | ------------ |
+| `"C-2"`  | MIDI note 0  |
+| `"C#-2"` | MIDI note 1  |
+| `"D-2"`  | MIDI note 2  |
+| `"D#-2"` | MIDI note 3  |
+| `"E-2"`  | MIDI note 4  |
+| `"F-2"`  | MIDI note 5  |
+| `"F#-2"` | MIDI note 6  |
+| `"G-2"`  | MIDI note 7  |
+| `"G#-2"` | MIDI note 8  |
+| `"A-2"`  | MIDI note 9  |
+| `"A#-2"` | MIDI note 10 |
+| `"B-2"`  | MIDI note 11 |
 
 (…)
 
@@ -644,15 +653,58 @@ The highest musical note this channel is playing.
 - Type: string
 - Values table: see [channels.elements.pitch.min](#channelselementspitchmin)
   above
+- Required (no default) if [channels.elements.pitch](#channelselementspitch) is
+  used at all
 - Controllable: yes
 
 ### channels.elements.volume
 
+The volume at which the channel is playing. This will help Zapperment understand
+if this channel is very noticeable in the mix or if it is more of a background
+type channel.
+
+It's a bit tricky to get the value for this right. Try to use your best
+judgement, look at the volumes the channel's devices have in the mixer and set
+this in relation to the volume of the other channels, as well as in relation to
+the default volume of `95`, which would be a mixer fader at 75%.
+
+- Type: number (integer, 0 to 127)
+- Default: `95`
+- Controllable: yes
+
 ### channels.elements.pan
+
+Use this to describe or control the stereo panorama position of the channel's
+output.
+
+If you omit this, as a default value, a position flat and square in the middle
+will be set.
+
+- Type: object
+- Default: `{ "left": 63, "right": 63 }`
+- Controllable: yes
 
 #### channels.elements.pan.left
 
+The leftmost position in the stereo panorama that the signal from this channel
+occupies.
+
+- Type: number (integer 0-127, must be lower than or equal to
+  [right](#channelselementspanright))
+- Required (no default) if [channels.elements.pan](#channelselementspan) is used
+  at all
+- Controllable: yes
+
 #### channels.elements.pan.right
+
+The rightmost position in the stereo panorama that the signal from this channel
+occupies.
+
+- Type: number (integer 0-127, must be higher than or equal to
+  [left](#channelselementspanleft))
+- Required (no default) if [channels.elements.pan](#channelselementspan) is used
+  at all
+- Controllable: yes
 
 ### channels.elements.brightness
 
