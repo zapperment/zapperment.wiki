@@ -961,7 +961,7 @@ The JSON code would look like this:
 ```
 
 Now Zapperment can take control and find out which combination of saxophone,
-trombone and trumpet like best!
+trombone and trumpet the audience likes best!
 
 #### channels.elements.type
 
