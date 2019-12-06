@@ -321,7 +321,8 @@ The color that this channel's mixer channels, rack devices and sequencer tracks
 have been set to in Reason. You can use this to identify which channel in the
 JSON config relates to which parts in Reason more quickly.
 
-- Type: string or `null` (use one of Reason's channel colors, see [Colors](#colors) in Addendum)
+- Type: string or `null` (use one of Reason's channel colors, see
+  [Colors](#colors) in Addendum)
 - Default: `null`
 - Controllable: no
 
@@ -499,7 +500,7 @@ noise.
 
 - Type: object or `null`
 - Default: `null`
-- Controllable: yes
+- Controllable: no (only the sub-elements can be controlled)
 
 ##### Tip
 
@@ -561,7 +562,7 @@ will be set.
 
 - Type: object
 - Default: `{ "left": 63, "right": 63 }`
-- Controllable: yes
+- Controllable: no (but the sub-elements can be controlled)
 
 #### channels.elements.pan.left
 
@@ -708,9 +709,43 @@ affecting a device's pitch.
 
 #### channels.elements.effects.chorus
 
+Defines how much chorus is applied to the channel's sound. Chorus effects add
+warmth and depth to the sound. Some synthesizers in Reason like
+[Thor](https://www.reasonstudios.com/en/reason/instruments/thor) have a chorus
+built in. Besides the basic CF-101 device, Reason 11 and later comes with the
+[Quartet Chorus Ensemble](https://www.reasonstudios.com/en/reason/effects/quartet)
+that can be used for chorus.
+
+- Type: number (integer 0-127)
+- Default: `0`
+- Controllable: yes
+
+#### channels.elements.effects.unison
+
+Defines how much unison is applied to the channel's sound. Unison fattens up the
+sound by duplicating voices with detune. Besides the basic UN-16 device, the
+[Europa](https://www.reasonstudios.com/en/reason/instruments/europa) synthesizer
+has a powerful unison section.
+
+- Type: number (integer 0-127)
+- Default: `0`
+- Controllable: yes
+
 #### channels.elements.effects.flanger
 
+Defines how much flanging is applied to the channel's sound. Flangers add an
+additional voice to the signal which is delayed by a small and gradually
+changing period. Besides the basic CF-101 device, in Reason 11 and later, the
+[Sweeper Modulation Effect](https://www.reasonstudios.com/en/reason/effects/sweeper)
+can be used for flanging.
+
 #### channels.elements.effects.phaser
+
+Defines how much phaser is applied to the channel's sound. Phasers add a series
+of peaks and troughs to the signal's frequency spectrum that are modulated over
+time. Besides the basic PH-90 device, in Reason 11 and later, the
+[Sweeper Modulation Effect](https://www.reasonstudios.com/en/reason/effects/sweeper)
+can be used for phasing.
 
 #### channels.elements.effects.vocoder
 
@@ -719,6 +754,8 @@ affecting a device's pitch.
 #### channels.elements.effects.filter
 
 #### channels.elements.effects.sidechain
+
+#### channels.elements.effects.pitchShift
 
 ### channels.elements.timbre
 
@@ -1003,8 +1040,8 @@ corresponds to the MIDI standard.
 
 ## Colors
 
-Use one of the 32 “Reason colors” in [channels.meta.color](#channelsmetacolor) to determine what the
-channel looks like in the Reason rack:
+Use one of the 32 “Reason colors” in [channels.meta.color](#channelsmetacolor)
+to determine what the channel looks like in the Reason rack:
 
 1. `"Burgundy"`
 1. `"Red"`
