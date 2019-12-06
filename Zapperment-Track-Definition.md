@@ -635,9 +635,10 @@ sound brighter, you use the _brightness_ element like this:
 
 ##### ⚠️ Please Note
 
-We are not setting min to 0 and max to 127 – we are restricting the range here
-because if the filter is turned all the way down, no sound at all will be heard,
-and if it is cranked up all the way, the sound is too harsh.
+We are not setting min to 0 and max to 127 in the example above – we are
+restricting the range here because if the filter is turned all the way down, no
+sound at all will be heard, and if it is cranked up all the way, the sound is
+too harsh.
 
 While you could also limit the range in the Combinator controller, it is always
 best to limit the range on the end of Zapperment. Remember, the track definition
