@@ -1167,7 +1167,7 @@ to determine what the channel looks like in the Reason rack:
 | ![Light Olive](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-light-olive.png) | `"Light Olive"` |
 | ![Moss Green](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-moss-green.png) | `"Moss Green"` |
 | ![Kelly Green](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-kelly-green.png) | `"Kelly Green"` |
-| ![Asparagus](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-Asparagus.png) | `"Asparagus"` |
+| ![Asparagus](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-asparagus.png) | `"Asparagus"` |
 | ![Dark Green](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-dark-green.png) | `"Dark Green"` |
 | ![Camouflage Green](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-camouflage-green.png) | `"Camouflage Green"` |
 | ![Turquoise](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-turquoise.png) | `"Turquoise"` |
