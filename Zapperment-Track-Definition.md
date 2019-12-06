@@ -713,7 +713,7 @@ LFO.
 
 Defines how much vibrato is applied to the channel's sound. Vibratos are cyclic
 variations of the sound's pitch. Typically, this effect is created by a
-synthsizer's LFO, or an external LFO like the
+synthesizer's LFO, or an external LFO like the
 [Pulsar Dual LFO](https://www.reasonstudios.com/en/reason/utilities/pulsar)
 affecting a device's pitch.
 
