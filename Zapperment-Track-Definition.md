@@ -965,7 +965,32 @@ trombone and trumpet the audience likes best!
 
 #### channels.elements.type
 
-<!-- acoustic, electric, electronic -->
+The type element is used to describe what basic type of signal the channel is
+playing. There are only three types:
+
+| Name       | Key            |
+| ---------- | -------------- |
+| Acoustic   | `"acoustic"`   |
+| Electric   | `"electric"`   |
+| Electronic | `"electronic"` |
+
+- Use _acoustic_ for natural instruments and sounds, e.g. piano, strings, vocals
+- Use _electric_ for electrically amplified instruments, e.g. electric guitar,
+  bass or e-piano
+- Use _electronic_ for synthesizers and synthetic drum and percussion sounds
+
+Similar to the [channels.elements.timbre](#channelselementstimbre) element, the _type_ is
+a JSON object with keys that correspond to the keys in the
+table above and values that rate how much this
+channel sounds corresponds to the type on a scale from 0-127.
+
+- Type: object
+- Required (no default)
+- Controllable: yes
+
+####
+
+<!-- melody, solo, chords, arpeggio, bass line, hook, riff, lick, fill, hit -->
 
 #### channels.elements.texture
 
