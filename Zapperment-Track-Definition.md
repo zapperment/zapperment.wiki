@@ -903,10 +903,11 @@ To spare you too much calculating in your head, here's a handy table:
 | 111   | 87.5%      | ⅞ – seven eighths  |
 | 127   | 100%       | full               |
 
-## General MIDI Instruments
+## Timbres
 
-For setting timbres of channels in the Zapperment configuration, use the values
-in the list below. These are based on the
+For setting the [channels.elements.timbre](#channelselementstimbre) element of
+channels in the Zapperment configuration, use the values in the list below.
+These are based on the instruments of the
 [General MIDI standard](https://en.wikipedia.org/wiki/General_MIDI), with some
 changes and additions.
 
@@ -1151,38 +1152,37 @@ corresponds to the MIDI standard.
 Use one of the 32 “Reason colors” in [channels.meta.color](#channelsmetacolor)
 to determine what the channel looks like in the Reason rack:
 
-| Color | Value |
-| --- | --- |
-| ![Burgundy](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-burgundy.png) | `"Burgundy"` |
-| ![Red](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-red.png) | `"Red"` |
-| ![Orange](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-orange.png) | `"Orange"` |
-| ![Brown](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-brown.png) | `"Brown"` |
-| ![Ochre](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-ochre.png) | `"Ochre"` |
-| ![Peach](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-peach.png) | `"Peach"` |
-| ![Wheat](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-wheat.png) | `"Wheat"` |
-| ![Tangerine](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-tangerine.png) | `"Tangerine"` |
-| ![Pineapple](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-pineapple.png) | `"Pineapple"` |
-| ![Lemon](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-lemon.png) | `"Lemon"` |
-| ![Bright Lime](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-bright-lime.png) | `"Bright Lime"` |
-| ![Light Olive](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-light-olive.png) | `"Light Olive"` |
-| ![Moss Green](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-moss-green.png) | `"Moss Green"` |
-| ![Kelly Green](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-kelly-green.png) | `"Kelly Green"` |
-| ![Asparagus](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-asparagus.png) | `"Asparagus"` |
-| ![Dark Green](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-dark-green.png) | `"Dark Green"` |
+| Color                                                                                                                                  | Value                |
+| -------------------------------------------------------------------------------------------------------------------------------------- | -------------------- |
+| ![Burgundy](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-burgundy.png)                 | `"Burgundy"`         |
+| ![Red](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-red.png)                           | `"Red"`              |
+| ![Orange](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-orange.png)                     | `"Orange"`           |
+| ![Brown](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-brown.png)                       | `"Brown"`            |
+| ![Ochre](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-ochre.png)                       | `"Ochre"`            |
+| ![Peach](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-peach.png)                       | `"Peach"`            |
+| ![Wheat](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-wheat.png)                       | `"Wheat"`            |
+| ![Tangerine](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-tangerine.png)               | `"Tangerine"`        |
+| ![Pineapple](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-pineapple.png)               | `"Pineapple"`        |
+| ![Lemon](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-lemon.png)                       | `"Lemon"`            |
+| ![Bright Lime](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-bright-lime.png)           | `"Bright Lime"`      |
+| ![Light Olive](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-light-olive.png)           | `"Light Olive"`      |
+| ![Moss Green](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-moss-green.png)             | `"Moss Green"`       |
+| ![Kelly Green](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-kelly-green.png)           | `"Kelly Green"`      |
+| ![Asparagus](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-asparagus.png)               | `"Asparagus"`        |
+| ![Dark Green](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-dark-green.png)             | `"Dark Green"`       |
 | ![Camouflage Green](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-camouflage-green.png) | `"Camouflage Green"` |
-| ![Turquoise](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-turquoise.png) | `"Turquoise"` |
-| ![Blue in Green](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-blue-in-green.png) | `"Blue in Green"` |
-| ![Powder Blue](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-powder-blue.png) | `"Powder Blue"` |
-| ![Light Blue](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-light-blue.png) | `"Light Blue"` |
-| ![Sky Blue](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-sky-blue.png) | `"Sky Blue"` |
-| ![Steel Blue](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-steel-blue.png) | `"Steel Blue"` |
-| ![Slate Blue](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-slate-blue.png) | `"Slate Blue"` |
-| ![Dark Blue](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-dark-blue.png) | `"Dark Blue"` |
-| ![Pink](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-pink.png) | `"Pink"` |
-| ![Lilac](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-lilac.png) | `"Lilac"` |
-| ![Plum](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-plum.png) | `"Plum"` |
-| ![Neon Violet](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-neon-violet.png) | `"Neon Violet"` |
-| ![Deep Purple](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-deep-purple.png) | `"Deep Purple"` |
-| ![Graphite](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-graphite.png) | `"Graphite"` |
-| ![Bright Grey](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-bright-grey.png) | `"Bright Grey"` |
-
+| ![Turquoise](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-turquoise.png)               | `"Turquoise"`        |
+| ![Blue in Green](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-blue-in-green.png)       | `"Blue in Green"`    |
+| ![Powder Blue](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-powder-blue.png)           | `"Powder Blue"`      |
+| ![Light Blue](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-light-blue.png)             | `"Light Blue"`       |
+| ![Sky Blue](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-sky-blue.png)                 | `"Sky Blue"`         |
+| ![Steel Blue](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-steel-blue.png)             | `"Steel Blue"`       |
+| ![Slate Blue](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-slate-blue.png)             | `"Slate Blue"`       |
+| ![Dark Blue](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-dark-blue.png)               | `"Dark Blue"`        |
+| ![Pink](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-pink.png)                         | `"Pink"`             |
+| ![Lilac](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-lilac.png)                       | `"Lilac"`            |
+| ![Plum](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-plum.png)                         | `"Plum"`             |
+| ![Neon Violet](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-neon-violet.png)           | `"Neon Violet"`      |
+| ![Deep Purple](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-deep-purple.png)           | `"Deep Purple"`      |
+| ![Graphite](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-graphite.png)                 | `"Graphite"`         |
+| ![Bright Grey](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/reason-color-bright-grey.png)           | `"Bright Grey"`      |
