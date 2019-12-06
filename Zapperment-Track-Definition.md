@@ -904,8 +904,10 @@ synthesizer pad, you might configure something like this:
 
 ```json
 {
-  "aahChoir": 95,
-  "warmPad": 31
+  "timbre": {
+    "aahChoir": 95,
+    "warmPad": 31
+  }
 }
 ```
 
@@ -915,17 +917,19 @@ can be heard:
 
 ```json
 {
-  "bassDrum": 83,
-  "snareDrum": 54,
-  "closedHiHat": 77,
-  "openHiHat": 14
+  "timbre": {
+    "bassDrum": 83,
+    "snareDrum": 54,
+    "closedHiHat": 77,
+    "openHiHat": 14
+  }
 }
 ```
 
 Any of the timbres can be defined as controllable. For example, you might create
 a brass ensemble Combinator with three
-[NN-19](https://www.reasonstudios.com/en/reason/instruments/nn-19) samplers that play
-saxophone, trumpet and trombone:
+[NN-19](https://www.reasonstudios.com/en/reason/instruments/nn-19) samplers that
+play saxophone, trumpet and trombone:
 
 ![Timbre mixing combinator](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/timbre-mix-example.png)
 
