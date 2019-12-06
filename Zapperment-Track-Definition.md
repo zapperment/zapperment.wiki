@@ -106,7 +106,7 @@ your track. It is irrelevant for Zapperment's music mixing algorithms, but may
 be interesting for human readers of your configuration, and may be displayed on
 the Zapperment website when the track is playing.
 
-##### Example
+##### 💡 Example
 
 ```json
 {
@@ -330,7 +330,7 @@ JSON config relates to which parts in Reason more quickly.
 - Default: `null`
 - Controllable: no
 
-##### Tip
+##### 💡 Tip
 
 If you want to colorize not only the mixer channels of your Reason track, but
 also the Combinators that play your Zapperment channels,
@@ -387,7 +387,7 @@ By convention, Combinator button 1 is used to turn _playing_ on and off.
 | `true`  | The channel is playing, its sound output can be heard        |
 | `false` | The channel is not playing, its sound output cannot be heard |
 
-##### Example
+##### 💡 Example
 
 For our basic example, where only the bass and drums are playing, this would
 mean the [playing](#channelsplaying) element is set like this:
@@ -508,7 +508,7 @@ noise.
 - Default: `null`
 - Controllable: no (only the sub-elements can be controlled)
 
-##### Tip
+##### 💡 Tip
 
 This element is mainly used to describe to Zapperment what the channel sounds
 like, so in most cases, you won't have to make this a controllable element.
@@ -607,7 +607,7 @@ you omit it, Zapperment will assume that the sound is moderately bright.
 - Default: `95`
 - Controllable: yes
 
-##### Example
+##### 💡 Example
 
 Let's say your channel is playing a
 [Moog](https://en.wikipedia.org/wiki/Moog_synthesizer) type synth bass, using a
