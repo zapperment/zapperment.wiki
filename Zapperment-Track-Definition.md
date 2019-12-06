@@ -347,7 +347,7 @@ the “Advanced MIDI Device” in the Reason rack.
 
 ![Advanced MIDI Device](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/advanced-midi.png)
 
-### channels.midi.channel
+#### channels.midi.channel
 
 The MIDI channel over which Zapperment controls this channel – 1 to 16.
 
@@ -355,7 +355,7 @@ The MIDI channel over which Zapperment controls this channel – 1 to 16.
 - Default: `1`
 - Controllable: no
 
-### channels.midi.bus
+#### channels.midi.bus
 
 The MIDI bus over which Zapperment controls this channel – A to D.
 
@@ -369,7 +369,7 @@ buses x 16 MIDI channels).
 - Default: `"A"`
 - Controllable: no
 
-## channels.playing
+### channels.playing
 
 Determines whether or not a channel is playing – if its sound output can be
 heard.
@@ -491,7 +491,7 @@ influenced by feedback from the audience.
 - Controllable: no (only the elements themselves are controllable, not the whole
   elements object)
 
-### channels.elements.pitch
+#### channels.elements.pitch
 
 The pitch range of the music this channel is playing, specified by `min` and
 `max`.
@@ -522,7 +522,7 @@ That being said, there are scenarios where it _does_ make sense, for example:
   channel that plays the right hand only unless you activate the “left hand”
   button
 
-#### channels.elements.pitch.min
+##### channels.elements.pitch.min
 
 The lowest musical note this channel is playing.
 
@@ -532,9 +532,7 @@ The lowest musical note this channel is playing.
   used at all
 - Controllable: yes
 
-##### Valid Values
-
-#### channels.elements.pitch.max
+##### channels.elements.pitch.max
 
 The highest musical note this channel is playing.
 
@@ -544,7 +542,7 @@ The highest musical note this channel is playing.
   used at all
 - Controllable: yes
 
-### channels.elements.volume
+#### channels.elements.volume
 
 The volume at which the channel is playing. This will help Zapperment understand
 if this channel is very noticeable in the mix or if it is more of a background
@@ -559,7 +557,7 @@ the default volume of `95`, which would be a mixer fader at 75%.
 - Default: `95`
 - Controllable: yes
 
-### channels.elements.pan
+#### channels.elements.pan
 
 Use this to describe or control the stereo panorama position of the channel's
 output.
@@ -571,7 +569,7 @@ will be set.
 - Default: `{ "left": 63, "right": 63 }`
 - Controllable: no (but the sub-elements can be controlled)
 
-#### channels.elements.pan.left
+##### channels.elements.pan.left
 
 The leftmost position in the stereo panorama that the signal from this channel
 occupies.
@@ -582,7 +580,7 @@ occupies.
   at all
 - Controllable: yes
 
-#### channels.elements.pan.right
+##### channels.elements.pan.right
 
 The rightmost position in the stereo panorama that the signal from this channel
 occupies.
@@ -593,7 +591,7 @@ occupies.
   at all
 - Controllable: yes
 
-### channels.elements.brightness
+#### channels.elements.brightness
 
 This element describes how dull or bright the channel sounds. Technically, this
 means how many overtones the sound has.
@@ -646,7 +644,7 @@ is not just for defining how to control the sound, but also for describing what
 the sound is like – so setting _brightness_ to 127 should always mean: “Wow,
 it's super bright, it hurts!”
 
-### channels.elements.effects
+#### channels.elements.effects
 
 Reason has many, many effects devices to spice up the sound. This element
 describes which effects are used for the channel to which extend and allows you
@@ -664,7 +662,7 @@ like you can slap as many effects devices on a sound source in the Reason rack.
 For each device, you define a numerical value that describes how much of the
 effect is applied, or define a control that lets Zapperment decide for itself.
 
-#### channels.elements.effects.distortion
+##### channels.elements.effects.distortion
 
 ![Scream 4](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/scream4.jpg)
 
@@ -677,7 +675,7 @@ distortion are
 - Default: `0`
 - Controllable: yes
 
-#### channels.elements.effects.reverb
+##### channels.elements.effects.reverb
 
 ![RV7000 MkII](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/rv7000.jpg)
 
@@ -688,7 +686,7 @@ device: [RV7000 MkII](https://www.reasonstudios.com/en/reason/effects/rv7000).
 - Default: `0`
 - Controllable: yes
 
-#### channels.elements.effects.echo
+##### channels.elements.effects.echo
 
 ![The Echo](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/the-echo.jpg)
 
@@ -701,7 +699,7 @@ Typical Reason rack devices:
 - Default: `0`
 - Controllable: yes
 
-#### channels.elements.effects.tremolo
+##### channels.elements.effects.tremolo
 
 ![Pulveriser Demolition](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/pulveriser.jpg)
 
@@ -715,7 +713,7 @@ LFO.
 - Default: `0`
 - Controllable: yes
 
-#### channels.elements.effects.vibrato
+##### channels.elements.effects.vibrato
 
 ![Pulsar](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/pulsar.jpg)
 
@@ -729,7 +727,7 @@ affecting a device's pitch.
 - Default: `0`
 - Controllable: yes
 
-#### channels.elements.effects.chorus
+##### channels.elements.effects.chorus
 
 ![Quartet Chorus Ensemble](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/quartet.jpg)
 
@@ -744,7 +742,7 @@ that can be used for chorus.
 - Default: `0`
 - Controllable: yes
 
-#### channels.elements.effects.unison
+##### channels.elements.effects.unison
 
 ![Europa](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/europa.png)
 
@@ -757,7 +755,7 @@ has a powerful unison section.
 - Default: `0`
 - Controllable: yes
 
-#### channels.elements.effects.flanger
+##### channels.elements.effects.flanger
 
 ![Sweeper Modulation Effect](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/sweeper.jpg)
 
@@ -771,7 +769,7 @@ can be used for flanging.
 - Default: `0`
 - Controllable: yes
 
-#### channels.elements.effects.phaser
+##### channels.elements.effects.phaser
 
 ![Sweeper Modulation Effect](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/sweeper.jpg)
 
@@ -785,7 +783,7 @@ can be used for phasing.
 - Default: `0`
 - Controllable: yes
 
-#### channels.elements.effects.vocoder
+##### channels.elements.effects.vocoder
 
 ![BV512](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/bv512.jpg)
 
@@ -799,7 +797,7 @@ Reason.
 - Default: `0`
 - Controllable: yes
 
-#### channels.elements.effects.gater
+##### channels.elements.effects.gater
 
 ![Alligator Filter Gate](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/alligator.jpg)
 
@@ -813,7 +811,7 @@ in the Reason rack.
 - Default: `0`
 - Controllable: yes
 
-#### channels.elements.effects.filter
+##### channels.elements.effects.filter
 
 Defines how much filtering is applied to the channel's sound. For the sake of
 Zapperment configuration, by filtering, we mean filters effects that change the
@@ -830,7 +828,7 @@ synthesizer in the Reason rack.
 - Default: `0`
 - Controllable: yes
 
-#### channels.elements.effects.sidechain
+##### channels.elements.effects.sidechain
 
 ![MClass Compressor](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/m-compressor.jpg)
 
@@ -847,7 +845,7 @@ that was added in Reason 11.
 - Default: `0`
 - Controllable: yes
 
-#### channels.elements.effects.pitchshift
+##### channels.elements.effects.pitchshift
 
 ![Neptune Pitch Adjuster](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/neptune.jpg)
 
@@ -867,13 +865,13 @@ added in Reason 11.
 - Default: `0`
 - Controllable: yes
 
-### channels.elements.timbre
+#### channels.elements.timbre
 
-### channels.elements.texture
+#### channels.elements.texture
 
-### channels.elements.rhythm
+#### channels.elements.rhythm
 
-### channels.elements.mood
+#### channels.elements.mood
 
 # Addendum
 
