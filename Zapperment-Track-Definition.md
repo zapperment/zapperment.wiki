@@ -344,6 +344,8 @@ reason through MIDI.
 The settings for bus and channel correspond to the configuration in Reason in
 the “Advanced MIDI Device” in the Reason rack.
 
+![Advanced MIDI Device](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/advanced-midi.png)
+
 ### channels.midi.channel
 
 The MIDI channel over which Zapperment controls this channel – 1 to 16.
@@ -844,12 +846,12 @@ that was added in Reason 11.
 ![Neptune Pitch Adjuster](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/neptune.jpg)
 
 Defines how much pitch shifting is applied to the channel's signal. Typically
-used for vocals, pitch shift changes the pitch. Pitch shifters can sound natural
-to create additional voices for making a choir out of a solo voice or fix a
-singer's lacking talent. They can also sound extreme to create the kind of robot
-voice that is popular in genres like trap.
+used for vocals. Pitch shifters can sound natural to create additional voices
+for making a choir out of a solo voice or make up for a singer's lacking talent.
+They can also sound extreme to create the kind of robot voice that is popular in
+genres like trap.
 
-In the reason rack, this is done with the
+In the Reason rack, this is typically done with the
 [Neptune Pitch Adjuster](https://www.reasonstudios.com/en/reason/effects/neptune)
 or the
 [Polar Dual Pitch Shifter](https://www.reasonstudios.com/en/reason/rack-extensions/polar)
@@ -902,7 +904,7 @@ To spare you too much calculating in your head, here's a handy table:
 For setting timbres of channels in the Zapperment configuration, use the values
 in the list below. These are based on the
 [General MIDI standard](https://en.wikipedia.org/wiki/General_MIDI), with some
-changes or additions.
+changes and additions.
 
 ### Piano
 
