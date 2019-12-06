@@ -933,6 +933,36 @@ play saxophone, trumpet and trombone:
 
 ![Timbre mixing combinator](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/timbre-mix-example.png)
 
+The JSON code would look like this:
+
+```json
+{
+  "timbre": {
+    "sopranoSax": {
+      "rotary1": {
+        "min": 0,
+        "max": 127
+      }
+    },
+    "trombone": {
+      "rotary2": {
+        "min": 0,
+        "max": 127
+      }
+    },
+    "trumpet": {
+      "rotary3": {
+        "min": 0,
+        "max": 127
+      }
+    }
+  }
+}
+```
+
+Now Zapperment can take control and find out which combination of saxophone,
+trombone and trumpet like best!
+
 #### channels.elements.type
 
 <!-- acoustic, electric, electronic -->
