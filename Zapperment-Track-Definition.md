@@ -743,6 +743,10 @@ changing period. Besides the basic CF-101 device, in Reason 11 and later, the
 [Sweeper Modulation Effect](https://www.reasonstudios.com/en/reason/effects/sweeper)
 can be used for flanging.
 
+- Type: number (integer 0-127)
+- Default: `0`
+- Controllable: yes
+
 #### channels.elements.effects.phaser
 
 Defines how much phaser is applied to the channel's sound. Phasers add a series
@@ -751,15 +755,83 @@ time. Besides the basic PH-90 device, in Reason 11 and later, the
 [Sweeper Modulation Effect](https://www.reasonstudios.com/en/reason/effects/sweeper)
 can be used for phasing.
 
+- Type: number (integer 0-127)
+- Default: `0`
+- Controllable: yes
+
 #### channels.elements.effects.vocoder
+
+Defines how much vocoder is applied to the channel's sound. Vocoders allow to
+change the sound texture and pitch to be changed independently, creating “robot
+voice” kinds of effects. This is typically done with the
+[BV512[(https://www.reasonstudios.com/en/reason/effects/bv-512)] rack device in
+Reason.
+
+- Type: number (integer 0-127)
+- Default: `0`
+- Controllable: yes
 
 #### channels.elements.effects.gater
 
+Defines how much gating is applied to the channel's sound. Gating is a technique
+where modulation of frequency and/or volume is applied rhythmically. It is
+popular in genres like trance and typically done with the
+[Alligator Filter Gate](https://www.reasonstudios.com/en/reason/effects/alligator)
+in the Reason rack.
+
+- Type: number (integer 0-127)
+- Default: `0`
+- Controllable: yes
+
 #### channels.elements.effects.filter
+
+Defines how much filtering is applied to the channel's sound. For the sake of
+Zapperment configuration, by filtering, we mean filters effects that change the
+sound over time, like a sweeping effect. If filters are applied rhythmically
+rather than changing more slowly, use
+[channels.elements.effects.gater](#channelselementseffectsgater) instead. We
+don't distinguish between low-pass, high-pass, band-pass or notch here – if it
+is sweeping, it's a filter effect.
+
+Besides the basic ECF-42, filter effects can be done with pretty much any
+synthesizer in the Reason rack.
+
+- Type: number (integer 0-127)
+- Default: `0`
+- Controllable: yes
 
 #### channels.elements.effects.sidechain
 
+Defines how much sidechaining is applied to the channel's sound. Sidechain
+compression means the dynamics of one signal is feed into a compressor to
+control the dynamics of another, producing “pumping” effects. Typical devices
+for this are the
+[MClass Compressor](https://www.reasonstudios.com/en/reason/effects/m-compressor)
+or the
+[Master Bus Compressor](https://www.reasonstudios.com/en/reason/effects/master-bus-compressor)
+that was added in Reason 11.
+
+- Type: number (integer 0-127)
+- Default: `0`
+- Controllable: yes
+
 #### channels.elements.effects.pitchshift
+
+Defines how much pitch shifting is applied to the channel's signal. Typically
+used for vocals, pitch shift changes the pitch. Pitch shifters can sound natural
+to create additional voices for making a choir out of a solo voice or fix a
+singer's lacking talent. They can also sound extreme to create the kind of robot
+voice that is popular in genres like trap.
+
+In the reason rack, this is done with the
+[Neptune Pitch Adjuster](https://www.reasonstudios.com/en/reason/effects/neptune)
+or the
+[Polar Dual Pitch Shifter](https://www.reasonstudios.com/en/reason/rack-extensions/polar)
+added in Reason 11.
+
+- Type: number (integer 0-127)
+- Default: `0`
+- Controllable: yes
 
 ### channels.elements.timbre
 
