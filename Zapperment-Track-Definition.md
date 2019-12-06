@@ -764,7 +764,7 @@ can be used for phasing.
 Defines how much vocoder is applied to the channel's sound. Vocoders allow to
 change the sound texture and pitch to be changed independently, creating “robot
 voice” kinds of effects. This is typically done with the
-[BV512[(https://www.reasonstudios.com/en/reason/effects/bv-512)] rack device in
+[BV512](https://www.reasonstudios.com/en/reason/effects/bv-512) rack device in
 Reason.
 
 - Type: number (integer 0-127)
