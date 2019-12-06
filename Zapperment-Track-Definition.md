@@ -243,7 +243,8 @@ Creative Commons license will be rejected.
 
 ## tempo
 
-The tempo at which this Zapperment track is playing, measured in beats per minute (BPM).
+The tempo at which this Zapperment track is playing, measured in beats per
+minute (BPM).
 
 - Type: number (integer or floating point, 1–999)
 - Default: `120`
@@ -632,9 +633,11 @@ sound brighter, you use the _brightness_ element like this:
 }
 ```
 
-Note how we are not setting min to 0 and max to 127 – we are restricting the
-range here because if the filter is turned all the way down, no sound at all
-will be heard, and if it is cranked up all the way, the sound is too harsh.
+##### ⚠️ Please Note
+
+We are not setting min to 0 and max to 127 – we are restricting the range here
+because if the filter is turned all the way down, no sound at all will be heard,
+and if it is cranked up all the way, the sound is too harsh.
 
 While you could also limit the range in the Combinator controller, it is always
 best to limit the range on the end of Zapperment. Remember, the track definition
