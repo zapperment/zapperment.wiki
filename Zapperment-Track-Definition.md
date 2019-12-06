@@ -84,12 +84,16 @@ reference section.
       - [reverb](#channelselementseffectsreverb)
       - [echo](#channelselementseffectsecho)
       - [tremolo](#channelselementseffectstremolo)
+      - [vibrato](#channelselementseffectsvibrato)
       - [chorus](#channelselementseffectschorus)
+      - [unison](#channelselementseffectsunison)
       - [flanger](#channelselementseffectsflanger)
       - [phaser](#channelselementseffectsphaser)
       - [vocoder](#channelselementseffectsvocoder)
+      - [gater](#channelselementseffectsgater)
       - [filter](#channelselementseffectsfilter)
       - [sidechain](#channelselementseffectssidechain)
+      - [pitchshift](#channelselementseffectspitchshift)
     - [timbre](#channelselementstimbre)
     - [texture](#channelselementstexture)
     - [rhythm](#channelselementsrhythm)
@@ -755,7 +759,7 @@ can be used for phasing.
 
 #### channels.elements.effects.sidechain
 
-#### channels.elements.effects.pitchShift
+#### channels.elements.effects.pitchshift
 
 ### channels.elements.timbre
 
