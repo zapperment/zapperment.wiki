@@ -658,6 +658,8 @@ effect is applied, or define a control that lets Zapperment decide for itself.
 
 #### channels.elements.effects.distortion
 
+![Scream 4](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/scream4.jpg)
+
 This defines how distorted the sound is. Typical Reason rack devices for
 distortion are
 [Scream 4](https://www.reasonstudios.com/en/reason/effects/scream-4) and
@@ -669,6 +671,8 @@ distortion are
 
 #### channels.elements.effects.reverb
 
+![RV7000 MkII](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/rv7000.jpg)
+
 Defines how much reverb is applied to the channel's sound. Typical Reason rack
 device: [RV7000 MkII](https://www.reasonstudios.com/en/reason/effects/rv7000).
 
@@ -677,6 +681,8 @@ device: [RV7000 MkII](https://www.reasonstudios.com/en/reason/effects/rv7000).
 - Controllable: yes
 
 #### channels.elements.effects.echo
+
+![The Echo](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/the-echo.jpg)
 
 Defines how much echo is applied to the channel's sound, also known as delay.
 Typical Reason rack devices:
@@ -688,6 +694,8 @@ Typical Reason rack devices:
 - Controllable: yes
 
 #### channels.elements.effects.tremolo
+
+![Pulveriser Demolition](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/pulveriser.jpg)
 
 Defines how much tremolo is applied to the channel's sound. Tremolos are cyclic
 variations of the sound's volume. Typical Reason rack device:
@@ -701,6 +709,8 @@ LFO.
 
 #### channels.elements.effects.vibrato
 
+![Pulsar](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/pulsar.jpg)
+
 Defines how much vibrato is applied to the channel's sound. Vibratos are cyclic
 variations of the sound's pitch. Typically, this effect is created by a
 synthsizer's LFO, or an external LFO like the
@@ -712,6 +722,8 @@ affecting a device's pitch.
 - Controllable: yes
 
 #### channels.elements.effects.chorus
+
+![Quartet Chorus Ensemble](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/quartet.jpg)
 
 Defines how much chorus is applied to the channel's sound. Chorus effects add
 warmth and depth to the sound. Some synthesizers in Reason like
@@ -726,6 +738,8 @@ that can be used for chorus.
 
 #### channels.elements.effects.unison
 
+![Europa](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/europa.png)
+
 Defines how much unison is applied to the channel's sound. Unison fattens up the
 sound by duplicating voices with detune. Besides the basic UN-16 device, the
 [Europa](https://www.reasonstudios.com/en/reason/instruments/europa) synthesizer
@@ -736,6 +750,8 @@ has a powerful unison section.
 - Controllable: yes
 
 #### channels.elements.effects.flanger
+
+![Sweeper Modulation Effect](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/sweeper.jpg)
 
 Defines how much flanging is applied to the channel's sound. Flangers add an
 additional voice to the signal which is delayed by a small and gradually
@@ -749,6 +765,8 @@ can be used for flanging.
 
 #### channels.elements.effects.phaser
 
+![Sweeper Modulation Effect](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/sweeper.jpg)
+
 Defines how much phaser is applied to the channel's sound. Phasers add a series
 of peaks and troughs to the signal's frequency spectrum that are modulated over
 time. Besides the basic PH-90 device, in Reason 11 and later, the
@@ -761,6 +779,8 @@ can be used for phasing.
 
 #### channels.elements.effects.vocoder
 
+![BV512](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/bv512.jpg)
+
 Defines how much vocoder is applied to the channel's sound. Vocoders allow to
 change the sound texture and pitch to be changed independently, creating “robot
 voice” kinds of effects. This is typically done with the
@@ -772,6 +792,8 @@ Reason.
 - Controllable: yes
 
 #### channels.elements.effects.gater
+
+![Alligator Filter Gate](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/alligator.jpg)
 
 Defines how much gating is applied to the channel's sound. Gating is a technique
 where modulation of frequency and/or volume is applied rhythmically. It is
@@ -802,6 +824,8 @@ synthesizer in the Reason rack.
 
 #### channels.elements.effects.sidechain
 
+![MClass Compressor](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/m-compressor.jpg)
+
 Defines how much sidechaining is applied to the channel's sound. Sidechain
 compression means the dynamics of one signal is feed into a compressor to
 control the dynamics of another, producing “pumping” effects. Typical devices
@@ -816,6 +840,8 @@ that was added in Reason 11.
 - Controllable: yes
 
 #### channels.elements.effects.pitchshift
+
+![Neptune Pitch Adjuster](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/neptune.jpg)
 
 Defines how much pitch shifting is applied to the channel's signal. Typically
 used for vocals, pitch shift changes the pitch. Pitch shifters can sound natural
