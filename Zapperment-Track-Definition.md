@@ -95,6 +95,7 @@ reference section.
       - [sidechain](#channelselementseffectssidechain)
       - [pitchshift](#channelselementseffectspitchshift)
     - [timbre](#channelselementstimbre)
+    - [type](#channelselementstype)
     - [texture](#channelselementstexture)
     - [rhythm](#channelselementsrhythm)
     - [mood](#channelselementsmood)
@@ -867,6 +868,71 @@ added in Reason 11.
 
 #### channels.elements.timbre
 
+The _timbre_ element describes to Zapperment what the channel sounds like by
+using the names of well-known musical instruments. Select from one of the
+[pre-defined timbres](#timbres) to approximate the sound.
+
+Of course, many times you will find that your sound is so unique that it doesn't
+properly match any of the available timbres. In this case, just try to come up
+with something as close as possible using what's available.
+
+You can mix any number of timbres you like to describe the channel sound.
+
+The _timbre_ element is a JSON object with keys that correspond to the keys in
+the [timbre tables](#timbres) in the Addendum and values that rate how much this
+channel sounds like this timbre on a scale from 0-127.
+
+- Type: object
+- Required (no default)
+- Controllable: yes
+
+##### 💡 Examples
+
+This is the most basic way of defining the timbre for a channel that plays a
+piano sound:
+
+```json
+{
+  "timbre": {
+    "acousticGrandPiano": 127
+  }
+}
+```
+
+If you have a sound that kind of sounds like a choir, but also somewhat like a
+synthesizer pad, you might configure something like this:
+
+```json
+{
+  "aahChoir": 95,
+  "warmPad": 31
+}
+```
+
+For a channel that plays a drum beat, you can use the drum and percussion
+timbres. The values should represent how dominantly (loud and often) the sound
+can be heard:
+
+```json
+{
+  "bassDrum": 83,
+  "snareDrum": 54,
+  "closedHiHat": 77,
+  "openHiHat": 14
+}
+```
+
+Any of the timbres can be defined as controllable. For example, you might create
+a brass ensemble Combinator with three
+[NN-19](https://www.reasonstudios.com/en/reason/instruments/nn-19) samplers that play
+saxophone, trumpet and trombone:
+
+![Timbre mixing combinator](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/timbre-mix-example.png)
+
+#### channels.elements.type
+
+<!-- acoustic, electric, electronic -->
+
 #### channels.elements.texture
 
 #### channels.elements.rhythm
@@ -913,188 +979,221 @@ changes and additions.
 
 ### Piano
 
-- `"Acoustic Grand Piano"`
-- `"Bright Acoustic Piano"`
-- `"Rhodes Electric Piano"`
-- `"Pianet Electric Piano"`
-- `"Wurlitzer Electric Piano"`
-- `"Digital Electric Piano"`
-- `"Harpsichord"`
-- `"Clavinet"`
+| Name                     | Key                        |
+| ------------------------ | -------------------------- |
+| Acoustic Grand Piano     | `"acousticGrandPiano"`     |
+| Bright Acoustic Piano    | `"brightAcousticPiano"`    |
+| Rhodes Electric Piano    | `"rhodesElectricPiano"`    |
+| Pianet Electric Piano    | `"pianetElectricPiano"`    |
+| Wurlitzer Electric Piano | `"wurlitzerElectricPiano"` |
+| Digital Electric Piano   | `"digitalElectricPiano"`   |
+| Harpsichord              | `"harpsichord"`            |
+| Clavinet                 | `"clavinet"`               |
 
 ### Chromatic Percussion
 
-- `"Celesta"`
-- `"Glockenspiel"`
-- `"Music Box"`
-- `"Vibraphone"`
-- `"Marimba"`
-- `"Xylophone"`
-- `"Tubular Bells"`
-- `"Dulcimer"`
+| Name          | Key              |
+| ------------- | ---------------- |
+| Celesta       | `"celesta"`      |
+| Glockenspiel  | `"glockenspiel"` |
+| Music Box     | `"music Box"`    |
+| Vibraphone    | `"vibraphone"`   |
+| Marimba       | `"marimba"`      |
+| Xylophone     | `"xylophone"`    |
+| Tubular Bells | `"tubularBells"` |
+| Dulcimer      | `"dulcimer"`     |
 
 ### Organ
 
-- `"Drawbar Organ"`
-- `"Percussive Organ"`
-- `"Rock Organ"`
-- `"Church Organ"`
-- `"Reed Organ"`
-- `"Accordion"`
-- `"Harmonica"`
-- `"Tango Accordion"`
+| Name             | Key                 |
+| ---------------- | ------------------- |
+| Drawbar Organ    | `"drawbarOrgan"`    |
+| Percussive Organ | `"percussiveOrgan"` |
+| Rock Organ       | `"rockOrgan"`       |
+| Church Organ     | `"churchOrgan"`     |
+| Reed Organ       | `"reedOrgan"`       |
+| Accordion        | `"accordion"`       |
+| Harmonica        | `"harmonica"`       |
+| Tango Accordion  | `"tangoAccordion"`  |
 
 ### Guitar
 
-- `"Nylon Acoustic Guitar"`
-- `"Steel Acoustic Guitar"`
-- `"Jazz Electric Guitar"`
-- `"Clean Electric Guitar"`
-- `"Muted Electric Guitar"`
-- `"Overdriven Guitar"`
-- `"Distortion Guitar"`
-- `"Guitar Harmonics"`
-- `"Guitar Fret Noise"`
+| Name                  | Key                     |
+| --------------------- | ----------------------- |
+| Nylon Acoustic Guitar | `"nylonAcousticGuitar"` |
+| Steel Acoustic Guitar | `"steelAcousticGuitar"` |
+| Jazz Electric Guitar  | `"jazzElectricGuitar"`  |
+| Clean Electric Guitar | `"cleanElectricGuitar"` |
+| Muted Electric Guitar | `"mutedElectricGuitar"` |
+| Overdriven Guitar     | `"overdrivenGuitar"`    |
+| Distortion Guitar     | `"distortionGuitar"`    |
+| Guitar Harmonics      | `"guitarHarmonics"`     |
+| Guitar Fret Noise     | `"guitarFretNoise"`     |
 
 ### Bass
 
-- `"Acoustic Bass"`
-- `"Fingered Electric Bass"`
-- `"Picked Electric Bass"`
-- `"Fretless Bass"`
-- `"Slap Bass"`
-- `"Bass Fret Noise"`
-- `"Synth Bass"`
+| Name                   | Key                      |
+| ---------------------- | ------------------------ |
+| Acoustic Bass          | `"acousticBass"`         |
+| Fingered Electric Bass | `"fingeredElectricBass"` |
+| Picked Electric Bass   | `"pickedElectricBass"`   |
+| Fretless Bass          | `"fretlessBass"`         |
+| Slap Bass              | `"slapBass"`             |
+| Bass Fret Noise        | `"bassFretNoise"`        |
+| Analogue Synth Bass    | `"analogueSynthBass"`    |
+| Digital Synth Bass     | `"digitalSynthBass"`     |
 
 ### Strings
 
-- `"Violin"`
-- `"Viola"`
-- `"Cello"`
-- `"Contrabass"`
-- `"Tremolo Strings"`
-- `"Pizzicato Strings"`
-- `"Orchestral Harp"`
-- `"Timpani"`
+| Name              | Key                  |
+| ----------------- | -------------------- |
+| Violin            | `"violin"`           |
+| Viola             | `"viola"`            |
+| Cello             | `"cello"`            |
+| Contrabass        | `"contrabass"`       |
+| Tremolo Strings   | `"tremoloStrings"`   |
+| Pizzicato Strings | `"pizzicatoStrings"` |
+| Orchestral Harp   | `"orchestralHarp"`   |
+| Timpani           | `"timpani"`          |
 
 ### Ensemble
 
-- `"String Ensemble"`
-- `"Synth Strings"`
-- `"Aah Choir Aahs"`
-- `"Ooh Choir"`
-- `"Synth Choir"`
-- `"Orchestra Hit"`
+| Name            | Key                |
+| --------------- | ------------------ |
+| String Ensemble | `"stringEnsemble"` |
+| Synth Strings   | `"synthStrings"`   |
+| Aah Choir       | `"aahChoir"`       |
+| Ooh Choir       | `"oohChoir"`       |
+| Synth Choir     | `"synthChoir"`     |
+| Orchestra Hit   | `"orchestraHit"`   |
 
 ### Brass
 
-- `"Trumpet"`
-- `"Trombone"`
-- `"Tuba"`
-- `"Muted Trumpet"`
-- `"French Horn"`
-- `"Brass Section"`
-- `"Synth Brass"`
+| Name          | Key              |
+| ------------- | ---------------- |
+| Trumpet       | `"trumpet"`      |
+| Trombone      | `"trombone"`     |
+| Tuba          | `"tuba"`         |
+| Muted Trumpet | `"mutedTrumpet"` |
+| French Horn   | `"frenchHorn"`   |
+| Brass Section | `"brassSection"` |
+| Synth Brass   | `"synthBrass"`   |
 
 ### Reed
 
-- `"Soprano Sax"`
-- `"Alto Sax"`
-- `"Tenor Sax"`
-- `"Baritone Sax"`
-- `"Oboe"`
-- `"English Horn"`
-- `"Bassoon"`
-- `"Clarinet"`
+| Name         | Key             |
+| ------------ | --------------- |
+| Soprano Sax  | `"sopranoSax"`  |
+| Alto Sax     | `"altoSax"`     |
+| Tenor Sax    | `"tenorSax"`    |
+| Baritone Sax | `"baritoneSax"` |
+| Oboe         | `"oboe"`        |
+| English Horn | `"englishHorn"` |
+| Bassoon      | `"bassoon"`     |
+| Clarinet     | `"clarinet"`    |
 
 ### Pipe
 
-- `"Piccolo"`
-- `"Flute"`
-- `"Recorder"`
-- `"Pan Flute"`
-- `"Blown Bottle"`
-- `"Shakuhachi"`
-- `"Whistle"`
-- `"Ocarina"`
+| Name         | Key             |
+| ------------ | --------------- |
+| Piccolo      | `"piccolo"`     |
+| Flute        | `"flute"`       |
+| Recorder     | `"recorder"`    |
+| Pan Flute    | `"panFlute"`    |
+| Blown Bottle | `"blownBottle"` |
+| Shakuhachi   | `"shakuhachi"`  |
+| Whistle      | `"whistle"`     |
+| Ocarina      | `"ocarina"`     |
 
 ### Synth Lead
 
-- `"Square Lead"`
-- `"Sawtooth Lead"`
-- `"Calliope Lead"`
-- `"Chiff Lead"`
-- `"Charang Lead"`
-- `"Voice Lead"`
-- `"Fifth Lead"`
+| Name          | Key              |
+| ------------- | ---------------- |
+| Square Lead   | `"squareLead"`   |
+| Sawtooth Lead | `"sawtoothLead"` |
+| Calliope Lead | `"calliopeLead"` |
+| Chiff Lead    | `"chiffLead"`    |
+| Charang Lead  | `"charangLead"`  |
+| Voice Lead    | `"voiceLead"`    |
+| Fifth Lead    | `"fifthLead"`    |
 
 ### Synth Pad
 
-- `"New Age Pad"`
-- `"Warm Pad"`
-- `"Polysynth Pad"`
-- `"Choir Pad"`
-- `"Bowed Pad"`
-- `"Metallic Pad"`
-- `"Halo Pad"`
-- `"Sweep Pad"`
+| Name          | Key              |
+| ------------- | ---------------- |
+| New Age Pad   | `"newAgePad"`    |
+| Warm Pad      | `"warmPad"`      |
+| Polysynth Pad | `"polysynthPad"` |
+| Choir Pad     | `"choirPad"`     |
+| Bowed Pad     | `"bowedPad"`     |
+| Metallic Pad  | `"metallicPad"`  |
+| Halo Pad      | `"haloPad"`      |
+| Sweep Pad     | `"sweepPad"`     |
 
 ### Ethnic
 
-- `"Sitar"`
-- `"Banjo"`
-- `"Shamisen"`
-- `"Koto"`
-- `"Kalimba"`
-- `"Bagpipe"`
-- `"Fiddle"`
-- `"Shanai"`
+| Name     | Key          |
+| -------- | ------------ |
+| Sitar    | `"sitar"`    |
+| Banjo    | `"banjo"`    |
+| Shamisen | `"shamisen"` |
+| Koto     | `"koto"`     |
+| Kalimba  | `"kalimba"`  |
+| Bagpipe  | `"bagpipe"`  |
+| Fiddle   | `"fiddle"`   |
+| Shanai   | `"shanai"`   |
 
 ### Percussive
 
-- `"Tinkle Bell"`
-- `"Agogo"`
-- `"Steel Drums"`
-- `"Woodblock"`
-- `"Taiko Drum"`
-- `"Melodic Tom"`
-- `"Synth Drum"`
-- `"Reverse Cymbal"`
+| Name           | Key               |
+| -------------- | ----------------- |
+| Tinkle Bell    | `"tinkleBell"`    |
+| Agogo          | `"agogo"`         |
+| Steel Drums    | `"steelDrums"`    |
+| Woodblock      | `"woodblock"`     |
+| Taiko Drum     | `"taikoDrum"`     |
+| Melodic Tom    | `"melodicTom"`    |
+| Synth Drum     | `"synthDrum"`     |
+| Reverse Cymbal | `"reverseCymbal"` |
 
 ### Sound Effects
 
-- `"Synth Sound Effect"`
-- `"Natural Sound Effect"`
-- `"Noise"`
+| Name                 | Key                    |
+| -------------------- | ---------------------- |
+| Synth Sound Effect   | `"synthSoundEffect"`   |
+| Natural Sound Effect | `"naturalSoundEffect"` |
+| Noise                | `"noise"`              |
 
 ### Drums and Percussion
 
-- `"Bass Drum"`
-- `"Rimshot"`
-- `"Snare Drum"`
-- `"Hand Clap"`
-- `"Tom-tom"`
-- `"Closed Hi-Hat"`
-- `"Open Hi-Hat"`
-- `"Crash Cymbal"`
-- `"Ride Cymbal"`
-- `"Ride Bell"`
-- `"Splash Cymbal"`
-- `"Tamborine"`
-- `"Cowbell"`
-- `"Vibra Slap"`
-- `"Bongo"`
-- `"Conga"`
-- `"Timbale"`
-- `"Agogo"`
-- `"Cabasa"`
-- `"Maracas"`
-- `"Whistle"`
-- `"Guiro"`
-- `"Claves"`
-- `"Wood Block"`
-- `"Cuica"`
-- `"Triangle"`
+| Name          | Key              |
+| ------------- | ---------------- |
+| Bass Drum     | `"bassDrum"`     |
+| Rimshot       | `"rimshot"`      |
+| Snare Drum    | `"snareDrum"`    |
+| Hand Clap     | `"handClap"`     |
+| Tom-tom       | `"tomTom"`       |
+| Closed Hi-Hat | `"closedHiHat"`  |
+| Open Hi-Hat   | `"openHiHat"`    |
+| Crash Cymbal  | `"crashCymbal"`  |
+| Ride Cymbal   | `"rideCymbal"`   |
+| Ride Bell     | `"rideBell"`     |
+| Splash Cymbal | `"splashCymbal"` |
+| Tamborine     | `"tamborine"`    |
+| Cowbell       | `"cowbell"`      |
+| Vibra Slap    | `"vibraSlap"`    |
+| Bongo         | `"bongo"`        |
+| Conga         | `"conga"`        |
+| Timbale       | `"timbale"`      |
+| Agogo         | `"agogo"`        |
+| Cabasa        | `"cabasa"`       |
+| Maracas       | `"maracas"`      |
+| Whistle       | `"whistle"`      |
+| Guiro         | `"guiro"`        |
+| Claves        | `"claves"`       |
+| Wood Block    | `"woodBlock"`    |
+| Cuica         | `"cuica"`        |
+| Triangle      | `"triangle"`     |
 
 ## Note Names
 
