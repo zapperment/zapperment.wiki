@@ -237,15 +237,15 @@ recommend using a permissive, open license for your work, such as
 Pull requests to Zapperment with Reason tracks that are not published under the
 Creative Commons license will be rejected.
 
-- Type: string or `null`
+- Type: string
 - Default: `"Creative Commons Attribution 4.0 International"`
 - Controllable: no
 
 ## tempo
 
-The tempo at which this Zapperment track is playing.
+The tempo at which this Zapperment track is playing, measured in beats per minute (BPM).
 
-- Type: number (integer or floating point, not zero)
+- Type: number (integer or floating point, 1–999)
 - Default: `120`
 - Controllable: yes
 
@@ -254,7 +254,7 @@ The tempo at which this Zapperment track is playing.
 How many bars Zapperment will play before changing the scene. Most likely,
 you'll want to use multiples of 4 for this, e.g. 4, 8, 16 or 32.
 
-- Type: number (integers only, not zero)
+- Type: number (integer, 1-999)
 - Default: `4`
 - Controllable: yes – while it is not recommended to let Zapperment control
   this, it may make for interesting experiments
@@ -264,7 +264,7 @@ you'll want to use multiples of 4 for this, e.g. 4, 8, 16 or 32.
 Number of beats per musical measure. In 99.99% of all cases, you'll want to use
 the default 4, which defines common four-four time.
 
-- Type: number (integers only, not zero)
+- Type: number (integer, 1-16)
 - Default: `4`
 - Controllable: no
 
@@ -350,7 +350,7 @@ the “Advanced MIDI Device” in the Reason rack.
 
 The MIDI channel over which Zapperment controls this channel – 1 to 16.
 
-- Type: number (integer, valid values are 1 to 16)
+- Type: number (integer 1 to 16)
 - Default: `1`
 - Controllable: no
 
