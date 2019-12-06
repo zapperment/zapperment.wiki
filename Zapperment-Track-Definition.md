@@ -597,7 +597,7 @@ occupies.
 This element describes how dull or bright the channel sounds. Technically, this
 means how many overtones the sound has.
 
-A classical example is a synthesizer's cutoff frequency: If the cutoff is turned
+A classic example is a synthesizer's cutoff frequency: If the cutoff is turned
 down, the sound is dull, when is turned up, it gets brighter.
 
 It is recommended to always use this, be it as a fixed or controlled element. If
@@ -615,6 +615,8 @@ Let's say your channel is playing a
 device. The subtractor is sitting in a Combinator. You assign rotary knob 1 to
 the Subtractor's filter frequency. You can now make the sound brighter by
 rotating the knob, yay!
+
+![Example for controlling brightness](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/brightness-example.png)
 
 To make Zapperment understand that it, too, can rotate that knob to make the
 sound brighter, you use the _brightness_ element like this:
