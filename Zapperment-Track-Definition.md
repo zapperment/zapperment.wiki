@@ -130,7 +130,7 @@ the Zapperment website when the track is playing.
 }
 ```
 
-##### Please Note
+##### ⚠️ Please Note
 
 - **Meta information may be displayed publicly** – do not include any
   information you do not want to be shown on the Zapperment website or anywhere
