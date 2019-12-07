@@ -1138,7 +1138,7 @@ sound, without any controls, the JSON code looks like this:
 
 Create a channel that gives Zapperment control over which pattern the
 [Drum Sequencer](https://www.reasonstudios.com/shop/rack-extension/drum-sequencer/)
-is playing through rotary know 1:
+is playing through rotary knob 1:
 
 [[/images/drum-example.png|Zapperment channel with drum pattern control]]
 
@@ -1244,29 +1244,42 @@ by a channel creates. This is the most unscientific, subjective element, but
 possibly also the most powerful, if the producers of Zapperment tracks get it
 right.
 
-| Value       | Key             |
-| ----------- | --------------- |
-| Aggressive  | `"Aggressive"`  |
-| Agitated    | `"agitated"`    |
-| Busy        | `"busy"`        |
-| Confusing   | `"confusing"`   |
-| Depressing  | `"depressing"`  |
-| Dramatic    | `"dramatic"`    |
-| Erotic      | `"erotic"`      |
-| Euphoric    | `"euphoric"`    |
-| Happy       | `"happy"`       |
-| Hectic      | `"hectic"`      |
-| Heroic      | `"heroic"`      |
-| Hypnotic    | `"hypnotic"`    |
-| Meditative  | `"meditative"`  |
-| Melancholic | `"melancholic"` |
-| Peaceful    | `"peaceful"`    |
-| Psychedelic | `"psychedelic"` |
-| Relaxed     | `"relaxed"`     |
-| Sad         | `"sad"`         |
-| Scary       | `"scary"`       |
-| Serene      | `"serene"`      |
-| Stressful   | `"stressful"`   |
+| Value        | Key              |
+| ------------ | ---------------- |
+| Aggressive   | `"aggressive"`   |
+| Agitated     | `"agitated"`     |
+| Bright       | `"bright"`       |
+| Brutal       | `"brutal"`       |
+| Busy         | `"busy"`         |
+| Cheesy       | `"cheesy"`       |
+| Confusing    | `"confusing"`    |
+| Cute         | `"cute"`         |
+| Dark         | `"dark"`         |
+| Depressing   | `"depressing"`   |
+| Dramatic     | `"dramatic"`     |
+| Erotic       | `"erotic"`       |
+| Euphoric     | `"euphoric"`     |
+| Funky        | `"funky"`        |
+| Funny        | `"funny"`        |
+| Happy        | `"happy"`        |
+| Heavy        | `"heavy"`        |
+| Hectic       | `"hectic"`       |
+| Heroic       | `"heroic"`       |
+| Hypnotic     | `"hypnotic"`     |
+| Light        | `"light"`        |
+| Meditative   | `"meditative"`   |
+| Melancholic  | `"melancholic"`  |
+| Melodramatic | `"melodramatic"` |
+| Peaceful     | `"peaceful"`     |
+| Psychedelic  | `"psychedelic"`  |
+| Quirky       | `"quirky"`       |
+| Relaxed      | `"relaxed"`      |
+| Sad          | `"sad"`          |
+| Scary        | `"scary"`        |
+| Sentimental  | `"sentimental"`  |
+| Serene       | `"serene"`       |
+| Stressful    | `"stressful"`    |
+| Sweet        | `"sweet"`        |
 
 Similar to the [channels.elements.timbre](#channelselementstimbre) element, the
 _rhythm_ element is a JSON object with keys that correspond to the keys in the
