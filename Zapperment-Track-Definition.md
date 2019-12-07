@@ -1092,6 +1092,57 @@ on a scale from 0-127.
 - Required (no default)
 - Controllable: yes
 
+##### 💡 Basic Example: Synthesizer Pad
+
+For a Zapperment channel that plays a chord progression with a synthesizer pad
+sound, without any controls, the JSON code looks like this:
+
+```json
+{
+  "type": {
+    "chords": 127
+  }
+}
+```
+
+##### 💡 Advanced Example: Controlling Drum Patterns
+
+Create a channel that gives Zapperment control over which pattern the
+[Drum Sequencer](https://www.reasonstudios.com/shop/rack-extension/drum-sequencer/)
+is playing through rotary know 1:
+
+![Zapperment channel with drum pattern control](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/drum-example.png)
+
+In the drum sequencer, pattern 1 is playing a basic drum beat with kick, snare
+and hi-hat. In pattern 2, a snare drum fill is added to the beat at the end. In
+pattern 3, a crash cymbal hit is added to the beat at the beginning. Pattern 4
+plays a drum break.
+
+The JSON code to describe this looks like this:
+
+```json
+{
+  "type": {
+    "rotary1": {
+      "0": {
+        "beat": 127
+      },
+      "43": {
+        "beat": 127,
+        "fill": 127
+      },
+      "85": {
+        "beat": 127,
+        "hit": 127
+      },
+      "127": {
+        "break": 127
+      }
+    }
+  }
+}
+```
+
 #### channels.elements.texture
 
 The _texture_ element descibes how melodic and harmonic materials are combined
