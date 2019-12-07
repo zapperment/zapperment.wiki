@@ -926,6 +926,13 @@ can be heard:
 }
 ```
 
+The values are not an exact science – think of it as describing to a friend what
+your drum beat sounds like: “It's mostly the kick drum, with the snare hitting
+every other beat, together with a hi-hat that plays throughout.”
+
+The JSON code is the “language” you use to talk to Zapperment to describe your
+music.
+
 Any of the timbres can be defined as controllable. For example, you might create
 a brass ensemble Combinator with three
 [NN-19](https://www.reasonstudios.com/en/reason/instruments/nn-19) samplers that
@@ -985,9 +992,9 @@ playing. There are only three sound types:
   sound like an electric or acoustic instrument
 
 Similar to the [channels.elements.timbre](#channelselementstimbre) element, the
-_type_ is a JSON object with keys that correspond to the keys in the table above
-and values that rate how much this channel sounds corresponds to the type on a
-scale from 0-127.
+_sound_ element is a JSON object with keys that correspond to the keys in the
+table above and values that rate how much this channel's sound type corresponds
+to the type on a scale from 0-127.
 
 - Type: object
 - Required (no default)
@@ -995,13 +1002,14 @@ scale from 0-127.
 
 ##### 💡 Example
 
-Let's say you have a channel that plays the guitar. You've configured the channel'S
-Combinator button to switch between an acoustic and an electric guitar sound:
+Let's say you have a channel that plays the guitar. You've configured the
+channel's Combinator button to switch between an acoustic and an electric guitar
+sound:
 
 ![Guitar channel](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/guitar-example.png)
 
 You let Zapperment control if the channel plays an electric or acoustic guitar
-by making the _sound_ element controllable, in this through button 2:
+by making the _sound_ element controllable, through button 2:
 
 ```json
 {
@@ -1021,9 +1029,45 @@ by making the _sound_ element controllable, in this through button 2:
   }
 }
 ```
-####
 
-<!-- melody, solo, chords, arpeggio, bass line, hook, riff, lick, fill, hit -->
+#### channels.elements.type
+
+Use _type_ to describe the type of musical and rhythmic pattern the channel is
+playing. It becomes clearer when you look at the available types below.
+
+| Name       | Key            |
+| ---------- | -------------- |
+| Melody     | `"melody"`     |
+| Solo       | `"solo"`       |
+| Chords     | `"chords"`     |
+| Arpeggio   | `"arpeggio"`   |
+| Bass Line  | `"bassLine"`   |
+| Hook       | `"hook"`       |
+| Riff       | `"riff"`       |
+| Lick       | `"lick"`       |
+| Fill       | `"fill"`       |
+| Hit        | `"hit"`        |
+| Break      | `"break"`      |
+| Percussion | `"percussion"` |
+| Beat       | `"beat"`       |
+
+- Use _melody_ for a channel that is playing a “linear succession of musical
+  tones that the listener perceives as a single entity” (see
+  [Wikipedia](https://en.wikipedia.org/wiki/Melody))
+- Use _solo_ for a channel where a single instrument is playing in a free,
+  improvised way (see [Wikipedia](<https://en.wikipedia.org/wiki/Solo_(music)>))
+- Use _chords_ for a channel where an instrument is playing multiple notes
+  together to form chords, typically a synthesizer pad or a piano (see
+  [Wikipedia](<https://en.wikipedia.org/wiki/Chord_(music)>))
+
+Similar to the [channels.elements.timbre](#channelselementstimbre) element, the
+_type_ element is a JSON object with keys that correspond to the keys in the
+table above and values that rate how much this channel corresponds to the type
+on a scale from 0-127.
+
+- Type: object
+- Required (no default)
+- Controllable: yes
 
 #### channels.elements.texture
 
