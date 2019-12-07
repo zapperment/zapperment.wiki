@@ -11,40 +11,9 @@ look like, take a look at the
 [tracks](https://github.com/technology-ebay-de/zapperment/tree/master/tracks)
 directory, which contains several examples.
 
-# Basic Structure
+# Table of Contents
 
-The basic structure of a Zapperment track definition looks like this:
-
-    {
-      "meta": { … },
-      "tempo": …,
-      "baryPerLoop": …,
-      "beatsPerBar": …,
-      "channels": [
-        {
-          "meta": { … },
-          "midi": { … },
-          "playing": …,
-          "elements": {
-            "pitch": { … },
-            "volume": …,
-            "pan": { … },
-            "brighness": …,
-            "effects": { … },
-            "timbre": { … },
-            "texture": { … },
-            "rhythm": { … },
-            "mood": { … }
-        }
-      ]
-    }
-
-# Reference
-
-Each of the parts of a Zapperment track definition are explained in this
-reference section.
-
-## Table of Contents
+<details><summary>show</summary>
 
 - [meta](#meta)
   - [title](#metatitle)
@@ -100,6 +69,41 @@ reference section.
     - [texture](#channelselementstexture)
     - [rhythm](#channelselementsrhythm)
     - [mood](#channelselementsmood)
+
+</details>
+
+# Basic Structure
+
+The basic structure of a Zapperment track definition looks like this:
+
+    {
+      "meta": { … },
+      "tempo": …,
+      "baryPerLoop": …,
+      "beatsPerBar": …,
+      "channels": [
+        {
+          "meta": { … },
+          "midi": { … },
+          "playing": …,
+          "elements": {
+            "pitch": { … },
+            "volume": …,
+            "pan": { … },
+            "brighness": …,
+            "effects": { … },
+            "timbre": { … },
+            "texture": { … },
+            "rhythm": { … },
+            "mood": { … }
+        }
+      ]
+    }
+
+# Reference
+
+Each of the parts of a Zapperment track definition are explained in this
+reference section.
 
 ## meta
 
