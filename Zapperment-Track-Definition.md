@@ -301,7 +301,7 @@ the default 4, which defines common four-four time.
 
 ## channels
 
-The channels of a Zapperment track are the musical elements that play together
+The channels of a Zapperment track are the musical entities that play together
 to create a musical mix. You might have, for example, a channel setup like this:
 
 | Channel | Description               |
@@ -314,12 +314,13 @@ to create a musical mix. You might have, for example, a channel setup like this:
 At the most basic level, you can configure which channels are playing, for
 example: “Let's just have the bass and drums playing.”
 
-In Reason, you should set up one Combinator device for each channel, which can
-contain as many instruments, effects or players as you like. The devices in the
-combinator can be connected to as many mixer channels as you like. The mixer is
-irrelevant to Zapperment – control of Zapperment over the channels is exacted
-exclusively over the Combinators controls (in most cases, the rotary knobs and
-buttons)
+In Reason, you should set up one
+[Combinator](https://www.reasonstudios.com/en/reason/utilities/combinator)
+device for each channel, which can contain as many instruments, effects or
+players as you like. The devices in the combinator can be connected to as many
+mixer channels as you like. The mixer is irrelevant to Zapperment – control of
+Zapperment over the channels is exacted exclusively over the Combinators'
+controls (in most cases, the rotary knobs and buttons)
 
 In our basic example, the Reason rack would look like this:
 
