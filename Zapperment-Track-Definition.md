@@ -1174,11 +1174,11 @@ texture on a scale from 0-127.
 
 The _rhythm_ element describes the kind of rhythm this channel is playing.
 
-| Name       | Key            |
-| ---------- | -------------- |
-| Groovy     | `"groovy"`     |
-| Shuffled   | `"shuffled"`   |
-| Straight   | `"straight"`   |
+| Name     | Key          |
+| -------- | ------------ |
+| Groovy   | `"groovy"`   |
+| Shuffled | `"shuffled"` |
+| Straight | `"straight"` |
 
 - Use _groovy_ for channels that play a rhythm where the notes are not exactly
   aligned to a grid of sixteenth notes, but intentionally a bit “off”, to create
@@ -1201,14 +1201,52 @@ The _rhythm_ element describes the kind of rhythm this channel is playing.
 
 Similar to the [channels.elements.timbre](#channelselementstimbre) element, the
 _rhythm_ element is a JSON object with keys that correspond to the keys in the
-table above and values that rate how much this channel corresponds to the
-rhythm on a scale from 0-127.
+table above and values that rate how much this channel corresponds to the rhythm
+on a scale from 0-127.
 
 - Type: object
 - Required (no default)
 - Controllable: yes
 
 #### channels.elements.mood
+
+The _mood_ element describes the mood, atmosphere, feeling that the sound played
+by a channel creates. This is the most unscientific, subjective element, but
+possibly also the most powerful, if the producers of Zapperment tracks get it
+right.
+
+| Value       | Key             |
+| ----------- | --------------- |
+| Aggressive  | `"Aggressive"`  |
+| Agitated    | `"agitated"`    |
+| Busy        | `"busy"`        |
+| Confusing   | `"confusing"`   |
+| Depressing  | `"depressing"`  |
+| Dramatic    | `"dramatic"`    |
+| Erotic      | `"erotic"`      |
+| Euphoric    | `"euphoric"`    |
+| Happy       | `"happy"`       |
+| Hectic      | `"hectic"`      |
+| Heroic      | `"heroic"`      |
+| Hypnotic    | `"hypnotic"`    |
+| Meditative  | `"meditative"`  |
+| Melancholic | `"melancholic"` |
+| Peaceful    | `"peaceful"`    |
+| Psychedelic | `"psychedelic"` |
+| Relaxed     | `"relaxed"`     |
+| Sad         | `"sad"`         |
+| Scary       | `"scary"`       |
+| Serene      | `"serene"`      |
+| Stressful   | `"stressful"`   |
+
+Similar to the [channels.elements.timbre](#channelselementstimbre) element, the
+_rhythm_ element is a JSON object with keys that correspond to the keys in the
+table above and values that rate how much this channel corresponds to the rhythm
+on a scale from 0-127.
+
+- Type: object
+- Required (no default)
+- Controllable: yes
 
 # Addendum
 
