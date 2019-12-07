@@ -299,7 +299,7 @@ buttons)
 
 In our basic example, the Reason rack would look like this:
 
-![Basic example of a Zapperment track's rack in Reason](/images/basic-zapperment-rack.png)
+[[/images/basic-zapperment-rack.png|Basic example of a Zapperment track's rack in Reason]]
 
 ### channels.meta
 
@@ -351,7 +351,7 @@ reason through MIDI.
 The settings for bus and channel correspond to the configuration in Reason in
 the “Advanced MIDI Device” in the Reason rack.
 
-![Advanced MIDI Device](/images/advanced-midi.png)
+[[/images/advanced-midi.png|Advanced MIDI Device]]
 
 #### channels.midi.channel
 
@@ -621,7 +621,7 @@ device. The subtractor is sitting in a Combinator. You assign rotary knob 1 to
 the Subtractor's filter frequency. You can now make the sound brighter by
 rotating the knob, yay!
 
-![Example for controlling brightness](/images/brightness-example.png)
+[[/images/brightness-example.png|Example for controlling brightness]]
 
 To make Zapperment understand that it, too, can rotate that knob to make the
 sound brighter, you use the _brightness_ element like this:
@@ -670,7 +670,7 @@ effect is applied, or define a control that lets Zapperment decide for itself.
 
 ##### channels.elements.effects.distortion
 
-![Scream 4](/images/scream4.jpg)
+[[/images/scream4.jpg|Scream 4]]
 
 This defines how distorted the sound is. Typical Reason rack devices for
 distortion are
@@ -683,7 +683,7 @@ distortion are
 
 ##### channels.elements.effects.reverb
 
-![RV7000 MkII](/images/rv7000.jpg)
+[[/images/rv7000.jpg|RV7000 MkII]]
 
 Defines how much reverb is applied to the channel's sound. Typical Reason rack
 device: [RV7000 MkII](https://www.reasonstudios.com/en/reason/effects/rv7000).
@@ -694,7 +694,7 @@ device: [RV7000 MkII](https://www.reasonstudios.com/en/reason/effects/rv7000).
 
 ##### channels.elements.effects.echo
 
-![The Echo](/images/the-echo.jpg)
+[[/images/the-echo.jpg|The Echo]]
 
 Defines how much echo is applied to the channel's sound, also known as delay.
 Typical Reason rack devices:
@@ -707,7 +707,7 @@ Typical Reason rack devices:
 
 ##### channels.elements.effects.tremolo
 
-![Pulveriser Demolition](/images/pulveriser.jpg)
+[[/images/pulveriser.jpg|Pulveriser Demolition]]
 
 Defines how much tremolo is applied to the channel's sound. Tremolos are cyclic
 variations of the sound's volume. Typical Reason rack device:
@@ -721,7 +721,7 @@ LFO.
 
 ##### channels.elements.effects.vibrato
 
-![Pulsar](/images/pulsar.jpg)
+[[/images/pulsar.jpg|Pulsar]]
 
 Defines how much vibrato is applied to the channel's sound. Vibratos are cyclic
 variations of the sound's pitch. Typically, this effect is created by a
@@ -735,7 +735,7 @@ affecting a device's pitch.
 
 ##### channels.elements.effects.chorus
 
-![Quartet Chorus Ensemble](/images/quartet.jpg)
+[[/images/quartet.jpg|Quartet Chorus Ensemble]]
 
 Defines how much chorus is applied to the channel's sound. Chorus effects add
 warmth and depth to the sound. Some synthesizers in Reason like
@@ -750,7 +750,7 @@ that can be used for chorus.
 
 ##### channels.elements.effects.unison
 
-![Europa](/images/europa.png)
+[[/images/europa.png|Europa]]
 
 Defines how much unison is applied to the channel's sound. Unison fattens up the
 sound by duplicating voices with detune. Besides the basic UN-16 device, the
@@ -763,7 +763,7 @@ has a powerful unison section.
 
 ##### channels.elements.effects.flanger
 
-![Sweeper Modulation Effect](/images/sweeper.jpg)
+[[/images/sweeper.jpg|Sweeper Modulation Effect]]
 
 Defines how much flanging is applied to the channel's sound. Flangers add an
 additional voice to the signal which is delayed by a small and gradually
@@ -777,7 +777,7 @@ can be used for flanging.
 
 ##### channels.elements.effects.phaser
 
-![Sweeper Modulation Effect](/images/sweeper.jpg)
+[[/images/sweeper.jpg|Sweeper Modulation Effect]]
 
 Defines how much phaser is applied to the channel's sound. Phasers add a series
 of peaks and troughs to the signal's frequency spectrum that are modulated over
@@ -791,7 +791,7 @@ can be used for phasing.
 
 ##### channels.elements.effects.vocoder
 
-![BV512](/images/bv512.jpg)
+[[/images/bv512.jpg|BV512]]
 
 Defines how much vocoder is applied to the channel's sound. Vocoders allow to
 change the sound texture and pitch to be changed independently, creating “robot
@@ -805,7 +805,7 @@ Reason.
 
 ##### channels.elements.effects.gater
 
-![Alligator Filter Gate](/images/alligator.jpg)
+[[/images/alligator.jpg|Alligator Filter Gate]]
 
 Defines how much gating is applied to the channel's sound. Gating is a technique
 where modulation of frequency and/or volume is applied rhythmically. It is
@@ -836,7 +836,7 @@ synthesizer in the Reason rack.
 
 ##### channels.elements.effects.sidechain
 
-![MClass Compressor](/images/m-compressor.jpg)
+[[/images/m-compressor.jpg|MClass Compressor]]
 
 Defines how much sidechaining is applied to the channel's sound. Sidechain
 compression means the dynamics of one signal is feed into a compressor to
@@ -853,7 +853,7 @@ that was added in Reason 11.
 
 ##### channels.elements.effects.pitchshift
 
-![Neptune Pitch Adjuster](/images/neptune.jpg)
+[[/images/neptune.jpg|Neptune Pitch Adjuster]]
 
 Defines how much pitch shifting is applied to the channel's signal. Typically
 used for vocals. Pitch shifters can sound natural to create additional voices
@@ -943,7 +943,7 @@ a brass ensemble Combinator with three
 [NN-19](https://www.reasonstudios.com/en/reason/instruments/nn-19) samplers that
 play saxophone, trumpet and trombone:
 
-![Timbre mixing combinator](/images/timbre-mix-example.png)
+[[/images/timbre-mix-example.png|Timbre mixing combinator]]
 
 The JSON code would look like this:
 
@@ -1011,7 +1011,7 @@ Let's say you have a channel that plays the guitar. You've configured the
 channel's Combinator button to switch between an acoustic and an electric guitar
 sound:
 
-![Guitar channel](/images/guitar-example.png)
+[[/images/guitar-example.png|Guitar channel]]
 
 You let Zapperment control if the channel plays an electric or acoustic guitar
 by making the _sound_ element controllable, through button 2:
@@ -1115,7 +1115,7 @@ Create a channel that gives Zapperment control over which pattern the
 [Drum Sequencer](https://www.reasonstudios.com/shop/rack-extension/drum-sequencer/)
 is playing through rotary know 1:
 
-![Zapperment channel with drum pattern control](/images/drum-example.png)
+[[/images/drum-example.png|Zapperment channel with drum pattern control]]
 
 In the drum sequencer, pattern 1 is playing a basic drum beat with kick, snare
 and hi-hat. In pattern 2, a snare drum fill is added to the beat at the end. In
@@ -1569,35 +1569,35 @@ to determine what the channel looks like in the Reason rack:
 
 | Color                                                                                                                                  | Value                |
 | -------------------------------------------------------------------------------------------------------------------------------------- | -------------------- |
-| ![Burgundy](/images/reason-color-burgundy.png)                 | `"Burgundy"`         |
-| ![Red](/images/reason-color-red.png)                           | `"Red"`              |
-| ![Orange](/images/reason-color-orange.png)                     | `"Orange"`           |
-| ![Brown](/images/reason-color-brown.png)                       | `"Brown"`            |
-| ![Ochre](/images/reason-color-ochre.png)                       | `"Ochre"`            |
-| ![Peach](/images/reason-color-peach.png)                       | `"Peach"`            |
-| ![Wheat](/images/reason-color-wheat.png)                       | `"Wheat"`            |
-| ![Tangerine](/images/reason-color-tangerine.png)               | `"Tangerine"`        |
-| ![Pineapple](/images/reason-color-pineapple.png)               | `"Pineapple"`        |
-| ![Lemon](/images/reason-color-lemon.png)                       | `"Lemon"`            |
-| ![Bright Lime](/images/reason-color-bright-lime.png)           | `"Bright Lime"`      |
-| ![Light Olive](/images/reason-color-light-olive.png)           | `"Light Olive"`      |
-| ![Moss Green](/images/reason-color-moss-green.png)             | `"Moss Green"`       |
-| ![Kelly Green](/images/reason-color-kelly-green.png)           | `"Kelly Green"`      |
-| ![Asparagus](/images/reason-color-asparagus.png)               | `"Asparagus"`        |
-| ![Dark Green](/images/reason-color-dark-green.png)             | `"Dark Green"`       |
-| ![Camouflage Green](/images/reason-color-camouflage-green.png) | `"Camouflage Green"` |
-| ![Turquoise](/images/reason-color-turquoise.png)               | `"Turquoise"`        |
-| ![Blue in Green](/images/reason-color-blue-in-green.png)       | `"Blue in Green"`    |
-| ![Powder Blue](/images/reason-color-powder-blue.png)           | `"Powder Blue"`      |
-| ![Light Blue](/images/reason-color-light-blue.png)             | `"Light Blue"`       |
-| ![Sky Blue](/images/reason-color-sky-blue.png)                 | `"Sky Blue"`         |
-| ![Steel Blue](/images/reason-color-steel-blue.png)             | `"Steel Blue"`       |
-| ![Slate Blue](/images/reason-color-slate-blue.png)             | `"Slate Blue"`       |
-| ![Dark Blue](/images/reason-color-dark-blue.png)               | `"Dark Blue"`        |
-| ![Pink](/images/reason-color-pink.png)                         | `"Pink"`             |
-| ![Lilac](/images/reason-color-lilac.png)                       | `"Lilac"`            |
-| ![Plum](/images/reason-color-plum.png)                         | `"Plum"`             |
-| ![Neon Violet](/images/reason-color-neon-violet.png)           | `"Neon Violet"`      |
-| ![Deep Purple](/images/reason-color-deep-purple.png)           | `"Deep Purple"`      |
-| ![Graphite](/images/reason-color-graphite.png)                 | `"Graphite"`         |
-| ![Bright Grey](/images/reason-color-bright-grey.png)           | `"Bright Grey"`      |
+| [[/images/reason-color-burgundy.png|Burgundy]]                 | `"Burgundy"`         |
+| [[/images/reason-color-red.png|Red]]                           | `"Red"`              |
+| [[/images/reason-color-orange.png|Orange]]                     | `"Orange"`           |
+| [[/images/reason-color-brown.png|Brown]]                       | `"Brown"`            |
+| [[/images/reason-color-ochre.png|Ochre]]                       | `"Ochre"`            |
+| [[/images/reason-color-peach.png|Peach]]                       | `"Peach"`            |
+| [[/images/reason-color-wheat.png|Wheat]]                       | `"Wheat"`            |
+| [[/images/reason-color-tangerine.png|Tangerine]]               | `"Tangerine"`        |
+| [[/images/reason-color-pineapple.png|Pineapple]]               | `"Pineapple"`        |
+| [[/images/reason-color-lemon.png|Lemon]]                       | `"Lemon"`            |
+| [[/images/reason-color-bright-lime.png|Bright Lime]]           | `"Bright Lime"`      |
+| [[/images/reason-color-light-olive.png|Light Olive]]           | `"Light Olive"`      |
+| [[/images/reason-color-moss-green.png|Moss Green]]             | `"Moss Green"`       |
+| [[/images/reason-color-kelly-green.png|Kelly Green]]           | `"Kelly Green"`      |
+| [[/images/reason-color-asparagus.png|Asparagus]]               | `"Asparagus"`        |
+| [[/images/reason-color-dark-green.png|Dark Green]]             | `"Dark Green"`       |
+| [[/images/reason-color-camouflage-green.png|Camouflage Green]] | `"Camouflage Green"` |
+| [[/images/reason-color-turquoise.png|Turquoise]]               | `"Turquoise"`        |
+| [[/images/reason-color-blue-in-green.png|Blue in Green]]       | `"Blue in Green"`    |
+| [[/images/reason-color-powder-blue.png|Powder Blue]]           | `"Powder Blue"`      |
+| [[/images/reason-color-light-blue.png|Light Blue]]             | `"Light Blue"`       |
+| [[/images/reason-color-sky-blue.png|Sky Blue]]                 | `"Sky Blue"`         |
+| [[/images/reason-color-steel-blue.png|Steel Blue]]             | `"Steel Blue"`       |
+| [[/images/reason-color-slate-blue.png|Slate Blue]]             | `"Slate Blue"`       |
+| [[/images/reason-color-dark-blue.png|Dark Blue]]               | `"Dark Blue"`        |
+| [[/images/reason-color-pink.png|Pink]]                         | `"Pink"`             |
+| [[/images/reason-color-lilac.png|Lilac]]                       | `"Lilac"`            |
+| [[/images/reason-color-plum.png|Plum]]                         | `"Plum"`             |
+| [[/images/reason-color-neon-violet.png|Neon Violet]]           | `"Neon Violet"`      |
+| [[/images/reason-color-deep-purple.png|Deep Purple]]           | `"Deep Purple"`      |
+| [[/images/reason-color-graphite.png|Graphite]]                 | `"Graphite"`         |
+| [[/images/reason-color-bright-grey.png|Bright Grey]]           | `"Bright Grey"`      |
