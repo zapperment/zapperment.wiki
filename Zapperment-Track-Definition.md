@@ -3,7 +3,7 @@ This document explains how to define a Zapperment track.
 The Zapperment track definition explains to Zapperment what the Reason track
 that is playing sounds like and how Zapperment can take control of the sound.
 
-Track definition is done through files in
+Track definition is done through text files in
 [JSON format](https://en.wikipedia.org/wiki/JSON) (JavaScript object notation).
 
 To get an idea what the track definition files and the accompanying Reason files
@@ -95,7 +95,7 @@ reference section.
       - [sidechain](#channelselementseffectssidechain)
       - [pitchshift](#channelselementseffectspitchshift)
     - [timbre](#channelselementstimbre)
-    - [type](#channelselementstype)
+    - [sound](#channelselementssound)
     - [texture](#channelselementstexture)
     - [rhythm](#channelselementsrhythm)
     - [mood](#channelselementsmood)
@@ -963,10 +963,10 @@ The JSON code would look like this:
 Now Zapperment can take control and find out which combination of saxophone,
 trombone and trumpet the audience likes best!
 
-#### channels.elements.type
+#### channels.elements.sound
 
-The type element is used to describe what basic type of signal the channel is
-playing. There are only three types:
+The type element is used to describe what basic type of sound the channel is
+playing. There are only three sound types:
 
 | Name       | Key            |
 | ---------- | -------------- |
@@ -974,20 +974,53 @@ playing. There are only three types:
 | Electric   | `"electric"`   |
 | Electronic | `"electronic"` |
 
-- Use _acoustic_ for natural instruments and sounds, e.g. piano, strings, vocals
+- Use _acoustic_ for natural instruments, e.g. piano, strings, vocals; if you
+  use a sampler to emulate an acoustic sound, e.g. a violin or acoustic guitar,
+  that is considered acoustic, too, even though in the more narrow sense, any
+  sound coming from a sampler is, of course, actually electronic
 - Use _electric_ for electrically amplified instruments, e.g. electric guitar,
   bass or e-piano
-- Use _electronic_ for synthesizers and synthetic drum and percussion sounds
+- Use _electronic_ for synthesizers and synthetic drum and percussion sounds, as
+  well as sampled natural sounds that are highly processed and not intended to
+  sound like an electric or acoustic instrument
 
-Similar to the [channels.elements.timbre](#channelselementstimbre) element, the _type_ is
-a JSON object with keys that correspond to the keys in the
-table above and values that rate how much this
-channel sounds corresponds to the type on a scale from 0-127.
+Similar to the [channels.elements.timbre](#channelselementstimbre) element, the
+_type_ is a JSON object with keys that correspond to the keys in the table above
+and values that rate how much this channel sounds corresponds to the type on a
+scale from 0-127.
 
 - Type: object
 - Required (no default)
 - Controllable: yes
 
+##### 💡 Example
+
+Let's say you have a channel that plays the guitar. You've configured the channel'S
+Combinator button to switch between an acoustic and an electric guitar sound:
+
+![Guitar channel](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/guitar-example.png)
+
+You let Zapperment control if the channel plays an electric or acoustic guitar
+by making the _sound_ element controllable, in this through button 2:
+
+```json
+{
+  "sound": {
+    "acoustic": {
+      "button2": {
+        "min": 127,
+        "max": 0
+      }
+    },
+    "electric": {
+      "button2": {
+        "min": 0,
+        "max": 127
+      }
+    }
+  }
+}
+```
 ####
 
 <!-- melody, solo, chords, arpeggio, bass line, hook, riff, lick, fill, hit -->
@@ -1121,10 +1154,21 @@ changes and additions.
 | --------------- | ------------------ |
 | String Ensemble | `"stringEnsemble"` |
 | Synth Strings   | `"synthStrings"`   |
-| Aah Choir       | `"aahChoir"`       |
-| Ooh Choir       | `"oohChoir"`       |
 | Synth Choir     | `"synthChoir"`     |
 | Orchestra Hit   | `"orchestraHit"`   |
+
+### Voice
+
+| Name                | Key                 |
+| ------------------- | ------------------- |
+| Female Solo Voice   | `"femaleSoloVoice"` |
+| Male Solo Voice     | `"maleSoloVoice"`   |
+| Child Solo Voice    | `"childSoloVoice"`  |
+| Falsetto Solo Voice | `"falsettoVoice"`   |
+| Women's Choir       | "`womensChoir`"     |
+| Men's Choir         | "`mensChoir`"       |
+| Mixed Choir         | "`mixedChoir`"      |
+| Children's Choir    | "`childrensChoir`"  |
 
 ### Brass
 
