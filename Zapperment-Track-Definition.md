@@ -323,8 +323,7 @@ buttons)
 
 In our basic example, the Reason rack would look like this:
 
-[[/images/basic-zapperment-rack.png|Basic example of a Zapperment track's rack
-in Reason]]
+[[/images/basic-zapperment-rack.png|Basic example]]
 
 ### channels.meta
 
