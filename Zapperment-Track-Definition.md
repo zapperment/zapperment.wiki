@@ -895,7 +895,7 @@ piano sound:
 ```json
 {
   "timbre": {
-    "acousticGrandPiano": 127
+    "acousticPiano": 127
   }
 }
 ```
@@ -1096,21 +1096,24 @@ on a scale from 0-127.
 
 The _texture_ element descibes how melodic and harmonic materials are combined
 in the channel (see
-[Wikipedia](<https://en.wikipedia.org/wiki/Texture_(music)>)). While music theory describes a lot
-more kinds of textures, for the sake of describing our music to Zapperment, we'll just use these two basic ones:
+[Wikipedia](<https://en.wikipedia.org/wiki/Texture_(music)>)). While music
+theory describes a lot more kinds of textures, for the sake of describing our
+music to Zapperment, we'll just use these two basic ones:
 
 | Name       | Key            |
 | ---------- | -------------- |
 | Monophonic | `"monophonic"` |
-| Polyphonic | `"polyphonic"` | 
+| Polyphonic | `"polyphonic"` |
 
-* Use _monophonic_ for channels that play single melodic line, only one note at a time
-* Use _polyphonic_ for channels that play single melodic line, only one note at a time
+- Use _monophonic_ for channels that play single melodic line, only one note at
+  a time
+- Use _polyphonic_ for channels that play single melodic line, only one note at
+  a time
 
 Similar to the [channels.elements.timbre](#channelselementstimbre) element, the
 _texture_ element is a JSON object with keys that correspond to the keys in the
-table above and values that rate how much this channel corresponds to the texture
-on a scale from 0-127.
+table above and values that rate how much this channel corresponds to the
+texture on a scale from 0-127.
 
 - Type: object
 - Required (no default)
@@ -1168,16 +1171,13 @@ changes and additions.
 
 ### Piano
 
-| Name                     | Key                        |
-| ------------------------ | -------------------------- |
-| Acoustic Grand Piano     | `"acousticGrandPiano"`     |
-| Bright Acoustic Piano    | `"brightAcousticPiano"`    |
-| Rhodes Electric Piano    | `"rhodesElectricPiano"`    |
-| Pianet Electric Piano    | `"pianetElectricPiano"`    |
-| Wurlitzer Electric Piano | `"wurlitzerElectricPiano"` |
-| Digital Electric Piano   | `"digitalElectricPiano"`   |
-| Harpsichord              | `"harpsichord"`            |
-| Clavinet                 | `"clavinet"`               |
+| Name                   | Key                      |
+| ---------------------- | ------------------------ |
+| Acoustic Piano         | `"acousticPiano"`        |
+| Electric Piano         | `"electricPiano"`        |
+| Digital Electric Piano | `"digitalElectricPiano"` |
+| Harpsichord            | `"harpsichord"`          |
+| Clavinet               | `"clavinet"`             |
 
 ### Chromatic Percussion
 
@@ -1194,16 +1194,13 @@ changes and additions.
 
 ### Organ
 
-| Name             | Key                 |
-| ---------------- | ------------------- |
-| Drawbar Organ    | `"drawbarOrgan"`    |
-| Percussive Organ | `"percussiveOrgan"` |
-| Rock Organ       | `"rockOrgan"`       |
-| Church Organ     | `"churchOrgan"`     |
-| Reed Organ       | `"reedOrgan"`       |
-| Accordion        | `"accordion"`       |
-| Harmonica        | `"harmonica"`       |
-| Tango Accordion  | `"tangoAccordion"`  |
+| Name            | Key                |
+| --------------- | ------------------ |
+| Rock Organ      | `"rockOrgan"`      |
+| Church Organ    | `"churchOrgan"`    |
+| Accordion       | `"accordion"`      |
+| Harmonica       | `"harmonica"`      |
+| Tango Accordion | `"tangoAccordion"` |
 
 ### Guitar
 
@@ -1211,11 +1208,9 @@ changes and additions.
 | --------------------- | ----------------------- |
 | Nylon Acoustic Guitar | `"nylonAcousticGuitar"` |
 | Steel Acoustic Guitar | `"steelAcousticGuitar"` |
-| Jazz Electric Guitar  | `"jazzElectricGuitar"`  |
 | Clean Electric Guitar | `"cleanElectricGuitar"` |
 | Muted Electric Guitar | `"mutedElectricGuitar"` |
 | Overdriven Guitar     | `"overdrivenGuitar"`    |
-| Distortion Guitar     | `"distortionGuitar"`    |
 | Guitar Harmonics      | `"guitarHarmonics"`     |
 | Guitar Fret Noise     | `"guitarFretNoise"`     |
 
@@ -1360,6 +1355,7 @@ changes and additions.
 
 | Name                 | Key                    |
 | -------------------- | ---------------------- |
+| Voice Sample         | `"voiceSample"`        |
 | Synth Sound Effect   | `"synthSoundEffect"`   |
 | Natural Sound Effect | `"naturalSoundEffect"` |
 | Noise                | `"noise"`              |
