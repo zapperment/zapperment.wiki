@@ -1172,13 +1172,41 @@ texture on a scale from 0-127.
 
 #### channels.elements.rhythm
 
+The _rhythm_ element describes the kind of rhythm this channel is playing.
+
 | Name       | Key            |
 | ---------- | -------------- |
 | Groovy     | `"groovy"`     |
-| Syncopated | `"syncopated"` |
+| Shuffled   | `"shuffled"`   |
 | Straight   | `"straight"`   |
-| Relaxed    | `"relaxed"`    |
-| Busy       | `"busy"`       |
+
+- Use _groovy_ for channels that play a rhythm where the notes are not exactly
+  aligned to a grid of sixteenth notes, but intentionally a bit “off”, to create
+  a human feel, together with slight velocity variations; this is typically done
+  with Reason's (see
+  [Wikipedia](<https://en.wikipedia.org/wiki/Groove_(music)>))
+  [ReGroove Mixer](https://www.reasonstudios.com/en/reason/recording/regroove),
+  or a musician played a groovy piece of music or drum pattern live, without
+  quantization applied
+- Use _shuffled_ for channels where more or less shuffle is applied to the
+  sixteenth notes from a sequencer or drum machine; this is similar to groove,
+  but more mechanical and less humanized; most sequencers or drum machines have
+  a shuffle setting
+  ([PolyStep Sequencer](https://www.reasonstudios.com/en/reason/players/polystep-sequencer),
+  [Drum Sequencer](https://www.reasonstudios.com/en/reason/players/drum-sequencer),
+  [Matrix](https://www.reasonstudios.com/en/reason/recording/matrix),
+  [ReDrum](https://www.reasonstudios.com/en/reason/instruments/redrum))
+- Use _straight_ for channels where the rhythm is _not_ groovy or shuffled, i.e.
+  notes are strictly quantized
+
+Similar to the [channels.elements.timbre](#channelselementstimbre) element, the
+_rhythm_ element is a JSON object with keys that correspond to the keys in the
+table above and values that rate how much this channel corresponds to the
+rhythm on a scale from 0-127.
+
+- Type: object
+- Required (no default)
+- Controllable: yes
 
 #### channels.elements.mood
 
@@ -1394,7 +1422,6 @@ changes and additions.
 | Name           | Key               |
 | -------------- | ----------------- |
 | Tinkle Bell    | `"tinkleBell"`    |
-| Agogo          | `"agogo"`         |
 | Steel Drums    | `"steelDrums"`    |
 | Woodblock      | `"woodblock"`     |
 | Taiko Drum     | `"taikoDrum"`     |
@@ -1432,14 +1459,14 @@ changes and additions.
 | Bongo         | `"bongo"`        |
 | Conga         | `"conga"`        |
 | Timbale       | `"timbale"`      |
-| Agogo         | `"agogo"`        |
+| Agogô         | `"agogo"`        |
 | Cabasa        | `"cabasa"`       |
 | Maracas       | `"maracas"`      |
 | Whistle       | `"whistle"`      |
-| Guiro         | `"guiro"`        |
+| Güiro         | `"guiro"`        |
 | Claves        | `"claves"`       |
 | Wood Block    | `"woodBlock"`    |
-| Cuica         | `"cuica"`        |
+| Cuíca         | `"cuica"`        |
 | Triangle      | `"triangle"`     |
 
 ## Note Names
