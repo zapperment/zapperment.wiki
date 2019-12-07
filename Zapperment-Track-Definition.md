@@ -1280,11 +1280,11 @@ of the music. This means Zapperment will be able to manipulate what the audience
 hears by turning the channel Combinators' knobs and buttons.
 
 A combined set of these control settings is called a scene. Zapperment will come
-up with a new scene with every loop iteration. It uses artifical intelligence to
-come up with scenes it “thinks” will get a positive response from the audience,
-based from what it learned before. Every time a listener clicks the “boo” or
-“applause” button on the Zapperment website, Zapperment learns a bit more about
-what people like to hear and what they don't.
+up with a new scene with every loop iteration. It uses artificial intelligence
+to come up with scenes it “thinks” will get a positive response from the
+audience, based from what it learned before. Every time a listener clicks the
+“boo” or “applause” button on the Zapperment website, Zapperment learns a bit
+more about what people like to hear and what they don't.
 
 Throughout the [reference section](#reference) above, there are already some
 examples how you can let Zapperment take control of the music:
@@ -1305,6 +1305,37 @@ examples how you can let Zapperment take control of the music:
 Throughout the [reference section](#reference), you can see if something can be
 defined as controllable or not. Most channel elements, as well as _playing_, are
 controllable.
+
+This section explains how to define controls in a more formal way than in the
+examples above.
+
+There are three different types of values that you can define as controllable:
+
+- Boolean – on/off switches with two possible values: `true` or `false`
+- Numbers – all controllable numbers are integers ranging from 0 to 127
+- Objects – JSON structures that contain one or more properties, which in turn
+  have one value each
+
+## Combinator Controls
+
+[[/images/rotaries-and-buttons.png|Combinator Rotary Knobs and Buttons]]
+
+| Name          | Key         |
+| ------------- | ----------- |
+| Button 1      | `"button1"` |
+| Button 2      | `"button2"` |
+| Button 3      | `"button3"` |
+| Button 4      | `"button4"` |
+| Rotary Knob 1 | `"rotary1"` |
+| Rotary Knob 2 | `"rotary2"` |
+| Rotary Knob 3 | `"rotary3"` |
+| Rotary Knob 4 | `"rotary4"` |
+
+## Controlling Booleans
+
+## Controlling Numbers
+
+## Controlling Objects
 
 # Addendum
 
