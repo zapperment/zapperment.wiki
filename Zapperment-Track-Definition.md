@@ -71,6 +71,7 @@ directory, which contains several examples.
       - [texture](#channelselementstexture)
       - [rhythm](#channelselementsrhythm)
       - [mood](#channelselementsmood)
+- [Controlling Elements](#controlling-elements)
 - [Addendum](#addendum)
   - [Value Scale from 0 to 127](#value-scale-from-0-to-127)
   - [Timbres](#timbres)
@@ -136,7 +137,7 @@ your track. It is irrelevant for Zapperment's music mixing algorithms, but may
 be interesting for human readers of your configuration, and may be displayed on
 the Zapperment website when the track is playing.
 
-##### 💡 Example
+##### 💡 Example: Meta Definition for Patrick's “Hamburg in Autumn” track
 
 ```json
 {
@@ -176,7 +177,6 @@ The title of your track.
 
 - Type: string or `null`
 - Required (no default)
-- Controllable: no
 
 ### meta.description
 
@@ -184,7 +184,6 @@ Description of your track, use 1-3 short sentences.
 
 - Type: string or `null`
 - Default: `null`
-- Controllable: no
 
 ### meta.artists
 
@@ -192,7 +191,6 @@ Information about the artists that created this track.
 
 - Type: array of objects or `null`
 - Default: `null`
-- Controllable: no
 
 #### meta.artists.name
 
@@ -203,7 +201,6 @@ The name does not have to be a clear name, nick names or pseudonyms are fine.
 
 - Type: string or `null`
 - Required (no default)
-- Controllable: no
 
 #### meta.artists.role
 
@@ -212,7 +209,6 @@ contributed to this track, for example, what instrument they played.
 
 - Type: string or `null`
 - Default: `"Producer"`
-- Controllable: no
 
 #### meta.artists.url
 
@@ -221,7 +217,6 @@ example for links to their SoundCloud page or Twitter profile.
 
 - Type: string or `null`
 - Default: `null`
-- Controllable: no
 
 ### meta.link
 
@@ -231,7 +226,6 @@ sexual or offensive content.
 
 - Type: object or `null`
 - Default: `null`
-- Controllable: no
 
 #### meta.link.url
 
@@ -239,7 +233,6 @@ URL of the link.
 
 - Type: string or `null`
 - Default: `null`
-- Controllable: no
 
 #### meta.link.text
 
@@ -247,7 +240,6 @@ Text of the link.
 
 - Type: string or `null`
 - Default: `null`
-- Controllable: no
 
 ### meta.copyright
 
@@ -256,7 +248,6 @@ owner's name.
 
 - Type: string or `null`
 - Default: `null`
-- Controllable: no
 
 ### meta.license
 
@@ -269,7 +260,6 @@ Creative Commons license will be rejected.
 
 - Type: string
 - Default: `"Creative Commons Attribution 4.0 International"`
-- Controllable: no
 
 ## tempo
 
@@ -278,7 +268,6 @@ minute (BPM).
 
 - Type: number (integer or floating point, 1–999)
 - Default: `120`
-- Controllable: yes
 
 ## barsPerLoop
 
@@ -287,8 +276,6 @@ you'll want to use multiples of 4 for this, e.g. 4, 8, 16 or 32.
 
 - Type: number (integer, 1-999)
 - Default: `4`
-- Controllable: yes – while it is not recommended to let Zapperment control
-  this, it may make for interesting experiments
 
 ## beatsPerBar
 
@@ -297,7 +284,6 @@ the default 4, which defines common four-four time.
 
 - Type: number (integer, 1-16)
 - Default: `4`
-- Controllable: no
 
 ## channels
 
@@ -340,7 +326,6 @@ The name of the channel, e.g. `"Synthesizer lead (melody)"`,
 
 - Type: string or `null`
 - Default: `null`
-- Controllable: no
 
 #### channels.meta.description
 
@@ -349,7 +334,6 @@ Additional description of the channel, e.g.
 
 - Type: string or `null`
 - Default: `null`
-- Controllable: no
 
 #### channels.meta.color
 
@@ -360,7 +344,6 @@ JSON config relates to which parts in Reason more quickly.
 - Type: string or `null` (use one of Reason's channel colors, see
   [Colors](#colors) in Addendum)
 - Default: `null`
-- Controllable: no
 
 ##### 💡 Tip
 
@@ -384,7 +367,6 @@ The MIDI channel over which Zapperment controls this channel – 1 to 16.
 
 - Type: number (integer 1 to 16)
 - Default: `1`
-- Controllable: no
 
 #### channels.midi.bus
 
@@ -398,7 +380,6 @@ buses x 16 MIDI channels).
 
 - Type: string (valid values are `"A"`, `"B"`, `"C"` or `"D"`)
 - Default: `"A"`
-- Controllable: no
 
 ### channels.playing
 
@@ -419,7 +400,7 @@ By convention, Combinator button 1 is used to turn _playing_ on and off.
 | `true`  | The channel is playing, its sound output can be heard        |
 | `false` | The channel is not playing, its sound output cannot be heard |
 
-##### 💡 Example
+##### 💡 Example: Synth Lead, Pad, Bass and Drums Playing Together
 
 For our basic example, where only the bass and drums are playing, this would
 mean the [playing](#channelsplaying) element is set like this:
@@ -637,7 +618,7 @@ you omit it, Zapperment will assume that the sound is moderately bright.
 - Default: `95`
 - Controllable: yes
 
-##### 💡 Example
+##### 💡 Example: Controlling a Synth Bass Filter Cutoff
 
 Let's say your channel is playing a
 [Moog](https://en.wikipedia.org/wiki/Moog_synthesizer) type synth bass, using a
@@ -916,7 +897,7 @@ channel sounds like this timbre on a scale from 0-127.
 - Required (no default)
 - Controllable: yes
 
-##### 💡 Examples
+##### 💡 Examples for Fixed Timbres
 
 This is the most basic way of defining the timbre for a channel that plays a
 piano sound:
@@ -962,6 +943,8 @@ every other beat, together with a hi-hat that plays throughout.”
 
 The JSON code is the “language” you use to talk to Zapperment to describe your
 music.
+
+##### 💡 Example: Making the Timbre Controllable
 
 Any of the timbres can be defined as controllable. For example, you might create
 a brass ensemble Combinator with three
@@ -1030,7 +1013,7 @@ to the type on a scale from 0-127.
 - Required (no default)
 - Controllable: yes
 
-##### 💡 Example
+##### 💡 Example: Controlling the Sound Type
 
 Let's say you have a channel that plays the guitar. You've configured the
 channel's Combinator button to switch between an acoustic and an electric guitar
@@ -1289,6 +1272,39 @@ on a scale from 0-127.
 - Type: object
 - Required (no default)
 - Controllable: yes
+
+# Controlling Elements
+
+For each channel of your track, you can define how Zapperment can take control
+of the music. This means Zapperment will be able to manipulate what the audience
+hears by turning the channel Combinators' knobs and buttons.
+
+A combined set of these control settings is called a scene. Zapperment will come
+up with a new scene with every loop iteration. It uses artifical intelligence to
+come up with scenes it “thinks” will get a positive response from the audience,
+based from what it learned before. Every time a listener clicks the “boo” or
+“applause” button on the Zapperment website, Zapperment learns a bit more about
+what people like to hear and what they don't.
+
+Throughout the [reference section](#reference) above, there are already some
+examples how you can let Zapperment take control of the music:
+
+- Using
+  [channels.playing](#-example-synth-lead-pad-bass-and-drums-playing-together)
+  to turn channels on and off – the most important control
+- Using
+  [channels.elements.brightness](#-example-controlling-a-synth-bass-filter-cutoff)
+  to make the sound duller or brighter
+- Using [channels.elements.timbre](#-example-making-the-timbre-controllable) to
+  change the timbre of the channel
+- Using [channels.elements.sound](#-example-controlling-the-sound-type) to
+  control the sound type
+- Using [channels.elements.type](#-advanced-example-controlling-drum-patterns)
+  to control drum or sequencer patterns
+
+Throughout the [reference section](#reference), you can see if something can be
+defined as controllable or not. Most channel elements, as well as _playing_, are
+controllable.
 
 # Addendum
 
