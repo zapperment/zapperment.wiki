@@ -8,7 +8,7 @@ Track definition is done through text files in
 
 To get an idea what the track definition files and the accompanying Reason files
 look like, take a look at the
-[tracks](https://github.com/technology-ebay-de/zapperment/tree/master/tracks)
+[tracks](tracks)
 directory, which contains several examples.
 
 # Table of Contents
@@ -299,7 +299,7 @@ buttons)
 
 In our basic example, the Reason rack would look like this:
 
-![Basic example of a Zapperment track's rack in Reason](https://github.com/technology-ebay-de/zapperment/blob/master/assets/wiki-images/basic-zapperment-rack.png)
+![Basic example of a Zapperment track's rack in Reason](assets/wiki-images/basic-zapperment-rack.png)
 
 ### channels.meta
 
