@@ -96,6 +96,7 @@ reference section.
       - [pitchshift](#channelselementseffectspitchshift)
     - [timbre](#channelselementstimbre)
     - [sound](#channelselementssound)
+    - [type](#channelselementstype)
     - [texture](#channelselementstexture)
     - [rhythm](#channelselementsrhythm)
     - [mood](#channelselementsmood)
@@ -1041,15 +1042,14 @@ playing. It becomes clearer when you look at the available types below.
 | Solo       | `"solo"`       |
 | Chords     | `"chords"`     |
 | Arpeggio   | `"arpeggio"`   |
-| Bass Line  | `"bassLine"`   |
+| Bassline   | `"bassline"`   |
 | Hook       | `"hook"`       |
 | Riff       | `"riff"`       |
-| Lick       | `"lick"`       |
 | Fill       | `"fill"`       |
 | Hit        | `"hit"`        |
 | Break      | `"break"`      |
-| Percussion | `"percussion"` |
 | Beat       | `"beat"`       |
+| Percussion | `"percussion"` |
 
 - Use _melody_ for a channel that is playing a “linear succession of musical
   tones that the listener perceives as a single entity” (see
@@ -1059,6 +1059,29 @@ playing. It becomes clearer when you look at the available types below.
 - Use _chords_ for a channel where an instrument is playing multiple notes
   together to form chords, typically a synthesizer pad or a piano (see
   [Wikipedia](<https://en.wikipedia.org/wiki/Chord_(music)>))
+- Use _arpeggio_ for a channel where an instrument is playing chords that are
+  broken into a sequence of notes, rising or ascending, repeating cyclically
+  (see [Wikipedia](https://en.wikipedia.org/wiki/Arpeggio))
+- Use _bassline_ for a channel where a monophonic instrument is playing notes in
+  a lower register (see [Wikipedia](https://en.wikipedia.org/wiki/Bassline))
+- Use _hook_ for a channel that is playing a short, catchy musical phrase (see
+  [Wikipedia](<https://en.wikipedia.org/wiki/Hook_(music)>))
+- Use _riff_ for a channel that is playing “a brief, relaxed phrase” (see
+  [Wikipedia](https://en.wikipedia.org/wiki/Ostinato#Riff))
+- Use _fill_ for a channel that is playing a short musical, percussive phrase or
+  sound effect at the end of the loop intended to lead over to the next loop
+  iteration (see [Wikipedia](<https://en.wikipedia.org/wiki/Fill_(music)>))
+- Use _hit_ for a channel that is playing a percussive sound, sound effect or
+  musical phrase at the beginning of the loop intended to mark its beginning
+- Use _break_ for a channel that is playing nothing or very little – use this
+  for example if you have a channel that gives Zapperment control over various
+  drum patterns (see [Wikipedia](<https://en.wikipedia.org/wiki/Break_(music)>))
+- Use _beat_ for a channel that is playing a steady drum pattern, typically with
+  a bass drum and a snare drum (see
+  [Wikipedia](https://en.wikipedia.org/wiki/Drum_beat))
+- Use _percussion_ for a channel that is playing a percussion or drum pattern
+  that does not fall into the _beat_ category – this could be something like a
+  tamborine or congas
 
 Similar to the [channels.elements.timbre](#channelselementstimbre) element, the
 _type_ element is a JSON object with keys that correspond to the keys in the
@@ -1071,7 +1094,37 @@ on a scale from 0-127.
 
 #### channels.elements.texture
 
+The _texture_ element descibes how melodic and harmonic materials are combined
+in the channel (see
+[Wikipedia](<https://en.wikipedia.org/wiki/Texture_(music)>)). While music theory describes a lot
+more kinds of textures, for the sake of describing our music to Zapperment, we'll just use these two basic ones:
+
+| Name       | Key            |
+| ---------- | -------------- |
+| Monophonic | `"monophonic"` |
+| Polyphonic | `"polyphonic"` | 
+
+* Use _monophonic_ for channels that play single melodic line, only one note at a time
+* Use _polyphonic_ for channels that play single melodic line, only one note at a time
+
+Similar to the [channels.elements.timbre](#channelselementstimbre) element, the
+_texture_ element is a JSON object with keys that correspond to the keys in the
+table above and values that rate how much this channel corresponds to the texture
+on a scale from 0-127.
+
+- Type: object
+- Required (no default)
+- Controllable: yes
+
 #### channels.elements.rhythm
+
+| Name       | Key            |
+| ---------- | -------------- |
+| Groovy     | `"groovy"`     |
+| Syncopated | `"syncopated"` |
+| Straight   | `"straight"`   |
+| Relaxed    | `"relaxed"`    |
+| Busy       | `"busy"`       |
 
 #### channels.elements.mood
 
