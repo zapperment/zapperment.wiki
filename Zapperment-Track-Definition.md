@@ -1547,6 +1547,61 @@ For code examples, take a look at the Reference section,
 
 ## Controlling Numbers
 
+Numbers are the most common types of values used to give Zapperment control over
+the channel elements. When we talk of numbers in this documentation, we always
+talk about integers from 0 to 127. See [Value Scale](#value-scale-from-0-to-127)
+in the addendum for an explanation (“Huh? Why not 0-100?”) and a reference
+table.
+
+Defining controllable number elements is done by replacing the fixed number
+value with an object.
+
+There are two ways of defining this object:
+
+### Controlling Numbers with Min and Max
+
+You can control a number with an object that has _min_ and _max_ properties, for
+example:
+
+```json
+{
+  "rotary1": {
+    "min": 0,
+    "max": 127
+  }
+}
+```
+
+In this case, we tell Zapperment that when it turns the rotary knob all the way
+down, it produces a value of 0 for whatever channel element this is controlling.
+When it turns the knob all the way up, it will produce a full value of 0.
+
+### Controlling Numbers with Value Objects
+
+Sometimes, you don't want Zapperment to use the full range of the rotary knob,
+but rather tell it: “You can turn the know to this, this and this value.” This
+makes sense, for example, for selecting sequencer patterns, or restricting the
+freedom of Zapperment to take control to some specific values that make the most
+artistic sense to you.
+
+In these cases, instead of _min_ and _max_, you use the values you want to allow
+Zapperment to use as object keys. Note that object keys in JSON cannot be
+numbers, so in this case, put then in quotes.
+
+Example:
+
+```json
+{
+  "rotary1": {
+    "0": 0,
+    "127": 127
+  }
+}
+```
+
+With this example, Zapperment will not set the rotary anywhere from zero to
+full, but only ever set to to zero **or** full, with nothing in between.
+
 ## Controlling Objects
 
 # Addendum
@@ -1562,8 +1617,8 @@ rotary knobs. If you crank a Combinator rotary all the way up and hover the
 mouse over it, it will show you that the knob is set to value 127.
 
 The downside of this is that sometimes you have to ponder: “Hm, if I set this
-knob to 75% percent, what value would that be? Umm... 128 divided by four,
-multiplied by three, minus one…“
+knob to 75%, what value would that be? Umm... 128 divided by four, multiplied by
+three, minus one…“
 
 To spare you too much calculating in your head, here's a handy table:
 
