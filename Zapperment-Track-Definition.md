@@ -1,4 +1,4 @@
-This document explains how to define a Zapperment track.
+This reference guide explains how to define a Zapperment track.
 
 The Zapperment track definition explains to Zapperment what the Reason track
 that is playing sounds like and how Zapperment can take control of the sound.
@@ -798,7 +798,7 @@ has a powerful unison section.
 
 ##### channels.elements.effects.flanger
 
-[[/images/sweeper.jpg|Sweeper Modulation Effect]]
+[[/images/sweeper-flanger.png|Sweeper Modulation Effect]]
 
 Defines how much flanging is applied to the channel's sound. Flangers add an
 additional voice to the signal which is delayed by a small and gradually
