@@ -75,9 +75,9 @@ directory, which contains several examples.
   - [Combinator Controls](#combinator-controls)
     - [Rotary Knobs](#rotary-knobs)
     - [Buttons](#buttons)
-  - [Controlling Booleans](#controlling-booleans)
   - [Controlling Numbers](#controlling-numbers)
-  - [Controlling Objects](#controlling-objects)
+  - [Controlling Booleans](#controlling-booleans)
+  - [Controlling Strings](#controlling-strings)
 - [Addendum](#addendum)
   - [Value Scale from 0 to 127](#value-scale-from-0-to-127)
   - [Timbres](#timbres)
@@ -709,7 +709,7 @@ effect is applied, or define a control that lets Zapperment decide for itself.
 This defines how distorted the sound is. Typical Reason rack devices for
 distortion are
 [Scream 4](https://www.reasonstudios.com/en/reason/effects/scream-4) and
-[Pulverizer Demolition](https://www.reasonstudios.com/en/reason/effects/pulveriser).
+[Pulveriser Demolition](https://www.reasonstudios.com/en/reason/effects/pulveriser).
 
 - Type: number (integer 0-127)
 - Default: `0`
@@ -745,7 +745,7 @@ Typical Reason rack devices:
 
 Defines how much tremolo is applied to the channel's sound. Tremolos are cyclic
 variations of the sound's volume. Typical Reason rack device:
-[Pulverizer Demolition](https://www.reasonstudios.com/en/reason/effects/pulveriser)
+[Pulveriser Demolition](https://www.reasonstudios.com/en/reason/effects/pulveriser)
 (using the “Tremor” section). The effect may also be created by a synthesizer's
 LFO.
 
@@ -1121,7 +1121,7 @@ playing. It becomes clearer when you look at the available types below.
   [Wikipedia](https://en.wikipedia.org/wiki/Drum_beat))
 - Use _percussion_ for a channel that is playing a percussion or drum pattern
   that does not fall into the _beat_ category – this could be something like a
-  tamborine or congas
+  tambourine or congas
 
 Similar to the [channels.elements.timbre](#channelselementstimbre) element, the
 _type_ element is a JSON object with keys that correspond to the keys in the
@@ -1438,9 +1438,9 @@ object with _min_ and _max_ properties:
 The values of the _min_ and _max_ properties are the values of the channel
 element that you would otherwise use if you were specifying fixed element values
 (see example below). The values in most cases will be integer numbers from 0 to
-127 (see [Controlling Numbers](#controlling-numbers)), but can also be objects (
-see [Controlling Objects](#controlling-objects)) or booleans
-([Controlling Booleans](#controlling-booleans)).
+127 (see [Controlling Numbers](#controlling-numbers)), but can also be strings (
+see [Controlling Strings](#controlling-strings)) or booleans
+([Controlling Booleans](#controlling-booleans)), in some exceptional cases.
 
 The values describe how the element will be set:
 
@@ -1509,8 +1509,8 @@ The values of the _min_ and _max_ properties are the values of the channel
 element that you would otherwise use if you were specifying fixed element values
 (see example below). The values in most cases will be integer numbers from 0 to
 127 (see [Controlling Numbers](#controlling-numbers)), but can also be objects (
-see [Controlling Objects](#controlling-objects)) or booleans
-([Controlling Booleans](#controlling-booleans)).
+see [Controlling Strings](#controlling-strings)) or booleans
+([Controlling Booleans](#controlling-booleans)), in some exceptional cases.
 
 The values describe how the element will be set:
 
@@ -1520,30 +1520,6 @@ The values describe how the element will be set:
 Button controls work the same way that [rotary knob controls](#rotary-knobs)
 work, the only difference is that instead of a range of values from minimum and
 maximum, you only have two values of off and on.
-
-## Controlling Booleans
-
-Buttons or rotary knobs can be used to control boolean values. A boolean value
-in JSON means the value is either `true` or `false` (note that there are no
-quotes around the values here).
-
-There currently is only one part of the track definition that allows controlling
-a boolean value: [channels.playing](#channelsplaying).
-
-A boolean value is used here because it would make no sense to use a number – a
-channel is either playing or not playing, it cannot be playing just a little.
-
-While it is possible to control a boolean value with a rotary knob, it makes
-more sense to use a button:
-
-- Button on – value `true`
-- Button off – value `false`
-
-By convention, _playing_ is controlled by button 1. You _can_ assign another
-button or rotary to _playing_, but it is not recommended.
-
-For code examples, take a look at the Reference section,
-[Example: Synth Lead, Pad, Bass and Drums Playing Together](#-example-synth-lead-pad-bass-and-drums-playing-together)
 
 ## Controlling Numbers
 
@@ -1575,11 +1551,13 @@ example:
 In this case, we tell Zapperment that when it turns the rotary knob all the way
 down, it produces a value of 0 for whatever channel element this is controlling.
 When it turns the knob all the way up, it will produce a full value of 0.
+Zapperment will use the full range of the rotary, setting any value from 0
+to 127.
 
 ### Controlling Numbers with Value Objects
 
 Sometimes, you don't want Zapperment to use the full range of the rotary knob,
-but rather tell it: “You can turn the know to this, this and this value.” This
+but rather tell it: “You can turn the knob to this, this and that value.” This
 makes sense, for example, for selecting sequencer patterns, or restricting the
 freedom of Zapperment to take control to some specific values that make the most
 artistic sense to you.
@@ -1602,7 +1580,63 @@ Example:
 With this example, Zapperment will not set the rotary anywhere from zero to
 full, but only ever set to to zero **or** full, with nothing in between.
 
-## Controlling Objects
+## Controlling Booleans
+
+Buttons or rotary knobs can be used to control boolean values. A boolean value
+in JSON means the value is either `true` or `false` (note that there are no
+quotes around the values here).
+
+There currently is only one part of the track definition that allows controlling
+a boolean value: [channels.playing](#channelsplaying).
+
+A boolean value is used here because it would make no sense to use a number – a
+channel is either playing or not playing, it cannot be playing just a little.
+
+While it is possible to control a boolean value with a rotary knob, it makes
+more sense to use a button:
+
+- Button on – value `true`
+- Button off – value `false`
+
+By convention, _playing_ is controlled by button 1. You _can_ assign another
+button or rotary to _playing_, but it is not recommended.
+
+For code examples, take a look at the Reference section,
+[Example: Synth Lead, Pad, Bass and Drums Playing Together](#-example-synth-lead-pad-bass-and-drums-playing-together)
+
+## Controlling Strings
+
+Buttons or rotary knobs can be used to control string values. A string value in
+JSON means a sequence of characters surrounded by double quotes.
+
+There currently is only one part of the track definition that allows controlling
+a string value: [channels.playing](#channelselementspitch), to be more precise,
+its sub-elements _min_ and _max_.
+
+You can only use the value objects notation for controlling strings, i.e. tell
+Zapperment at which rotary knob position it can expect which string.
+
+Using a rotary:
+
+```json
+{
+  "rotary1": {
+    "0": "C3",
+    "127": "D3"
+  }
+}
+```
+
+Using a button:
+
+```json
+{
+  "button2": {
+    "0": "C3",
+    "127": "D3"
+  }
+}
+```
 
 # Addendum
 
@@ -1847,7 +1881,7 @@ changes and additions.
 | Ride Cymbal   | `"rideCymbal"`   |
 | Ride Bell     | `"rideBell"`     |
 | Splash Cymbal | `"splashCymbal"` |
-| Tamborine     | `"tamborine"`    |
+| Tambourine    | `"tambourine"`   |
 | Cowbell       | `"cowbell"`      |
 | Vibra Slap    | `"vibraSlap"`    |
 | Bongo         | `"bongo"`        |
