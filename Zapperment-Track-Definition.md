@@ -94,6 +94,7 @@ directory, which contains several examples.
     - [Drums and Percussion](#drums-and-percussion)
   - [Note Names](#note-names)
   - [Colors](#colors)
+- [Version History](#version-history)
 
 </details>
 
@@ -1349,8 +1350,9 @@ correspond to the name of the control:
 
 ### Rotary Knobs
 
-For making an element controllable through a rotary knob, specify an object with
-_min_ and _max_ properties:
+To make an element controllable through a rotary knob, specify an object with a
+property `rotary1`, `rotary2`, `rotary3` or `rotary4`, the value of which is an
+object with _min_ and _max_ properties:
 
 ```json
 {
@@ -1361,14 +1363,19 @@ _min_ and _max_ properties:
 }
 ```
 
-For the _min_ and _max_ properties, use integer numbers from 0 to 127.
+The values of the _min_ and _max_ properties are the values of the channel
+element that you would otherwise use if you were specifying fixed element values
+(see example below). The values in most cases will be integer numbers from 0 to
+127 (see [Controlling Numbers](#controlling-numbers)), but can also be objects (
+see [Controlling Objects](#controlling-objects)) or booleans
+([Controlling Booleans](#controlling-booleans)).
 
-These numbers describe how the element will be set:
+The values describe how the element will be set:
 
 - _min_: at rotary position 0 (knob turned all the way down)
 - _max_: at rotary position 127 (knob turned all the way up)
 
-##### 💡 Example: Fixed and Controlled Element With a Rotary Knob
+##### 💡 Example: Controlling Element With Rotary Knobs
 
 Take the channel element
 [channels.elements.brightness](#channelselementsbrightness), for example.
@@ -1406,7 +1413,7 @@ way down, the sound will be quite dull, but not so dull that it cannot be heard.
 If Zapperment cranks the knob all the way up, the sound will be rather bright,
 but not so extremely bright that it hurts.
 
-It's you responsibility to map the rotary to the appropriate device in the
+It's your responsibility to map the rotary to the appropriate device in the
 Reason rack at the correct range using the Combinator's programmer.
 
 In our example, this could be the filter cutoff frequency of a
@@ -1417,21 +1424,58 @@ synthesizer:
 
 ### Buttons
 
-If you want to let Zapperment control the channel's brightness using button 2,
-use this notation:
+To make an element controllable through a button, specify an object with a
+property `button1`, `button2`, `button3` or `button4`, the value of which is an
+object with _off_ and _on_ properties:
 
 ```json
 {
-  "brightness": {
-    "button2": {
-      "off": 31,
-      "on": 95
-    }
+  "button2": {
+    "off": 0,
+    "on": 127
   }
 }
 ```
 
+The values of the _min_ and _max_ properties are the values of the channel
+element that you would otherwise use if you were specifying fixed element values
+(see example below). The values in most cases will be integer numbers from 0 to
+127 (see [Controlling Numbers](#controlling-numbers)), but can also be objects (
+see [Controlling Objects](#controlling-objects)) or booleans
+([Controlling Booleans](#controlling-booleans)).
+
+The values describe how the element will be set:
+
+- _off_: when the button is turned off
+- _max_: when the button is turned on
+
+Button controls work the same way that rotary knob controls work, the only
+difference is that instead of a range of values from minimum and maximum, you
+only have two values of off and on.
+
 ## Controlling Booleans
+
+Buttons or rotary knobs can be used to control boolean values. A boolean value
+in JSON means the value is either `true` or `false` (note that there are no
+quotes around the values here).
+
+There currently is only one part of the track definition that allows controlling
+a boolean value: [channels.playing](#channelsplaying).
+
+A boolean value is used here because it would make no sense to use a number – a
+channel is either playing or not playing, it cannot be playing just a little.
+
+While it is possible to control a boolean value with a rotary knob, it makes
+more sense to use a button:
+
+- Button on – value `true`
+- Button off – value `false`
+
+By convention, _playing_ is controlled by button 1. You _can_ assign another
+button or rotary to _playing_, but it is not recommended.
+
+For code examples, take a look at the Reference section,
+[Example: Synth Lead, Pad, Bass and Drums Playing Together](#-example-synth-lead-pad-bass-and-drums-playing-together)
 
 ## Controlling Numbers
 
@@ -1786,3 +1830,12 @@ to determine what the channel looks like in the Reason rack:
 | [[/images/reason-color-deep-purple.png\|Deep Purple]]           | `"Deep Purple"`      |
 | [[/images/reason-color-graphite.png\|Graphite]]                 | `"Graphite"`         |
 | [[/images/reason-color-bright-grey.png\|Bright Grey]]           | `"Bright Grey"`      |
+
+# Version History
+
+The version of this document, Zapperment track definition specification, relates
+to versions of Zapperment software
+
+| Version | Description                                                                               |
+| ------- | ----------------------------------------------------------------------------------------- |
+| 0.2.0   | Initial release – in previous versions, there was no way of specifying a track definition |
