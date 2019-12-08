@@ -1999,8 +1999,8 @@ to determine what the channel looks like in the Reason rack:
 
 # Version History
 
-The version of this document, Zapperment track definition specification, relates
-to versions of Zapperment software
+The version of this document, the Zapperment track definition specification, relates
+to versions of the Zapperment software.
 
 | Version | Description                                                                               |
 | ------- | ----------------------------------------------------------------------------------------- |
