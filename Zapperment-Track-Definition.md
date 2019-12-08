@@ -650,18 +650,10 @@ sound brighter, you use the _brightness_ element like this:
 }
 ```
 
-##### ⚠️ Please Note
-
-We are not setting min to 0 and max to 127 in the example above – we are
-restricting the range here because if the filter is turned all the way down, no
-sound at all will be heard, and if it is cranked up all the way, the sound is
-too harsh.
-
-While you could also limit the range in the Combinator controller, it is always
-best to limit the range on the end of Zapperment. Remember, the track definition
-is not just for defining how to control the sound, but also for describing what
-the sound is like – so setting _brightness_ to 127 should always mean: “Wow,
-it's super bright, it hurts!”
+Refer to
+[example in section _Controlling Elements_](#-example-controlling-brightness-with-rotary-knobs)
+for a more detailed explanation of how this works and how it is set up in the
+Reason rack.
 
 #### channels.elements.effects
 
@@ -1381,7 +1373,14 @@ The values describe how the element will be set:
 - _min_: at rotary position 0 (knob turned all the way down)
 - _max_: at rotary position 127 (knob turned all the way up)
 
-##### 💡 Example: Controlling Element With Rotary Knobs
+#### Using Value Objects Instead of Numbers for Rotary Knobs
+
+In some cases, you may have configured a Combinator rotary knob to change
+something drastically from one value
+
+<!-- PH_TODO: explain how to control sequencer patterns -->
+
+##### 💡 Example: Controlling Brightness With Rotary Knobs
 
 Take the channel element
 [channels.elements.brightness](#channelselementsbrightness), for example.
