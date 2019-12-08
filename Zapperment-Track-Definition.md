@@ -1408,9 +1408,42 @@ The values describe how the element will be set:
 #### Using Value Objects Instead of Numbers for Rotary Knobs
 
 In some cases, you may have configured a Combinator rotary knob to change
-something drastically from one value
+something drastically from one value to another, in a non-linear way.
 
-<!-- PH_TODO: explain how to control sequencer patterns -->
+A typical case of this is assigning a rotary to the pattern selection of a
+sequencer. Depending on the position of the rotary, a different pattern is
+playing, which may result in different settings for
+[pitch](#channelselementspitch), [type](#channelselementstype),
+[texture](#channelselementsrhythm) or [mood](#channelselementsmood).
+
+In these cases, you don't want Zapperment to freely choose to turn the knob
+between 0 and 127. Instead, you want to tell Zapperment which exact values is
+may select using the rotary.
+
+You do this by using numerical values from 0 to 127 as keys for the control
+object instead of _min_ and _max_, like this, for example:
+
+```json
+{
+  "rotary1": {
+    "0": 120,
+    "63": 20,
+    "127": 56
+  }
+}
+```
+
+💡 See
+[Advanced Example: Controlling Drum Patterns](#-advanced-example-controlling-drum-patterns)
+
+##### 💡 Tip
+
+A great rack extension you can use to fully utilize the power of this feature is
+the
+[CV Mutant Signal Shaper](https://www.reasonstudios.com/shop/rack-extension/cv-mutant/).
+This highly recommended devices lets you create channels with rotary knobs with
+entirely different settings for any number of synth parameters across the range
+from 0 to 127.
 
 ### Buttons
 
@@ -1439,9 +1472,9 @@ The values describe how the element will be set:
 - _off_: when the button is turned off
 - _max_: when the button is turned on
 
-Button controls work the same way that rotary knob controls work, the only
-difference is that instead of a range of values from minimum and maximum, you
-only have two values of off and on.
+Button controls work the same way that [rotary knob controls](#rotary-knobs)
+work, the only difference is that instead of a range of values from minimum and
+maximum, you only have two values of off and on.
 
 ## Controlling Booleans
 
