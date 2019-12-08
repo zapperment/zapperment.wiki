@@ -1185,7 +1185,7 @@ The JSON code to describe this looks like this:
 
 #### channels.elements.texture
 
-The _texture_ element descibes how melodic and harmonic materials are combined
+The _texture_ element describes how melodic and harmonic materials are combined
 in the channel (see
 [Wikipedia](<https://en.wikipedia.org/wiki/Texture_(music)>)). While music
 theory describes a lot more kinds of textures, for the sake of describing our
