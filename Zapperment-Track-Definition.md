@@ -1322,7 +1322,7 @@ You can use up to 64 channels in Reason to make up a Zapperment track. Each
 channel is one layer of sound that can contain anything, from drums, bass,
 synthesizer, samples, audio tracks, etc. Each of these Channels has one
 [Combinator](https://www.reasonstudios.com/en/reason/utilities/combinator)
-device. Each Combinator device has four rotary knows and four buttons that can
+device. Each Combinator device has four rotary knobs and four buttons that can
 be freely assigned to control any parameter of the synthesizers, effects,
 players or other devices contained in the channel's combinator.
 
@@ -1347,7 +1347,28 @@ correspond to the name of the control:
 | Rotary Knob 3 | `"rotary3"` |
 | Rotary Knob 4 | `"rotary4"` |
 
-##### 💡 Example: Fixed and Controlled Element
+### Rotary Knobs
+
+For making an element controllable through a rotary knob, specify an object with
+_min_ and _max_ properties:
+
+```json
+{
+  "rotary1": {
+    "min": 0,
+    "max": 127
+  }
+}
+```
+
+For the _min_ and _max_ properties, use integer numbers from 0 to 127.
+
+These numbers describe how the element will be set:
+
+- _min_: at rotary position 0 (knob turned all the way down)
+- _max_: at rotary position 127 (knob turned all the way up)
+
+##### 💡 Example: Fixed and Controlled Element With a Rotary Knob
 
 Take the channel element
 [channels.elements.brightness](#channelselementsbrightness), for example.
@@ -1374,8 +1395,41 @@ rotary knob 1, replace the number value `95` with an object, like this:
 }
 ```
 
-Zapperment now knows it can vary the brightness. It can turn the
-rotary knob to make the channel's sound brighter or duller.
+Zapperment now knows it can vary the brightness. It can turn the rotary knob 1
+or press button 2 to make the channel's sound brighter or duller.
+
+The _min_ and _max_ properties of the control object specify what the minimum
+and maximum setting of the rotary knob sound like.
+
+In this example, we tell Zapperment that if it twists the rotary knob all the
+way down, the sound will be quite dull, but not so dull that it cannot be heard.
+If Zapperment cranks the knob all the way up, the sound will be rather bright,
+but not so extremely bright that it hurts.
+
+It's you responsibility to map the rotary to the appropriate device in the
+Reason rack at the correct range using the Combinator's programmer.
+
+In our example, this could be the filter cutoff frequency of a
+[Subtractor](https://www.reasonstudios.com/en/reason/instruments/subtractor)
+synthesizer:
+
+[[/images/combinator-brightness.png|Example for controlling brightness]]
+
+### Buttons
+
+If you want to let Zapperment control the channel's brightness using button 2,
+use this notation:
+
+```json
+{
+  "brightness": {
+    "button2": {
+      "off": 31,
+      "on": 95
+    }
+  }
+}
+```
 
 ## Controlling Booleans
 
