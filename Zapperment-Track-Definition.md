@@ -400,7 +400,8 @@ By convention, Combinator button 1 is used to turn _playing_ on and off.
 
 - Type: boolean
 - Default: `false`
-- Controllable: yes – **recommended**
+- Controllable: yes – **recommended** (see
+  [Controlling Booleans](#controlling-booleans))
 
 | Value   | Description                                                  |
 | ------- | ------------------------------------------------------------ |
@@ -526,7 +527,7 @@ noise.
 
 - Type: object or `null`
 - Default: `null`
-- Controllable: no (only the sub-elements can be controlled)
+- Controllable: no (only the sub-elements _min_ and _max_ can be controlled)
 
 ##### 💡 Tip
 
@@ -549,7 +550,7 @@ The lowest musical note this channel is playing.
   [Note Names](#note-names) in the addendum below
 - Required (no default) if [channels.elements.pitch](#channelselementspitch) is
   used at all
-- Controllable: yes
+- Controllable: yes (see [Controlling Strings](#controlling-strings))
 
 ##### channels.elements.pitch.max
 
@@ -559,7 +560,7 @@ The highest musical note this channel is playing.
   [Note Names](#note-names) in the addendum below
 - Required (no default) if [channels.elements.pitch](#channelselementspitch) is
   used at all
-- Controllable: yes
+- Controllable: yes (see [Controlling Strings](#controlling-strings))
 
 #### channels.elements.volume
 
@@ -574,7 +575,7 @@ the default volume of `95`, which would be a mixer fader at 75%.
 
 - Type: number (integer, 0 to 127)
 - Default: `95`
-- Controllable: yes
+- Controllable: yes (see [Controlling Numbers](#controlling-numbers))
 
 #### channels.elements.pan
 
@@ -586,7 +587,7 @@ will be set.
 
 - Type: object
 - Default: `{ "left": 63, "right": 63 }`
-- Controllable: no (but the sub-elements can be controlled)
+- Controllable: no (but the sub-elements _left_ and _right_ can be controlled)
 
 ##### channels.elements.pan.left
 
@@ -597,7 +598,7 @@ occupies.
   [channels.elements.pan.right](#channelselementspanright))
 - Required (no default) if [channels.elements.pan](#channelselementspan) is used
   at all
-- Controllable: yes
+- Controllable: yes (see [Controlling Numbers](#controlling-numbers))
 
 ##### channels.elements.pan.right
 
@@ -608,7 +609,7 @@ occupies.
   [channels.elements.pan.left](#channelselementspanleft))
 - Required (no default) if [channels.elements.pan](#channelselementspan) is used
   at all
-- Controllable: yes
+- Controllable: yes (see [Controlling Numbers](#controlling-numbers))
 
 #### channels.elements.brightness
 
@@ -623,7 +624,7 @@ you omit it, Zapperment will assume that the sound is moderately bright.
 
 - Type: number (integer 0-127)
 - Default: `95`
-- Controllable: yes
+- Controllable: yes (see [Controlling Numbers](#controlling-numbers))
 
 ##### 💡 Example: Controlling a Synth Bass Filter Cutoff
 
@@ -713,7 +714,7 @@ distortion are
 
 - Type: number (integer 0-127)
 - Default: `0`
-- Controllable: yes
+- Controllable: yes (see [Controlling Numbers](#controlling-numbers))
 
 ##### channels.elements.effects.reverb
 
@@ -724,7 +725,7 @@ device: [RV7000 MkII](https://www.reasonstudios.com/en/reason/effects/rv7000).
 
 - Type: number (integer 0-127)
 - Default: `0`
-- Controllable: yes
+- Controllable: yes (see [Controlling Numbers](#controlling-numbers))
 
 ##### channels.elements.effects.echo
 
@@ -737,7 +738,7 @@ Typical Reason rack devices:
 
 - Type: number (integer 0-127)
 - Default: `0`
-- Controllable: yes
+- Controllable: yes (see [Controlling Numbers](#controlling-numbers))
 
 ##### channels.elements.effects.tremolo
 
@@ -751,7 +752,7 @@ LFO.
 
 - Type: number (integer 0-127)
 - Default: `0`
-- Controllable: yes
+- Controllable: yes (see [Controlling Numbers](#controlling-numbers))
 
 ##### channels.elements.effects.vibrato
 
@@ -765,7 +766,7 @@ affecting a device's pitch.
 
 - Type: number (integer 0-127)
 - Default: `0`
-- Controllable: yes
+- Controllable: yes (see [Controlling Numbers](#controlling-numbers))
 
 ##### channels.elements.effects.chorus
 
@@ -780,7 +781,7 @@ that can be used for chorus.
 
 - Type: number (integer 0-127)
 - Default: `0`
-- Controllable: yes
+- Controllable: yes (see [Controlling Numbers](#controlling-numbers))
 
 ##### channels.elements.effects.unison
 
@@ -793,7 +794,7 @@ has a powerful unison section.
 
 - Type: number (integer 0-127)
 - Default: `0`
-- Controllable: yes
+- Controllable: yes (see [Controlling Numbers](#controlling-numbers))
 
 ##### channels.elements.effects.flanger
 
@@ -807,7 +808,7 @@ can be used for flanging.
 
 - Type: number (integer 0-127)
 - Default: `0`
-- Controllable: yes
+- Controllable: yes (see [Controlling Numbers](#controlling-numbers))
 
 ##### channels.elements.effects.phaser
 
@@ -821,7 +822,7 @@ can be used for phasing.
 
 - Type: number (integer 0-127)
 - Default: `0`
-- Controllable: yes
+- Controllable: yes (see [Controlling Numbers](#controlling-numbers))
 
 ##### channels.elements.effects.vocoder
 
@@ -835,7 +836,7 @@ Reason.
 
 - Type: number (integer 0-127)
 - Default: `0`
-- Controllable: yes
+- Controllable: yes (see [Controlling Numbers](#controlling-numbers))
 
 ##### channels.elements.effects.gater
 
@@ -849,7 +850,7 @@ in the Reason rack.
 
 - Type: number (integer 0-127)
 - Default: `0`
-- Controllable: yes
+- Controllable: yes (see [Controlling Numbers](#controlling-numbers))
 
 ##### channels.elements.effects.filter
 
@@ -866,7 +867,7 @@ synthesizer in the Reason rack.
 
 - Type: number (integer 0-127)
 - Default: `0`
-- Controllable: yes
+- Controllable: yes (see [Controlling Numbers](#controlling-numbers))
 
 ##### channels.elements.effects.sidechain
 
@@ -883,7 +884,7 @@ that was added in Reason 11.
 
 - Type: number (integer 0-127)
 - Default: `0`
-- Controllable: yes
+- Controllable: yes (see [Controlling Numbers](#controlling-numbers))
 
 ##### channels.elements.effects.pitchshift
 
@@ -903,7 +904,7 @@ added in Reason 11.
 
 - Type: number (integer 0-127)
 - Default: `0`
-- Controllable: yes
+- Controllable: yes (see [Controlling Numbers](#controlling-numbers))
 
 #### channels.elements.timbre
 
@@ -923,7 +924,7 @@ channel sounds like this timbre on a scale from 0-127.
 
 - Type: object
 - Required (no default)
-- Controllable: yes
+- Controllable: yes (see [Controlling Numbers](#controlling-numbers))
 
 ##### 💡 Examples for Fixed Timbres
 
@@ -1039,7 +1040,8 @@ to the type on a scale from 0-127.
 
 - Type: object
 - Required (no default)
-- Controllable: yes
+- Controllable: yes, each of the keys are controllable, but not the object
+  altogether (see [Controlling Numbers](#controlling-numbers))
 
 ##### 💡 Example: Controlling the Sound Type
 
@@ -1130,7 +1132,8 @@ on a scale from 0-127.
 
 - Type: object
 - Required (no default)
-- Controllable: yes
+- Controllable: yes, each of the keys are controllable, but not the object
+  altogether (see [Controlling Numbers](#controlling-numbers))
 
 ##### 💡 Basic Example: Synthesizer Pad
 
@@ -1208,7 +1211,8 @@ texture on a scale from 0-127.
 
 - Type: object
 - Required (no default)
-- Controllable: yes
+- Controllable: yes, each of the keys are controllable, but not the object
+  altogether (see [Controlling Numbers](#controlling-numbers))
 
 #### channels.elements.rhythm
 
@@ -1246,7 +1250,8 @@ on a scale from 0-127.
 
 - Type: object
 - Required (no default)
-- Controllable: yes
+- Controllable: yes, each of the keys are controllable, but not the object
+  altogether (see [Controlling Numbers](#controlling-numbers))
 
 #### channels.elements.mood
 
@@ -1302,7 +1307,8 @@ on a scale from 0-127.
 
 - Type: object
 - Required (no default)
-- Controllable: yes
+- Controllable: yes, each of the keys are controllable, but not the object
+  altogether (see [Controlling Numbers](#controlling-numbers))
 
 ##### 💡 Example: Mixed Moods
 
