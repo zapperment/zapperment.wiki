@@ -1318,7 +1318,23 @@ There are three different types of values that you can define as controllable:
 
 ## Combinator Controls
 
+You can use up to 64 channels in Reason to make up a Zapperment track. Each
+channel is one layer of sound that can contain anything, from drums, bass,
+synthesizer, samples, audio tracks, etc. Each of these Channels has one
+[Combinator](https://www.reasonstudios.com/en/reason/utilities/combinator)
+device. Each Combinator device has four rotary knows and four buttons that can
+be freely assigned to control any parameter of the synthesizers, effects,
+players or other devices contained in the channel's combinator.
+
+In your Zapperment track definition JSON file, you can then assign these rotary
+knobs and buttons freely to channel elements. This means Zapperment has up to
+512 ways of controlling your music, eight for each channel.
+
 [[/images/rotaries-and-buttons.png|Combinator Rotary Knobs and Buttons]]
+
+To make a channel element controllable, in the JSON code, instead of denoting
+the fixed value for an element, write an object instead, where the keys
+correspond to the name of the control:
 
 | Name          | Key         |
 | ------------- | ----------- |
@@ -1330,6 +1346,36 @@ There are three different types of values that you can define as controllable:
 | Rotary Knob 2 | `"rotary2"` |
 | Rotary Knob 3 | `"rotary3"` |
 | Rotary Knob 4 | `"rotary4"` |
+
+##### 💡 Example: Fixed and Controlled Element
+
+Take the channel element
+[channels.elements.brightness](#channelselementsbrightness), for example.
+
+You define a fixed brightness like this:
+
+```json
+{
+  "brightness": 95
+}
+```
+
+If you want to give Zapperment control over the channel's brightness using
+rotary knob 1, replace the number value `95` with an object, like this:
+
+```json
+{
+  "brightness": {
+    "rotary1": {
+      "min": 31,
+      "max": 95
+    }
+  }
+}
+```
+
+Zapperment now knows it can vary the brightness. It can turn the
+rotary knob to make the channel's sound brighter or duller.
 
 ## Controlling Booleans
 
