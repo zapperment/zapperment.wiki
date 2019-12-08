@@ -630,9 +630,23 @@ you omit it, Zapperment will assume that the sound is moderately bright.
 Let's say your channel is playing a
 [Moog](https://en.wikipedia.org/wiki/Moog_synthesizer) type synth bass, using a
 [Subtractor](https://www.reasonstudios.com/en/reason/instruments/subtractor)
-device. The subtractor is sitting in a Combinator. You assign rotary knob 1 to
-the Subtractor's filter frequency. You can now make the sound brighter by
-rotating the knob, yay!
+device.
+
+The filter cutoff frequency determines how bright the sound is. If this
+frequency setting is fixed, you specify it like this:
+
+```json
+{
+  "brightness": 95
+}
+```
+
+It will make listening to the track more interesting if Zapperment can control
+the brightness – here's how to make that happen:
+
+The Subtractor is sitting in a Combinator. You assign rotary knob 1 to the
+Subtractor's filter frequency. You can now make the sound brighter by rotating
+the knob, yay!
 
 [[/images/brightness-example.png|Example for controlling brightness]]
 
@@ -650,10 +664,25 @@ sound brighter, you use the _brightness_ element like this:
 }
 ```
 
-Refer to
-[example in section _Controlling Elements_](#-example-controlling-brightness-with-rotary-knobs)
-for a more detailed explanation of how this works and how it is set up in the
-Reason rack.
+Zapperment now knows it can vary the brightness. It can turn the rotary knob 1
+to make the channel's sound brighter or duller.
+
+The _min_ and _max_ properties of the control object specify what the minimum
+and maximum setting of the rotary knob sound like.
+
+In this example, we tell Zapperment that if it twists the rotary knob all the
+way down, the sound will be quite dull, but not so dull that it cannot be heard
+(value `31`). If Zapperment cranks the knob all the way up, the sound will be
+rather bright, but not so extremely bright that it hurts (value `95`).
+
+It's your responsibility to map the rotary to the appropriate device in the
+Reason rack at the correct range using the Combinator's programmer.
+
+In our example, this could be the filter cutoff frequency of a
+[Subtractor](https://www.reasonstudios.com/en/reason/instruments/subtractor)
+synthesizer:
+
+[[/images/combinator-brightness.png|Example for controlling brightness]]
 
 #### channels.elements.effects
 
@@ -1373,59 +1402,15 @@ The values describe how the element will be set:
 - _min_: at rotary position 0 (knob turned all the way down)
 - _max_: at rotary position 127 (knob turned all the way up)
 
+💡 See
+[Example: Controlling a Synth Bass Filter Cutoff](#-example-controlling-a-synth-bass-filter-cutoff)
+
 #### Using Value Objects Instead of Numbers for Rotary Knobs
 
 In some cases, you may have configured a Combinator rotary knob to change
 something drastically from one value
 
 <!-- PH_TODO: explain how to control sequencer patterns -->
-
-##### 💡 Example: Controlling Brightness With Rotary Knobs
-
-Take the channel element
-[channels.elements.brightness](#channelselementsbrightness), for example.
-
-You define a fixed brightness like this:
-
-```json
-{
-  "brightness": 95
-}
-```
-
-If you want to give Zapperment control over the channel's brightness using
-rotary knob 1, replace the number value `95` with an object, like this:
-
-```json
-{
-  "brightness": {
-    "rotary1": {
-      "min": 31,
-      "max": 95
-    }
-  }
-}
-```
-
-Zapperment now knows it can vary the brightness. It can turn the rotary knob 1
-or press button 2 to make the channel's sound brighter or duller.
-
-The _min_ and _max_ properties of the control object specify what the minimum
-and maximum setting of the rotary knob sound like.
-
-In this example, we tell Zapperment that if it twists the rotary knob all the
-way down, the sound will be quite dull, but not so dull that it cannot be heard.
-If Zapperment cranks the knob all the way up, the sound will be rather bright,
-but not so extremely bright that it hurts.
-
-It's your responsibility to map the rotary to the appropriate device in the
-Reason rack at the correct range using the Combinator's programmer.
-
-In our example, this could be the filter cutoff frequency of a
-[Subtractor](https://www.reasonstudios.com/en/reason/instruments/subtractor)
-synthesizer:
-
-[[/images/combinator-brightness.png|Example for controlling brightness]]
 
 ### Buttons
 
