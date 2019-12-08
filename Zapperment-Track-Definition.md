@@ -1569,15 +1569,15 @@ To spare you too much calculating in your head, here's a handy table:
 
 | Rotary                                        | Value | Percentage | Description        |
 | --------------------------------------------- | ----- | ---------- | ------------------ |
-| [[/images/rotary0.png\|Rotary knob at 0]]     | 0     | 0%         | nought             |
-| [[/images/rotary15.png\|Rotary knob at 15]]   | 15    | 12.5%      | ⅛ – one eighth     |
-| [[/images/rotary31.png\|Rotary knob at 31]]   | 31    | 25%        | ¼ – one quarter    |
-| [[/images/rotary47.png\|Rotary knob at 47]]   | 47    | 37.5%      | ⅜ – three eighths  |
-| [[/images/rotary63.png\|Rotary knob at 63]]   | 63    | 50%        | ½ – half           |
-| [[/images/rotary79.png\|Rotary knob at 79]]   | 79    | 62.5%      | ⅝ – five eighths   |
-| [[/images/rotary95.png\|Rotary knob at 95]]   | 95    | 75%        | ¾ – three quarters |
-| [[/images/rotary111.png\|Rotary knob at 111]] | 111   | 87.5%      | ⅞ – seven eighths  |
-| [[/images/rotary127.png\|Rotary knob at 127]] | 127   | 100%       | full               |
+| [[/images/rotary0.png\|Rotary knob at 0]]     | `0`   | 0%         | nought             |
+| [[/images/rotary15.png\|Rotary knob at 15]]   | `15`  | 12.5%      | ⅛ – one eighth     |
+| [[/images/rotary31.png\|Rotary knob at 31]]   | `31`  | 25%        | ¼ – one quarter    |
+| [[/images/rotary47.png\|Rotary knob at 47]]   | `47`  | 37.5%      | ⅜ – three eighths  |
+| [[/images/rotary63.png\|Rotary knob at 63]]   | `63`  | 50%        | ½ – half           |
+| [[/images/rotary79.png\|Rotary knob at 79]]   | `79`  | 62.5%      | ⅝ – five eighths   |
+| [[/images/rotary95.png\|Rotary knob at 95]]   | `95`  | 75%        | ¾ – three quarters |
+| [[/images/rotary111.png\|Rotary knob at 111]] | `111` | 87.5%      | ⅞ – seven eighths  |
+| [[/images/rotary127.png\|Rotary knob at 127]] | `127` | 100%       | full               |
 
 ## Timbres
 
