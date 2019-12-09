@@ -76,6 +76,7 @@ directory, which contains several examples.
     - [Rotary Knobs](#rotary-knobs)
     - [Buttons](#buttons)
   - [Controlling Numbers](#controlling-numbers)
+  - [Controlling Objects](#controlling-objects)
   - [Controlling Booleans](#controlling-booleans)
   - [Controlling Strings](#controlling-strings)
 - [Addendum](#addendum)
@@ -1677,9 +1678,14 @@ use a control object to switch between sub-element objects:
 
 - `CONTROL_STATE` can be the name of the button's or rotary knob's state:
 
-  - Rotary knobs: `min` / `max` **or** number value as string from `"0"` to
-    `"127"`
+  - Rotary knobs: number value as string from `"0"` to `"127"`
   - Buttons: `on` / `off`
+
+### Limitations
+
+- You can not use `min` and `max` for rotary knob controls
+- You can not nest number controls in object controls – if you use an object
+  control, the sub-elements must be fixed values
 
 ##### 💡 Example: Mood Button
 
@@ -1759,7 +1765,7 @@ being activated, the JSON code looks like this:
 Wow – that's a lot of JSON code to write. It is also increasingly harder to
 understand for human readers the more sub-elements you include.
 
-Luckily, you can short hand this by replacing the whole sub-elements object with
+Luckily, you can shorthand this by replacing the whole sub-elements object with
 a control object, like this:
 
 ```json
@@ -1813,7 +1819,7 @@ Buttons or rotary knobs can be used to control string values. A string value in
 JSON means a sequence of characters surrounded by double quotes.
 
 There currently is only one part of the track definition that allows controlling
-a string value: [channels.playing](#channelselementspitch), to be more precise,
+a string value: [channels.pitch](#channelselementspitch), to be more precise,
 its sub-elements _min_ and _max_.
 
 You can only use the value objects notation for controlling strings, i.e. tell
@@ -1835,8 +1841,8 @@ Using a button:
 ```json
 {
   "button2": {
-    "0": "C3",
-    "127": "D3"
+    "off": "C3",
+    "on": "D3"
   }
 }
 ```
