@@ -686,11 +686,7 @@ way down, the sound will be quite dull, but not so dull that it cannot be heard
 rather bright, but not so extremely bright that it hurts (value `95`).
 
 It's your responsibility to map the rotary to the appropriate device in the
-Reason rack at the correct range using the Combinator's programmer.
-
-In our example, this could be the filter cutoff frequency of a
-[Subtractor](https://www.reasonstudios.com/en/reason/instruments/subtractor)
-synthesizer:
+Reason rack at the correct range using the Combinator's programmer:
 
 [[/images/combinator-brightness.png|Example for controlling brightness]]
 
