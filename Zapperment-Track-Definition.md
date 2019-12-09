@@ -527,7 +527,11 @@ noise.
 
 - Type: object or `null`
 - Default: `null`
-- Controllable: no (only the sub-elements _min_ and _max_ can be controlled)
+- Controllable: yes
+  - Control the whole element using an object (see
+    [Controlling Objects](#controlling-objects))
+  - Control the sub-elements `min` and `max` using strings (see
+    [Controlling Strings](#controlling-strings))
 
 ##### 💡 Tip
 
@@ -587,7 +591,11 @@ will be set.
 
 - Type: object
 - Default: `{ "left": 63, "right": 63 }`
-- Controllable: no (but the sub-elements _left_ and _right_ can be controlled)
+- Controllable: yes
+  - Control the whole element using an object (see
+    [Controlling Objects](#controlling-objects))
+  - Control the sub-elements `left` and `right` using numbers (see
+    [Controlling Numbers](#controlling-numbers))
 
 ##### channels.elements.pan.left
 
@@ -696,7 +704,11 @@ sound is absolutely clean and dry.
 
 - Type: object or `null`
 - Default: `null`
-- Controllable: no (but the sub-elements are controllable)
+- Controllable: yes
+  - Control the whole element using an object (see
+    [Controlling Objects](#controlling-objects))
+  - Control any sub-element using numbers (see
+    [Controlling Numbers](#controlling-numbers))
 
 You can configure as many of the effects listed below at the same time, just
 like you can slap as many effects devices on a sound source in the Reason rack.
@@ -1040,8 +1052,11 @@ to the type on a scale from 0-127.
 
 - Type: object
 - Required (no default)
-- Controllable: yes, each of the keys are controllable, but not the object
-  altogether (see [Controlling Numbers](#controlling-numbers))
+- Controllable: yes
+  - Control the whole element using an object (see
+    [Controlling Objects](#controlling-objects))
+  - Control any sub-element using numbers (see
+    [Controlling Numbers](#controlling-numbers))
 
 ##### 💡 Example: Controlling the Sound Type
 
@@ -1132,8 +1147,11 @@ on a scale from 0-127.
 
 - Type: object
 - Required (no default)
-- Controllable: yes, each of the keys are controllable, but not the object
-  altogether (see [Controlling Numbers](#controlling-numbers))
+- Controllable: yes
+  - Control the whole element using an object (see
+    [Controlling Objects](#controlling-objects))
+  - Control any sub-element using numbers (see
+    [Controlling Numbers](#controlling-numbers))
 
 ##### 💡 Basic Example: Synthesizer Pad
 
@@ -1211,8 +1229,11 @@ texture on a scale from 0-127.
 
 - Type: object
 - Required (no default)
-- Controllable: yes, each of the keys are controllable, but not the object
-  altogether (see [Controlling Numbers](#controlling-numbers))
+- Controllable: yes
+  - Control the whole element using an object (see
+    [Controlling Objects](#controlling-objects))
+  - Control any sub-element using numbers (see
+    [Controlling Numbers](#controlling-numbers))
 
 #### channels.elements.rhythm
 
@@ -1250,8 +1271,11 @@ on a scale from 0-127.
 
 - Type: object
 - Required (no default)
-- Controllable: yes, each of the keys are controllable, but not the object
-  altogether (see [Controlling Numbers](#controlling-numbers))
+- Controllable: yes
+  - Control the whole element using an object (see
+    [Controlling Objects](#controlling-objects))
+  - Control any sub-element using numbers (see
+    [Controlling Numbers](#controlling-numbers))
 
 #### channels.elements.mood
 
@@ -1310,8 +1334,11 @@ on a scale from 0-127.
 
 - Type: object
 - Required (no default)
-- Controllable: yes, each of the keys are controllable, but not the object
-  altogether (see [Controlling Numbers](#controlling-numbers))
+- Controllable: yes
+  - Control the whole element using an object (see
+    [Controlling Objects](#controlling-objects))
+  - Control any sub-element using numbers (see
+    [Controlling Numbers](#controlling-numbers))
 
 ##### 💡 Example: Mixed Moods
 
@@ -1588,6 +1615,173 @@ Example:
 
 With this example, Zapperment will not set the rotary anywhere from zero to
 full, but only ever set to to zero **or** full, with nothing in between.
+
+## Controlling Objects
+
+Many channel elements are split up into sub-elements, where each sub-element is
+optional and can have a number value from 0 to 127.
+
+These elements are denoted in JSON as objects with number values, like this:
+
+```
+{
+  ELEMENT_NAME: {
+    SUB_ELEMENT_NAME: VALUE
+  }
+}
+```
+
+- `ELEMENT_NAME` can be the name of any of these channel elements:
+
+  - [pitch](#channelselementspitch)
+  - [pan](#channelselementspan)
+  - [effects](#channelselementseffects)
+  - [timbre](#channelselementstimbre)
+  - [sound](#channelselementssound)
+  - [type](#channelselementstype)
+  - [texture](#channelselementstexture)
+  - [rhythm](#channelselementsrhythm)
+  - [mood](#channelselementsmood)
+
+- `SUB_ELEMENT_NAME` can be any sub-element of the channel elements listed above
+
+- `VALUE` is an integer from 0 to 127 (or a note name string for
+  [pitch](#channelselementspitch))
+
+Instead of denoting the control object with the sub-elements directly, we can
+use a control object to switch between sub-element objects:
+
+```
+{
+  ELEMENT_NAME: {
+    CONTROL_NAME: {
+      CONTROL_STATE_NAME: {
+        SUB_ELEMENT_NAME: VALUE
+      }
+    }
+  }
+}
+```
+
+- `CONTROL_NAME` can be the name of a [Rotary Knob](#rotary-knobs) or
+  [Button](#buttons) control:
+
+  - `rotary1`
+  - `rotary2`
+  - `rotary3`
+  - `rotary4`
+  - `button1`
+  - `button2`
+  - `button3`
+  - `button4`
+
+- `CONTROL_STATE` can be the name of the button's or rotary knob's state:
+
+  - Rotary knobs: `min` / `max` **or** number value as string from `"0"` to
+    `"127"`
+  - Buttons: `on` / `off`
+
+##### 💡 Example: Mood Button
+
+After this formal definition, let's take, for example the
+[mood](#channelselementsmood) element, to see how this is used in the real
+world. Here's how you might describe a quiet, relaxed channel, for example a
+warm synthesizer pad playing chords:
+
+```json
+{
+  "mood": {
+    "relaxed": 127,
+    "peaceful": 127
+  }
+}
+```
+
+Here's how you would describe a channel with an intense rhythm and driving
+groove:
+
+```json
+{
+  "type": {
+    "agitated": 127,
+    "busy": 127
+  }
+}
+```
+
+Let's say you want to assign a Combinator button to switch between moods. For
+example, the button turns on a
+[Alligator](https://www.reasonstudios.com/en/reason/effects/alligator) effect
+that adds an intense rhythm to the pad – switching the button now switches from
+mood “relaxed / peaceful” to “agitated / busy” by letting the 'gator loose on
+the pad!
+
+How do we describe to Zapperment what happens when it pushes the button?
+
+In the section [Controlling Numbers](#controlling-numbers), we've seen that we
+can replace most number values with control objects to specify how Zapperment
+can take control and make variations of the value.
+
+Just using number control, to change the _type_ element depending on a button
+being activated, the JSON code looks like this:
+
+```json
+{
+  "mood": {
+    "relaxed": {
+      "button2": {
+        "on": 0,
+        "off": 127
+      }
+    },
+    "peaceful": {
+      "button2": {
+        "on": 0,
+        "off": 127
+      }
+    },
+    "agitated": {
+      "button2": {
+        "on": 127,
+        "off": 0
+      }
+    },
+    "busy": {
+      "button2": {
+        "on": 127,
+        "off": 0
+      }
+    }
+  }
+}
+```
+
+Wow – that's a lot of JSON code to write. It is also increasingly harder to
+understand for human readers the more sub-elements you include.
+
+Luckily, you can short hand this by replacing the whole sub-elements object with
+a control object, like this:
+
+```json
+{
+  "mood": {
+    "button2": {
+      "off": {
+        "relaxed": 127,
+        "peaceful": 127
+      },
+      "on": {
+        "agitated": 127,
+        "busy": 127
+      }
+    }
+  }
+}
+```
+
+This is more concise and easier to understand. Note that this actually just a
+short-hand to make life easier for you, the author of the Zapperment track
+definition. To Zapperment's algorithms, both versions have the same effect.
 
 ## Controlling Booleans
 
@@ -1999,8 +2193,8 @@ to determine what the channel looks like in the Reason rack:
 
 # Version History
 
-The version of this document, the Zapperment track definition specification, relates
-to versions of the Zapperment software.
+The version of this document, the Zapperment track definition specification,
+relates to versions of the Zapperment software.
 
 | Version | Description                                                                               |
 | ------- | ----------------------------------------------------------------------------------------- |
