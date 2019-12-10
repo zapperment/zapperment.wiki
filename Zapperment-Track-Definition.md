@@ -1861,17 +1861,27 @@ three, minus one…“
 
 To spare you too much calculating in your head, here's a handy table:
 
-| Rotary                                        | Value | Percentage | Description        |
-| --------------------------------------------- | ----- | ---------- | ------------------ |
-| [[/images/rotary0.png\|Rotary knob at 0]]     | `0`   | 0%         | nought             |
-| [[/images/rotary15.png\|Rotary knob at 15]]   | `15`  | 12.5%      | ⅛ – one eighth     |
-| [[/images/rotary31.png\|Rotary knob at 31]]   | `31`  | 25%        | ¼ – one quarter    |
-| [[/images/rotary47.png\|Rotary knob at 47]]   | `47`  | 37.5%      | ⅜ – three eighths  |
-| [[/images/rotary63.png\|Rotary knob at 63]]   | `63`  | 50%        | ½ – half           |
-| [[/images/rotary79.png\|Rotary knob at 79]]   | `79`  | 62.5%      | ⅝ – five eighths   |
-| [[/images/rotary95.png\|Rotary knob at 95]]   | `95`  | 75%        | ¾ – three quarters |
-| [[/images/rotary111.png\|Rotary knob at 111]] | `111` | 87.5%      | ⅞ – seven eighths  |
-| [[/images/rotary127.png\|Rotary knob at 127]] | `127` | 100%       | full               |
+| Rotary                                        | Value | Percentage | Fraction | Description        | Musical | Mixer Fader          | Mixer Pan |
+| --------------------------------------------- | ----- | ---------- | -------- | ------------------ | ------- | -------------------- | --------- |
+| [[/images/rotary0.png\|Rotary knob at 0]]     | `0`   | 0%         |          | nought             |         | -∞ dB                | -100      |
+|                                               | `7`   | 6.25%      |          | one sixteenth      |         | -62.52 dB            |           |
+| [[/images/rotary15.png\|Rotary knob at 15]]   | `15`  | 12.5%      | ⅛        | one eighth         | ppp     | -47.63 dB            | -75       |
+|                                               | `23`  | 18.75%     |          | three sixteenth    |         | -36.48 dB            |           |
+| [[/images/rotary31.png\|Rotary knob at 31]]   | `31`  | 25%        | ¼        | one quarter        | pp      | -28.70 dB            | -50       |
+|                                               | `39`  | 31.25%     |          | five sixteenth     |         | -22.71 dB            |           |
+| [[/images/rotary47.png\|Rotary knob at 47]]   | `47`  | 37.5%      | ⅜        | three eighths      | p       | -17.85 dB            | -25       |
+|                                               | `55`  | 43.75%     |          | seven sixteenth    |         | -13.75 dB            |           |
+| [[/images/rotary63.png\|Rotary knob at 63]]   | `63`  | 50%        | ½        | half               | mp      | -10.21 dB            | 0         |
+|                                               | `71`  | 56.25%     |          | nine sixteenth     |         | -7.10 dB             |           |
+| [[/images/rotary79.png\|Rotary knob at 79]]   | `79`  | 62.5%      | ⅝        | five eighths       | mf      | -4.31dB              | +25       |
+|                                               | `87`  | 68.75%     |          | eleven sixteenth   |         | -1.80 dB             |           |
+| [[/images/rotary95.png\|Rotary knob at 95]]   | `95`  | 75%        | ¾        | three quarters     | f       | 0.49 dB<sup>\*</sup> | +50       |
+|                                               | `103` | 81.25%     |          | thirteen sixteenth |         | 2.60 dB              |           |
+| [[/images/rotary111.png\|Rotary knob at 111]] | `111` | 87.5%      | ⅞        | seven eighths      | ff      | 4.55 dB              | +75       |
+|                                               | `119` | 93.75%     |          | fifteen sixteenth  |         | 6.36 dB              |           |
+| [[/images/rotary127.png\|Rotary knob at 127]] | `127` | 100%       |          | full               | fff     | -8.06 dB             | +100      |
+
+<sup>\*</sup>The reason mixer's fader is at 0 between value `92` and `93`
 
 ## Timbres
 
