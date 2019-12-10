@@ -702,6 +702,23 @@ Reason rack at the correct range using the Combinator's programmer:
 
 [[/images/combinator-brightness.png|Example for controlling brightness]]
 
+##### channels.elements.decay
+
+If you have a rotary knob hooked up to a synthesizer's envelope decay, you can
+define this effect as controlled element to have Zapperment play around with it.
+
+The values between 0 and 127 are interpreted like this:
+
+- `0` – the decay is very short, making for a staccato sound
+- `63` – the decay is normal, unaffected
+- `127` – the decay is very long
+
+If you omit this, it will have no effect on the sound.
+
+- Type: number (integer 0-127)
+- Default: `63`
+- Controllable: yes (see [Controlling Numbers](#controlling-numbers))
+
 #### channels.elements.effects
 
 Reason has many, many effects devices to spice up the sound. This element
@@ -922,6 +939,17 @@ In the Reason rack, this is typically done with the
 or the
 [Polar Dual Pitch Shifter](https://www.reasonstudios.com/en/reason/rack-extensions/polar)
 added in Reason 11.
+
+- Type: number (integer 0-127)
+- Default: `0`
+- Controllable: yes (see [Controlling Numbers](#controlling-numbers))
+
+##### channels.elements.effects.slap
+
+This is a special effect that makes the sound weird, time-stretched, stuttering.
+
+To get a sense of if, listen to the factory patch “Slap the Drums” of the
+Pulveriser.
 
 - Type: number (integer 0-127)
 - Default: `0`
@@ -1324,6 +1352,7 @@ right.
 | Heavy        | `"heavy"`        |
 | Hypnotic     | `"hypnotic"`     |
 | Light        | `"light"`        |
+| Lively       | `"lively"`       |
 | Meditative   | `"meditative"`   |
 | Melancholic  | `"melancholic"`  |
 | Melodramatic | `"melodramatic"` |
