@@ -1882,6 +1882,7 @@ To spare you too much calculating in your head, here's a handy table:
 | [[/images/rotary127.png\|Rotary knob at 127]] | `127` | 100%       |          | fff     | +8.06 dB             | +100           |
 
 <sup>1</sup>The reason mixer's fader is at 0 between value `92` and `93`
+
 <sup>2</sup>The reason mixer's pan potentimeter is at 0 at value `64`
 
 ## Timbres
