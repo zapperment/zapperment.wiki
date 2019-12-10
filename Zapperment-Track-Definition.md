@@ -239,14 +239,14 @@ sexual or offensive content.
 
 URL of the link.
 
-- Type: string or `null`
+- Type: string
 - Required (no default)
 
 #### meta.link.text
 
 Text of the link.
 
-- Type: string or `null`
+- Type: string
 - Required (no default)
 
 ### meta.copyright
