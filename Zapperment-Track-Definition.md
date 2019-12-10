@@ -1236,8 +1236,11 @@ _texture_ element is a JSON object with keys that correspond to the keys in the
 table above and values that rate how much this channel corresponds to the
 texture on a scale from 0-127.
 
+Use value `null` or omit entirely for channels that play drums, percussion,
+noise or sound effects.
+
 - Type: object
-- Required (no default)
+- Default: `null`
 - Controllable: yes
   - Control the whole element using an object (see
     [Controlling Objects](#controlling-objects))
@@ -2125,6 +2128,8 @@ changes and additions.
 | Wood Block    | `"woodBlock"`    |
 | Cuíca         | `"cuica"`        |
 | Triangle      | `"triangle"`     |
+| Snap          | `"snap"`         |
+| Click         | `"click"`        |
 
 ## Note Names
 
