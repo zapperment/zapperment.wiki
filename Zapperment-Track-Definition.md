@@ -591,12 +591,24 @@ If you omit this, as a default value, a position flat and square in the middle
 will be set.
 
 - Type: object
-- Default: `{ "left": 63, "right": 63 }`
+- Default: `{ "left": 64, "right": 64 }`
 - Controllable: yes
   - Control the whole element using an object (see
     [Controlling Objects](#controlling-objects))
   - Control the sub-elements `left` and `right` using numbers (see
     [Controlling Numbers](#controlling-numbers))
+
+##### ⚠️ Please Note
+
+A bit counter-intuitively, the middle setting for pan (both stereo channels at
+the same volume) is specified by value `64`, **not** by value `63`, as you may
+think.
+
+| Value | Pan | Description   |
+| ----- | --- | ------------- |
+| 0     | -64 | Extreme left  |
+| 64    | 0   | Middle        |
+| 127   | +63 | Extreme right |
 
 ##### channels.elements.pan.left
 
@@ -1883,7 +1895,7 @@ To spare you too much calculating in your head, here's a handy table:
 
 <sup>1</sup>The reason mixer's fader is at 0 between value `92` and `93`
 
-<sup>2</sup>The reason mixer's pan potentimeter is at 0 at value `64`
+<sup>2</sup>The reason mixer's pan potentiometer is at 0 at value `64`
 
 ## Timbres
 
