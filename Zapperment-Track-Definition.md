@@ -112,7 +112,7 @@ The basic structure of a Zapperment track definition looks like this:
     {
       "meta": { … },
       "tempo": …,
-      "baryPerLoop": …,
+      "barsPerLoop": …,
       "beatsPerBar": …,
       "channels": [
         {
@@ -183,7 +183,7 @@ the Zapperment website when the track is playing.
 
 The title of your track.
 
-- Type: string or `null`
+- Type: string
 - Required (no default)
 
 ### meta.description
@@ -332,8 +332,8 @@ to what can be heard and what is in the Reason file.
 The name of the channel, e.g. `"Synthesizer lead (melody)"`,
 `"Synthesizer pad (chords)"`, `"Bass"` or `"Drums"`.
 
-- Type: string or `null`
-- Default: `null`
+- Type: string
+- Required (no default)
 
 #### channels.meta.description
 
@@ -374,7 +374,7 @@ the “Advanced MIDI Device” in the Reason rack.
 The MIDI channel over which Zapperment controls this channel – 1 to 16.
 
 - Type: number (integer 1 to 16)
-- Default: `1`
+- Required (no default)
 
 #### channels.midi.bus
 
@@ -400,7 +400,7 @@ track, so in most cases, you want to make this controllable.
 By convention, Combinator button 1 is used to turn _playing_ on and off.
 
 - Type: boolean
-- Default: `false`
+- Default: `true`
 - Controllable: yes – **recommended** (see
   [Controlling Booleans](#controlling-booleans))
 
@@ -2216,40 +2216,40 @@ corresponds to the MIDI standard.
 Use one of the 32 “Reason colors” in [channels.meta.color](#channelsmetacolor)
 to determine what the channel looks like in the Reason rack:
 
-| Color                                                           | Value                |
-| --------------------------------------------------------------- | -------------------- |
-| [[/images/reason-color-burgundy.png\|Burgundy]]                 | `"Burgundy"`         |
-| [[/images/reason-color-red.png\|Red]]                           | `"Red"`              |
-| [[/images/reason-color-orange.png\|Orange]]                     | `"Orange"`           |
-| [[/images/reason-color-brown.png\|Brown]]                       | `"Brown"`            |
-| [[/images/reason-color-ochre.png\|Ochre]]                       | `"Ochre"`            |
-| [[/images/reason-color-peach.png\|Peach]]                       | `"Peach"`            |
-| [[/images/reason-color-wheat.png\|Wheat]]                       | `"Wheat"`            |
-| [[/images/reason-color-tangerine.png\|Tangerine]]               | `"Tangerine"`        |
-| [[/images/reason-color-pineapple.png\|Pineapple]]               | `"Pineapple"`        |
-| [[/images/reason-color-lemon.png\|Lemon]]                       | `"Lemon"`            |
-| [[/images/reason-color-bright-lime.png\|Bright Lime]]           | `"Bright Lime"`      |
-| [[/images/reason-color-light-olive.png\|Light Olive]]           | `"Light Olive"`      |
-| [[/images/reason-color-moss-green.png\|Moss Green]]             | `"Moss Green"`       |
-| [[/images/reason-color-kelly-green.png\|Kelly Green]]           | `"Kelly Green"`      |
-| [[/images/reason-color-asparagus.png\|Asparagus]]               | `"Asparagus"`        |
-| [[/images/reason-color-dark-green.png\|Dark Green]]             | `"Dark Green"`       |
-| [[/images/reason-color-camouflage-green.png\|Camouflage Green]] | `"Camouflage Green"` |
-| [[/images/reason-color-turquoise.png\|Turquoise]]               | `"Turquoise"`        |
-| [[/images/reason-color-blue-in-green.png\|Blue in Green]]       | `"Blue in Green"`    |
-| [[/images/reason-color-powder-blue.png\|Powder Blue]]           | `"Powder Blue"`      |
-| [[/images/reason-color-light-blue.png\|Light Blue]]             | `"Light Blue"`       |
-| [[/images/reason-color-sky-blue.png\|Sky Blue]]                 | `"Sky Blue"`         |
-| [[/images/reason-color-steel-blue.png\|Steel Blue]]             | `"Steel Blue"`       |
-| [[/images/reason-color-slate-blue.png\|Slate Blue]]             | `"Slate Blue"`       |
-| [[/images/reason-color-dark-blue.png\|Dark Blue]]               | `"Dark Blue"`        |
-| [[/images/reason-color-pink.png\|Pink]]                         | `"Pink"`             |
-| [[/images/reason-color-lilac.png\|Lilac]]                       | `"Lilac"`            |
-| [[/images/reason-color-plum.png\|Plum]]                         | `"Plum"`             |
-| [[/images/reason-color-neon-violet.png\|Neon Violet]]           | `"Neon Violet"`      |
-| [[/images/reason-color-deep-purple.png\|Deep Purple]]           | `"Deep Purple"`      |
-| [[/images/reason-color-graphite.png\|Graphite]]                 | `"Graphite"`         |
-| [[/images/reason-color-bright-grey.png\|Bright Grey]]           | `"Bright Grey"`      |
+| Color                                                           | Name             | Value               |
+| --------------------------------------------------------------- | ---------------- | ------------------- |
+| [[/images/reason-color-burgundy.png\|Burgundy]]                 | Burgundy         | `"burgundy"`        |
+| [[/images/reason-color-red.png\|Red]]                           | Red              | `"red"`             |
+| [[/images/reason-color-orange.png\|Orange]]                     | Orange           | `"orange"`          |
+| [[/images/reason-color-brown.png\|Brown]]                       | Brown            | `"brown"`           |
+| [[/images/reason-color-ochre.png\|Ochre]]                       | Ochre            | `"ochre"`           |
+| [[/images/reason-color-peach.png\|Peach]]                       | Peach            | `"peach"`           |
+| [[/images/reason-color-wheat.png\|Wheat]]                       | Wheat            | `"wheat"`           |
+| [[/images/reason-color-tangerine.png\|Tangerine]]               | Tangerine        | `"tangerine"`       |
+| [[/images/reason-color-pineapple.png\|Pineapple]]               | Pineapple        | `"pineapple"`       |
+| [[/images/reason-color-lemon.png\|Lemon]]                       | Lemon            | `"lemon"`           |
+| [[/images/reason-color-bright-lime.png\|Bright Lime]]           | Bright Lime      | `"brightLime"`      |
+| [[/images/reason-color-light-olive.png\|Light Olive]]           | Light Olive      | `"lightOlive"`      |
+| [[/images/reason-color-moss-green.png\|Moss Green]]             | Moss Green       | `"mossGreen"`       |
+| [[/images/reason-color-kelly-green.png\|Kelly Green]]           | Kelly Green      | `"kellyGreen"`      |
+| [[/images/reason-color-asparagus.png\|Asparagus]]               | Asparagus        | `"asparagus"`       |
+| [[/images/reason-color-dark-green.png\|Dark Green]]             | Dark Green       | `"darkGreen"`       |
+| [[/images/reason-color-camouflage-green.png\|Camouflage Green]] | Camouflage Green | `"camouflageGreen"` |
+| [[/images/reason-color-turquoise.png\|Turquoise]]               | Turquoise        | `"turquoise"`       |
+| [[/images/reason-color-blue-in-green.png\|Blue in Green]]       | Blue in Green    | `"blueInGreen"`     |
+| [[/images/reason-color-powder-blue.png\|Powder Blue]]           | Powder Blue      | `"powderBlue"`      |
+| [[/images/reason-color-light-blue.png\|Light Blue]]             | Light Blue       | `"lightBlue"`       |
+| [[/images/reason-color-sky-blue.png\|Sky Blue]]                 | Sky Blue         | `"skyBlue"`         |
+| [[/images/reason-color-steel-blue.png\|Steel Blue]]             | Steel Blue       | `"steelBlue"`       |
+| [[/images/reason-color-slate-blue.png\|Slate Blue]]             | Slate Blue       | `"slateBlue"`       |
+| [[/images/reason-color-dark-blue.png\|Dark Blue]]               | Dark Blue        | `"darkBlue"`        |
+| [[/images/reason-color-pink.png\|Pink]]                         | Pink             | `"pink"`            |
+| [[/images/reason-color-lilac.png\|Lilac]]                       | Lilac            | `"lilac"`           |
+| [[/images/reason-color-plum.png\|Plum]]                         | Plum             | `"plum"`            |
+| [[/images/reason-color-neon-violet.png\|Neon Violet]]           | Neon Violet      | `"neonViolet"`      |
+| [[/images/reason-color-deep-purple.png\|Deep Purple]]           | Deep Purple      | `"deepPurple"`      |
+| [[/images/reason-color-graphite.png\|Graphite]]                 | Graphite         | `"graphite"`        |
+| [[/images/reason-color-bright-grey.png\|Bright Grey]]           | Bright Grey      | `"brightGrey"`      |
 
 # Version History
 
