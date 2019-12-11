@@ -50,6 +50,7 @@ directory, which contains several examples.
         - [left](#channelselementspanleft)
         - [right](#channelselementspanright)
       - [brightness](#channelselementsbrightness)
+      - [decay](#channelselementsdecay)
       - [effects](#channelselementseffects)
         - [distortion](#channelselementseffectsdistortion)
         - [reverb](#channelselementseffectsreverb)
@@ -65,6 +66,7 @@ directory, which contains several examples.
         - [filter](#channelselementseffectsfilter)
         - [sidechain](#channelselementseffectssidechain)
         - [pitchshift](#channelselementseffectspitchshift)
+        - [slap](#channelselementseffectsslap)
       - [timbre](#channelselementstimbre)
       - [sound](#channelselementssound)
       - [type](#channelselementstype)
@@ -702,7 +704,7 @@ Reason rack at the correct range using the Combinator's programmer:
 
 [[/images/combinator-brightness.png|Example for controlling brightness]]
 
-##### channels.elements.decay
+#### channels.elements.decay
 
 If you have a rotary knob hooked up to a synthesizer's envelope decay, you can
 define this effect as controlled element to have Zapperment play around with it.
