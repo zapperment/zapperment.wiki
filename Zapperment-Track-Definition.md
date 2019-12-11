@@ -555,8 +555,7 @@ The lowest musical note this channel is playing.
 
 - Type: string – the note name plus octave, e.g. `"C#3"` – see
   [Note Names](#note-names) in the addendum below
-- Required (no default) if [channels.elements.pitch](#channelselementspitch) is
-  used at all
+- Default: `C-2`
 - Controllable: yes (see [Controlling Strings](#controlling-strings))
 
 ##### channels.elements.pitch.max
@@ -565,8 +564,7 @@ The highest musical note this channel is playing.
 
 - Type: string – the note name plus octave, e.g. `"C#3"` – see
   [Note Names](#note-names) in the addendum below
-- Required (no default) if [channels.elements.pitch](#channelselementspitch) is
-  used at all
+- Default: `G8`
 - Controllable: yes (see [Controlling Strings](#controlling-strings))
 
 #### channels.elements.volume
@@ -619,8 +617,7 @@ occupies.
 
 - Type: number (integer 0-127, must be lower than or equal to
   [channels.elements.pan.right](#channelselementspanright))
-- Required (no default) if [channels.elements.pan](#channelselementspan) is used
-  at all
+- Default: `64`
 - Controllable: yes (see [Controlling Numbers](#controlling-numbers))
 
 ##### channels.elements.pan.right
@@ -630,8 +627,7 @@ occupies.
 
 - Type: number (integer 0-127, must be higher than or equal to
   [channels.elements.pan.left](#channelselementspanleft))
-- Required (no default) if [channels.elements.pan](#channelselementspan) is used
-  at all
+- Default: `64`
 - Controllable: yes (see [Controlling Numbers](#controlling-numbers))
 
 #### channels.elements.brightness
@@ -727,15 +723,15 @@ Reason has many, many effects devices to spice up the sound. This element
 describes which effects are used for the channel to which extend and allows you
 to tell Zapperment to take control of effect settings.
 
-If you omit this or set it to `null`, Zapperment will assume that the channels
-sound is absolutely clean and dry.
+If you omit this, Zapperment will assume that the channels' sound is absolutely
+clean and dry.
 
-- Type: object or `null`
-- Default: `null`
+- Type: object
+- Default: `{}` (empty object)
 - Controllable: yes
   - Control the whole element using an object (see
     [Controlling Objects](#controlling-objects))
-  - Control any sub-element using numbers (see
+  - Control any specific effect using numbers (see
     [Controlling Numbers](#controlling-numbers))
 
 You can configure as many of the effects listed below at the same time, just
@@ -975,7 +971,11 @@ channel sounds like this timbre on a scale from 0-127.
 
 - Type: object
 - Required (no default)
-- Controllable: yes (see [Controlling Numbers](#controlling-numbers))
+- Controllable: yes
+  - Control the whole element using an object (see
+    [Controlling Objects](#controlling-objects))
+  - Control any specific timbre using numbers (see
+    [Controlling Numbers](#controlling-numbers))
 
 ##### 💡 Examples for Fixed Timbres
 
@@ -1141,6 +1141,8 @@ playing. It becomes clearer when you look at the available types below.
 | Bassline   | `"bassline"`   |
 | Hook       | `"hook"`       |
 | Riff       | `"riff"`       |
+| Ramp Up    | `"rampUp"`     |
+| Ramp Down  | `"rampDown"`   |
 | Fill       | `"fill"`       |
 | Hit        | `"hit"`        |
 | Break      | `"break"`      |
@@ -1164,6 +1166,10 @@ playing. It becomes clearer when you look at the available types below.
   [Wikipedia](<https://en.wikipedia.org/wiki/Hook_(music)>))
 - Use _riff_ for a channel that is playing “a brief, relaxed phrase” (see
   [Wikipedia](https://en.wikipedia.org/wiki/Ostinato#Riff))
+- Use _rampUp_ if the intensity of the channel is increasing throughout the
+  length of the loop, e.g. a synthesizer's filter that is slowly opening
+- Use _rampDown_ if the intensity of the channel is decreasing throughout the
+  length of the loop, e.g. a synthesizer's filter that is slowly closing
 - Use _fill_ for a channel that is playing a short musical, percussive phrase or
   sound effect at the end of the loop intended to lead over to the next loop
   iteration (see [Wikipedia](<https://en.wikipedia.org/wiki/Fill_(music)>))
@@ -2153,7 +2159,6 @@ changes and additions.
 | Agogô         | `"agogo"`        |
 | Cabasa        | `"cabasa"`       |
 | Maracas       | `"maracas"`      |
-| Whistle       | `"whistle"`      |
 | Güiro         | `"guiro"`        |
 | Claves        | `"claves"`       |
 | Wood Block    | `"woodBlock"`    |
