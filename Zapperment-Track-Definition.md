@@ -1276,7 +1276,7 @@ Use value `null` or omit entirely for channels that play drums, percussion,
 noise or sound effects.
 
 - Type: object
-- Default: `null`
+- Default: `"null"`
 - Controllable: yes
   - Control the whole element using an object (see
     [Controlling Objects](#controlling-objects))
