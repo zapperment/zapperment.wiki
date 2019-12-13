@@ -504,13 +504,7 @@ Each channel definition contains an elements object, which you use to describe
 the music the channel is playing and determine how it can be changed through the
 Combinator controls.
 
-While it _is_ possible to omit _elements_, this is not recommended – a channel
-with no elements will not be included in Zapperment's machine learning
-algorithms. If it is turned off or on will always be totally random and not
-influenced by feedback from the audience.
 
-- Type: object or `null`
-- Default: `null`
 - Controllable: no (only the elements themselves are controllable, not the whole
   elements object)
 
@@ -1961,7 +1955,7 @@ changes and additions.
 | ------------- | ---------------- |
 | Celesta       | `"celesta"`      |
 | Glockenspiel  | `"glockenspiel"` |
-| Music Box     | `"music Box"`    |
+| Music Box     | `"musicBox"`    |
 | Vibraphone    | `"vibraphone"`   |
 | Marimba       | `"marimba"`      |
 | Xylophone     | `"xylophone"`    |
