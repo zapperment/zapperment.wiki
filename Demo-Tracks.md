@@ -8,7 +8,7 @@ tracks as you see fit (see #License below).
 
 Follow this guide to set up Zapperment on a Mac computer:
 
-- [Running Zapperment on a Mac](<https://github.com/zapperment/zapperment/wiki/Running-Zapperment-on-a-Mac-(versions-0.0.10-and-newer)>)
+- [[Running Zapperment on a Mac]]
 
 Download the `.reason` and `.json` files of the demo track you want to use from
 the list below and place them in the `tracks` directory below the root of your
