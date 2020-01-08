@@ -23,7 +23,7 @@ good news is that without it, it is much easier to run.
 
 Make sure you have the following installed on your Mac:
 
-- [Node.js](https://nodejs.org/) must be at least version 12.11.0
+- [Node.js](https://nodejs.org/) must be at least version 13.2.0
 - [Yarn](https://yarnpkg.com/) package manager at least version 1.17.0
 - [Propellerhead Reason](https://www.reasonstudios.com) (digital audio
   workstation for music production) at least version 10.0.0
