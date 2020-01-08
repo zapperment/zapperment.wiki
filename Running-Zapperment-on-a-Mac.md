@@ -15,10 +15,9 @@ network to learn how to mix your music.
 This guide is divided in two sections, the first part explains how to run
 Zapperment without music streaming.
 
-[An additional section](#additional-instructions-for-streaming-audio)
-
-explains how to set up the music streaming, but it is currently not advised to
-use. The good news is that without it, it is much easier to run.
+[An additional section](#additional-instructions-for-streaming-audio) explains
+how to set up the music streaming, but it is currently not advised to use. The
+good news is that without it, it is much easier to run.
 
 # Prerequisites
 
