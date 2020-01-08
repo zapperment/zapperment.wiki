@@ -504,7 +504,6 @@ Each channel definition contains an elements object, which you use to describe
 the music the channel is playing and determine how it can be changed through the
 Combinator controls.
 
-
 - Controllable: no (only the elements themselves are controllable, not the whole
   elements object)
 
@@ -1281,11 +1280,12 @@ noise or sound effects.
 
 The _rhythm_ element describes the kind of rhythm this channel is playing.
 
-| Name     | Key          |
-| -------- | ------------ |
-| Groovy   | `"groovy"`   |
-| Shuffled | `"shuffled"` |
-| Straight | `"straight"` |
+| Name       | Key            |
+| ---------- | -------------- |
+| Groovy     | `"groovy"`     |
+| Shuffled   | `"shuffled"`   |
+| Syncopated | `"syncopated"` |
+| Straight   | `"straight"`   |
 
 - Use _groovy_ for channels that play a rhythm where the notes are not exactly
   aligned to a grid of sixteenth notes, but intentionally a bit “off”, to create
@@ -1303,8 +1303,11 @@ The _rhythm_ element describes the kind of rhythm this channel is playing.
   [Drum Sequencer](https://www.reasonstudios.com/en/reason/players/drum-sequencer),
   [Matrix](https://www.reasonstudios.com/en/reason/recording/matrix),
   [ReDrum](https://www.reasonstudios.com/en/reason/instruments/redrum))
-- Use _straight_ for channels where the rhythm is _not_ groovy or shuffled, i.e.
-  notes are strictly quantized
+- Use _syncopated_ for channels where the rhythm is off-beat, mostly playing on
+  non-accentuated notes (see
+  [Wikipedia](https://en.wikipedia.org/wiki/Syncopation))
+- Use _straight_ for channels where the rhythm is _not_ groovy, syncopated or
+  shuffled, i.e. notes are strictly quantized and mostly on the beat
 
 Similar to the [channels.elements.timbre](#channelselementstimbre) element, the
 _rhythm_ element is a JSON object with keys that correspond to the keys in the
@@ -1955,7 +1958,7 @@ changes and additions.
 | ------------- | ---------------- |
 | Celesta       | `"celesta"`      |
 | Glockenspiel  | `"glockenspiel"` |
-| Music Box     | `"musicBox"`    |
+| Music Box     | `"musicBox"`     |
 | Vibraphone    | `"vibraphone"`   |
 | Marimba       | `"marimba"`      |
 | Xylophone     | `"xylophone"`    |
@@ -2160,6 +2163,7 @@ changes and additions.
 | Triangle      | `"triangle"`     |
 | Snap          | `"snap"`         |
 | Click         | `"click"`        |
+| Breakbeat     | `"breakbeat"`    |
 
 ## Note Names
 
