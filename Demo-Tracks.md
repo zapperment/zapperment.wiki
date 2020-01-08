@@ -2,7 +2,7 @@ The Zapperment team has created some demo tracks that you can use to try out
 Zapperment and learn how to author your own Zapperment tracks.
 
 If you attribute the author, you can even reuse these files to create your own
-tracks as you see fit (see #License below).
+tracks as you see fit (see [License](#license) below).
 
 # How to Use
 
