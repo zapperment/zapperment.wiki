@@ -26,6 +26,14 @@ ZAPPERMENT_BACKEND_TRACK=hamburg-in-autumn
 
 # Tracks
 
+## Fuzzy Tendrils
+
+Slow and happy. This is ideal for trying out Zapperment, it works with the Intro
+Version of Reason with no additional rack extensions or VST plugins required.
+
+- [Reason file](https://drive.google.com/open?id=1rQm760jPFd4jv53fgCjY2JR1RmzbxuJx)
+- [Track definition JSON file](https://drive.google.com/open?id=1WloeU8mUQvz0XNjCRfALIICbo1K8JHeY)
+
 ## Hamburg in Autumn
 
 Moderate tempo chill-out track for concentrating at work
