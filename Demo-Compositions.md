@@ -36,14 +36,14 @@ Version of Reason with no additional rack extensions or VST plugins required.
 
 ## Hamburg in Autumn
 
-Moderate tempo chill-out track for concentrating at work.
+Moderate tempo chill-out for concentrating at work.
 
 - [Reason file](https://drive.google.com/open?id=1YKdS7ngcGe7v_hq66A_5Q8J-xigbpNpa)
 - [Composition definition JSON file](https://drive.google.com/open?id=1Xg9HmRkZYzc79vP-tCFf0xR_oQ2PJ3Bu)
 
 ## Rex to the Max
 
-Up tempo Drum & Bass track
+Uptempo Drum & Bass. 
 
 - [Reason file](https://drive.google.com/open?id=1SKRo8qDHXLtVG2A6nnjhzPE2JBhzuNAv)
 - [Composition definition JSON file](https://drive.google.com/open?id=1JGhqoLw2rwGrcjDvd5gOVgeNUXAcl45p)

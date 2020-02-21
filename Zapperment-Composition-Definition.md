@@ -1,4 +1,5 @@
-This reference guide explains how to define Zapperment compositions.
+This reference guide explains how to define Zapperment compositions for the
+Reason DAW.
 
 A composition is a collection of tracks that are playing together.
 
@@ -509,7 +510,7 @@ Combinator controls.
 - Controllable: no (only the elements themselves are controllable, not the whole
   elements object)
 
-#### track.elements.pitch
+#### tracks.elements.pitch
 
 The pitch range of the music this track is playing, specified by `min` and
 `max`.
@@ -695,7 +696,7 @@ Reason rack at the correct range using the Combinator's programmer:
 
 [[/images/combinator-brightness.png|Example for controlling brightness]]
 
-#### track.elements.decay
+#### tracks.elements.decay
 
 If you have a rotary knob hooked up to a synthesizer's envelope decay, you can
 define this effect as controlled element to have Zapperment play around with it.
