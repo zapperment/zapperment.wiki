@@ -32,47 +32,45 @@ directory, which contains several examples.
   - [tempo](#tempo)
   - [barsPerLoop](#barsperloop)
   - [beatsPerBar](#beatsperbar)
-  - [channels](#channels)
-    - [meta](#channelsmeta)
-      - [name](#channelsmetaname)
-      - [description](#channelsmetadescription)
-      - [color](#channelsmetacolor)
-    - [midi](#channelsmidi)
-      - [channel](#channelsmidichannel)
-      - [bus](#channelsmidibus)
-    - [playing](#channelsplaying)
-    - [elements](#channelselements)
-      - [pitch](#channelselementspitch)
-        - [min](#channelselementspitchmin)
-        - [max](#channelselementspitchmax)
-      - [volume](#channelselementsvolume)
-      - [pan](#channelselementspan)
-        - [left](#channelselementspanleft)
-        - [right](#channelselementspanright)
-      - [brightness](#channelselementsbrightness)
-      - [decay](#channelselementsdecay)
-      - [effects](#channelselementseffects)
-        - [distortion](#channelselementseffectsdistortion)
-        - [reverb](#channelselementseffectsreverb)
-        - [echo](#channelselementseffectsecho)
-        - [tremolo](#channelselementseffectstremolo)
-        - [vibrato](#channelselementseffectsvibrato)
-        - [chorus](#channelselementseffectschorus)
-        - [unison](#channelselementseffectsunison)
-        - [flanger](#channelselementseffectsflanger)
-        - [phaser](#channelselementseffectsphaser)
-        - [vocoder](#channelselementseffectsvocoder)
-        - [gater](#channelselementseffectsgater)
-        - [filter](#channelselementseffectsfilter)
-        - [sidechain](#channelselementseffectssidechain)
-        - [pitchshift](#channelselementseffectspitchshift)
-        - [slap](#channelselementseffectsslap)
-      - [timbre](#channelselementstimbre)
-      - [sound](#channelselementssound)
-      - [type](#channelselementstype)
-      - [texture](#channelselementstexture)
-      - [rhythm](#channelselementsrhythm)
-      - [mood](#channelselementsmood)
+  - [tracks](#tracks)
+    - [meta](#tracksmeta)
+      - [name](#tracksmetaname)
+      - [description](#tracksmetadescription)
+      - [color](#tracksmetacolor)
+    - [trackNumber](#trackstracknumber)
+    - [playing](#tracksplaying)
+    - [elements](#trackselements)
+      - [pitch](#trackselementspitch)
+        - [min](#trackselementspitchmin)
+        - [max](#trackselementspitchmax)
+      - [volume](#trackselementsvolume)
+      - [pan](#trackselementspan)
+        - [left](#trackselementspanleft)
+        - [right](#trackselementspanright)
+      - [brightness](#trackselementsbrightness)
+      - [decay](#trackselementsdecay)
+      - [effects](#trackselementseffects)
+        - [distortion](#trackselementseffectsdistortion)
+        - [reverb](#trackselementseffectsreverb)
+        - [echo](#trackselementseffectsecho)
+        - [tremolo](#trackselementseffectstremolo)
+        - [vibrato](#trackselementseffectsvibrato)
+        - [chorus](#trackselementseffectschorus)
+        - [unison](#trackselementseffectsunison)
+        - [flanger](#trackselementseffectsflanger)
+        - [phaser](#trackselementseffectsphaser)
+        - [vocoder](#trackselementseffectsvocoder)
+        - [gater](#trackselementseffectsgater)
+        - [filter](#trackselementseffectsfilter)
+        - [sidechain](#trackselementseffectssidechain)
+        - [pitchshift](#trackselementseffectspitchshift)
+        - [slap](#trackselementseffectsslap)
+      - [timbre](#trackselementstimbre)
+      - [sound](#trackselementssound)
+      - [type](#trackselementstype)
+      - [texture](#trackselementstexture)
+      - [rhythm](#trackselementsrhythm)
+      - [mood](#trackselementsmood)
 - [Controlling Elements](#controlling-elements)
   - [Combinator Controls](#combinator-controls)
     - [Rotary Knobs](#rotary-knobs)
@@ -116,7 +114,7 @@ The basic structure of a Zapperment track definition looks like this:
       "tempo": …,
       "barsPerLoop": …,
       "beatsPerBar": …,
-      "channels": [
+      "tracks": [
         {
           "meta": { … },
           "midi": { … },
@@ -295,10 +293,10 @@ the default 4, which defines common four-four time.
 - Type: number (integer, 1-16)
 - Default: `4`
 
-## channels
+## tracks
 
-The channels of a Zapperment track are the musical entities that play together
-to create a musical mix. You might have, for example, a channel setup like this:
+The tracks of a Zapperment track are the musical entities that play together to
+create a musical mix. You might have, for example, a track setup like this:
 
 | Channel | Description               |
 | ------- | ------------------------- |
@@ -307,93 +305,76 @@ to create a musical mix. You might have, for example, a channel setup like this:
 | 3       | Bass                      |
 | 4       | Drums                     |
 
-At the most basic level, you can configure which channels are playing, for
+At the most basic level, you can configure which tracks are playing, for
 example: “Let's just have the bass and drums playing.”
 
 In Reason, you should set up one
 [Combinator](https://www.reasonstudios.com/en/reason/utilities/combinator)
-device for each channel, which can contain as many instruments, effects or
-players as you like. The devices in the combinator can be connected to as many
-mixer channels as you like. The mixer is irrelevant to Zapperment – control of
-Zapperment over the channels is exacted exclusively over the Combinators'
-controls (in most cases, the rotary knobs and buttons)
+device for each track, which can contain as many instruments, effects or players
+as you like. The devices in the combinator can be connected to as many mixer
+tracks as you like. The mixer is irrelevant to Zapperment – control of
+Zapperment over the tracks is exacted exclusively over the Combinators' controls
+(in most cases, the rotary knobs and buttons)
 
 In our basic example, the Reason rack would look like this:
 
 [[/images/basic-zapperment-rack.png|Basic example]]
 
-### channels.meta
+### tracks.meta
 
-For each channel, you can define a meta object that explains to human readers
-what is going on in this channel. Zapperment ignores this, think of it as a code
-comment to help you and others understand your intent, how the channels relate
-to what can be heard and what is in the Reason file.
+For each track, you can define a meta object that explains to human readers what
+is going on in this track. Zapperment ignores this, think of it as a code
+comment to help you and others understand your intent, how the tracks relate to
+what can be heard and what is in the Reason file.
 
-#### channels.meta.name
+#### tracks.meta.name
 
-The name of the channel, e.g. `"Synthesizer lead (melody)"`,
+The name of the track, e.g. `"Synthesizer lead (melody)"`,
 `"Synthesizer pad (chords)"`, `"Bass"` or `"Drums"`.
 
 - Type: string
 - Required (no default)
 
-#### channels.meta.description
+#### tracks.meta.description
 
-Additional description of the channel, e.g.
+Additional description of the track, e.g.
 `"Melody line, sound adjustable from synthesizer to natural (strings)"`
 
 - Type: string or `null`
 - Default: `null`
 
-#### channels.meta.color
+#### tracks.meta.color
 
-The color that this channel's mixer channels, rack devices and sequencer tracks
-have been set to in Reason. You can use this to identify which channel in the
-JSON config relates to which parts in Reason more quickly.
+The color that this track's mixer tracks, rack devices and sequencer tracks
+have been set to in Reason. You can use this to identify which track in the JSON
+config relates to which parts in Reason more quickly.
 
-- Type: string or `null` (use one of Reason's channel colors, see
-  [Colors](#colors) in Addendum)
+- Type: string or `null` (use one of Reason's colors, see [Colors](#colors) in
+  Addendum)
 - Default: `null`
 
 ##### 💡 Tip
 
 If you want to colorize not only the mixer channels of your Reason track, but
-also the Combinators that play your Zapperment channels,
+also the Combinators that play your Zapperment tracks,
 [you can download custom Combinator skins for each color for free](https://drive.google.com/drive/folders/1ChWc36Ps6xFvFYi7-aiRpjEaogcAuGeC?fbclid=IwAR15kGwTB4Kb8-LDSpW1D4Ab2xstI9WFjaCSy1UcjPoqXgRcEFAq1slChPc).
 
-### channels.midi
+### tracks.trackNumber
 
 This part of the track configuration determines how Zapperment connects to
 reason through MIDI.
 
-The settings for bus and channel correspond to the configuration in Reason in
-the “Advanced MIDI Device” in the Reason rack.
-
-[[/images/advanced-midi.png|Advanced MIDI Device]]
-
-#### channels.midi.channel
-
-The MIDI channel over which Zapperment controls this channel – 1 to 16.
-
 - Type: number (integer 1 to 16)
 - Required (no default)
 
-#### channels.midi.bus
+The track number should correspond to the MIDI channel you have configured for
+the track in the “Advanced MIDI Device” in the Reason rack.
 
-The MIDI bus over which Zapperment controls this channel – A to D.
+[[/images/advanced-midi.png|Advanced MIDI Device]]
 
-You only need to bother with this if you want to set up a Zapperment track that
-has more than 16 channels, otherwise the default setting `"A"` is sufficient.
+### tracks.playing
 
-By using multiple buses, you can create tracks with up to 64 channels (4 MIDI
-buses x 16 MIDI channels).
-
-- Type: string (valid values are `"A"`, `"B"`, `"C"` or `"D"`)
-- Default: `"A"`
-
-### channels.playing
-
-Determines whether or not a channel is playing – if its sound output can be
+Determines whether or not a track is playing – if its sound output can be
 heard.
 
 This is the most important way for Zapperment to control the mix of your Reason
@@ -408,15 +389,15 @@ By convention, Combinator button 1 is used to turn _playing_ on and off.
 
 | Value   | Description                                                  |
 | ------- | ------------------------------------------------------------ |
-| `true`  | The channel is playing, its sound output can be heard        |
-| `false` | The channel is not playing, its sound output cannot be heard |
+| `true`  | The track is playing, its sound output can be heard        |
+| `false` | The track is not playing, its sound output cannot be heard |
 
 ##### 💡 Example: Synth Lead, Pad, Bass and Drums Playing Together
 
 For our basic example, where only the bass and drums are playing, this would
-mean the [playing](#channelsplaying) element is set like this:
+mean the [playing](#tracksplaying) element is set like this:
 
-| Channel | `channels.playing` |
+| Channel | `tracks.playing` |
 | ------- | ------------------ |
 | 1       | `false`            |
 | 2       | `false`            |
@@ -427,25 +408,25 @@ The resulting track definition JSON file:
 
 ```json
 {
-  "channels": [
+  "tracks": [
     {
       "meta": { "name": "Synthesizer lead (melody)" },
-      "midi": { "channel": 1 },
+      "trackNumber": 1,
       "playing": false
     },
     {
       "meta": { "name": "Synthesizer pad (chords)" },
-      "midi": { "channel": 2 },
+      "trackNumber": 2,
       "playing": false
     },
     {
       "meta": { "name": "Bass" },
-      "midi": { "channel": 3 },
+      "trackNumber": 3,
       "playing": true
     },
     {
       "meta": { "name": "Drums" },
-      "midi": { "channel": 4 },
+      "trackNumber": 4,
       "playing": true
     }
   ]
@@ -453,39 +434,39 @@ The resulting track definition JSON file:
 ```
 
 Note that while this is a valid track definition, it will produce extremely
-boring results – you will only ever hear the drums and bass channels, because
-`playing` is set to fixed values on all channels.
+boring results – you will only ever hear the drums and bass tracks, because
+`playing` is set to fixed values on all tracks.
 
-Things become more interesting if you let Zapperment control which channels are
+Things become more interesting if you let Zapperment control which tracks are
 playing. You do this by defining `playing` as controlled:
 
 ```json
 {
-  "channels": [
+  "tracks": [
     {
       "meta": { "name": "Synthesizer lead (melody)" },
-      "midi": { "channel": 1 },
+      "trackNumber": 1,
       "playing": {
         "button1": { "on": true, "off": false }
       }
     },
     {
       "meta": { "name": "Synthesizer pad (chords)" },
-      "midi": { "channel": 2 },
+      "trackNumber": 2,
       "playing": {
         "button1": { "on": true, "off": false }
       }
     },
     {
       "meta": { "name": "Bass" },
-      "midi": { "channel": 3 },
+      "trackNumber": 3,
       "playing": {
         "button1": { "on": true, "off": false }
       }
     },
     {
       "meta": { "name": "Drums" },
-      "midi": { "channel": 4 },
+      "trackNumber": 4,
       "playing": {
         "button1": { "on": true, "off": false }
       }
@@ -495,30 +476,30 @@ playing. You do this by defining `playing` as controlled:
 ```
 
 With this track configuration, for every loop iteration, Zapperment will create
-a different combination of the four channels by deciding for each channel's
+a different combination of the four tracks by deciding for each track's
 combinator device whether to turn button 1 on or off.
 
-### channels.elements
+### tracks.elements
 
-Each channel definition contains an elements object, which you use to describe
-the music the channel is playing and determine how it can be changed through the
+Each track definition contains an elements object, which you use to describe
+the music the track is playing and determine how it can be changed through the
 Combinator controls.
 
 - Controllable: no (only the elements themselves are controllable, not the whole
   elements object)
 
-#### channels.elements.pitch
+#### track.elements.pitch
 
-The pitch range of the music this channel is playing, specified by `min` and
+The pitch range of the music this track is playing, specified by `min` and
 `max`.
 
 To find out the best values for this element, look at the sequencer track that
-is playing playing the channel and find the highest and lowest notes.
+is playing playing the track and find the highest and lowest notes.
 
-If your channel is playing something that does not have a musical pitch in the
+If your track is playing something that does not have a musical pitch in the
 traditional sense, just omit this element or set it to `null`.
 
-This makes sense for channel content like drums, percussion, sound effects or
+This makes sense for track content like drums, percussion, sound effects or
 noise.
 
 - Type: object or `null`
@@ -531,7 +512,7 @@ noise.
 
 ##### 💡 Tip
 
-This element is mainly used to describe to Zapperment what the channel sounds
+This element is mainly used to describe to Zapperment what the track sounds
 like, so in most cases, you won't have to make this a controllable element.
 
 That being said, there are scenarios where it _does_ make sense, for example:
@@ -539,45 +520,45 @@ That being said, there are scenarios where it _does_ make sense, for example:
 - You have a rotary knob that switches sequencer or arpeggiator patterns,
   changing the notes being played
 - You have buttons that add additional voice being played, for example a piano
-  channel that plays the right hand only unless you activate the “left hand”
+  track that plays the right hand only unless you activate the “left hand”
   button
 
-##### channels.elements.pitch.min
+##### tracks.elements.pitch.min
 
-The lowest musical note this channel is playing.
+The lowest musical note this track is playing.
 
 - Type: string – the note name plus octave, e.g. `"C#3"` – see
   [Note Names](#note-names) in the addendum below
 - Default: `C-2`
 - Controllable: yes (see [Controlling Strings](#controlling-strings))
 
-##### channels.elements.pitch.max
+##### tracks.elements.pitch.max
 
-The highest musical note this channel is playing.
+The highest musical note this track is playing.
 
 - Type: string – the note name plus octave, e.g. `"C#3"` – see
   [Note Names](#note-names) in the addendum below
 - Default: `G8`
 - Controllable: yes (see [Controlling Strings](#controlling-strings))
 
-#### channels.elements.volume
+#### tracks.elements.volume
 
-The volume at which the channel is playing. This will help Zapperment understand
-if this channel is very noticeable in the mix or if it is more of a background
-type channel.
+The volume at which the track is playing. This will help Zapperment understand
+if this track is very noticeable in the mix or if it is more of a background
+type track.
 
 It's a bit tricky to get the value for this right. Try to use your best
-judgement, look at the volumes the channel's devices have in the mixer and set
-this in relation to the volume of the other channels, as well as in relation to
+judgement, look at the volumes the track's devices have in the mixer and set
+this in relation to the volume of the other tracks, as well as in relation to
 the default volume of `95`, which would be a mixer fader at 75%.
 
 - Type: number (integer, 0 to 127)
 - Default: `95`
 - Controllable: yes (see [Controlling Numbers](#controlling-numbers))
 
-#### channels.elements.pan
+#### tracks.elements.pan
 
-Use this to describe or control the stereo panorama position of the channel's
+Use this to describe or control the stereo panorama position of the track's
 output.
 
 If you omit this, as a default value, a position flat and square in the middle
@@ -603,29 +584,29 @@ think.
 | 64    | 0   | Middle        |
 | 127   | +63 | Extreme right |
 
-##### channels.elements.pan.left
+##### tracks.elements.pan.left
 
-The leftmost position in the stereo panorama that the signal from this channel
+The leftmost position in the stereo panorama that the signal from this track
 occupies.
 
 - Type: number (integer 0-127, must be lower than or equal to
-  [channels.elements.pan.right](#channelselementspanright))
+  [tracks.elements.pan.right](#trackselementspanright))
 - Default: `64`
 - Controllable: yes (see [Controlling Numbers](#controlling-numbers))
 
-##### channels.elements.pan.right
+##### tracks.elements.pan.right
 
-The rightmost position in the stereo panorama that the signal from this channel
+The rightmost position in the stereo panorama that the signal from this track
 occupies.
 
 - Type: number (integer 0-127, must be higher than or equal to
-  [channels.elements.pan.left](#channelselementspanleft))
+  [tracks.elements.pan.left](#trackselementspanleft))
 - Default: `64`
 - Controllable: yes (see [Controlling Numbers](#controlling-numbers))
 
-#### channels.elements.brightness
+#### tracks.elements.brightness
 
-This element describes how dull or bright the channel sounds. Technically, this
+This element describes how dull or bright the track sounds. Technically, this
 means how many overtones the sound has.
 
 A classic example is a synthesizer's cutoff frequency: If the cutoff is turned
@@ -640,7 +621,7 @@ you omit it, Zapperment will assume that the sound is moderately bright.
 
 ##### 💡 Example: Controlling a Synth Bass Filter Cutoff
 
-Let's say your channel is playing a
+Let's say your track is playing a
 [Moog](https://en.wikipedia.org/wiki/Moog_synthesizer) type synth bass, using a
 [Subtractor](https://www.reasonstudios.com/en/reason/instruments/subtractor)
 device.
@@ -678,7 +659,7 @@ sound brighter, you use the _brightness_ element like this:
 ```
 
 Zapperment now knows it can vary the brightness. It can turn the rotary knob 1
-to make the channel's sound brighter or duller.
+to make the track's sound brighter or duller.
 
 The _min_ and _max_ properties of the control object specify what the minimum
 and maximum setting of the rotary knob sound like.
@@ -693,7 +674,7 @@ Reason rack at the correct range using the Combinator's programmer:
 
 [[/images/combinator-brightness.png|Example for controlling brightness]]
 
-#### channels.elements.decay
+#### track.elements.decay
 
 If you have a rotary knob hooked up to a synthesizer's envelope decay, you can
 define this effect as controlled element to have Zapperment play around with it.
@@ -710,13 +691,13 @@ If you omit this, it will have no effect on the sound.
 - Default: `63`
 - Controllable: yes (see [Controlling Numbers](#controlling-numbers))
 
-#### channels.elements.effects
+#### tracks.elements.effects
 
 Reason has many, many effects devices to spice up the sound. This element
-describes which effects are used for the channel to which extend and allows you
+describes which effects are used for the track to which extend and allows you
 to tell Zapperment to take control of effect settings.
 
-If you omit this, Zapperment will assume that the channels' sound is absolutely
+If you omit this, Zapperment will assume that the track's sound is absolutely
 clean and dry.
 
 - Type: object
@@ -732,7 +713,7 @@ like you can slap as many effects devices on a sound source in the Reason rack.
 For each device, you define a numerical value that describes how much of the
 effect is applied, or define a control that lets Zapperment decide for itself.
 
-##### channels.elements.effects.distortion
+##### tracks.elements.effects.distortion
 
 [[/images/scream4.jpg|Scream 4]]
 
@@ -745,22 +726,22 @@ distortion are
 - Default: `0`
 - Controllable: yes (see [Controlling Numbers](#controlling-numbers))
 
-##### channels.elements.effects.reverb
+##### tracks.elements.effects.reverb
 
 [[/images/rv7000.jpg|RV7000 MkII]]
 
-Defines how much reverb is applied to the channel's sound. Typical Reason rack
+Defines how much reverb is applied to the track's sound. Typical Reason rack
 device: [RV7000 MkII](https://www.reasonstudios.com/en/reason/effects/rv7000).
 
 - Type: number (integer 0-127)
 - Default: `0`
 - Controllable: yes (see [Controlling Numbers](#controlling-numbers))
 
-##### channels.elements.effects.echo
+##### tracks.elements.effects.echo
 
 [[/images/the-echo.jpg|The Echo]]
 
-Defines how much echo is applied to the channel's sound, also known as delay.
+Defines how much echo is applied to the track's sound, also known as delay.
 Typical Reason rack devices:
 [The Echo](https://www.reasonstudios.com/en/reason/effects/the-echo) or
 [RV7000 MkII](https://www.reasonstudios.com/en/reason/effects/rv7000)
@@ -769,11 +750,11 @@ Typical Reason rack devices:
 - Default: `0`
 - Controllable: yes (see [Controlling Numbers](#controlling-numbers))
 
-##### channels.elements.effects.tremolo
+##### tracks.elements.effects.tremolo
 
 [[/images/pulveriser.jpg|Pulveriser Demolition]]
 
-Defines how much tremolo is applied to the channel's sound. Tremolos are cyclic
+Defines how much tremolo is applied to the track's sound. Tremolos are cyclic
 variations of the sound's volume. Typical Reason rack device:
 [Pulveriser Demolition](https://www.reasonstudios.com/en/reason/effects/pulveriser)
 (using the “Tremor” section). The effect may also be created by a synthesizer's
@@ -783,11 +764,11 @@ LFO.
 - Default: `0`
 - Controllable: yes (see [Controlling Numbers](#controlling-numbers))
 
-##### channels.elements.effects.vibrato
+##### tracks.elements.effects.vibrato
 
 [[/images/pulsar.jpg|Pulsar]]
 
-Defines how much vibrato is applied to the channel's sound. Vibratos are cyclic
+Defines how much vibrato is applied to the track's sound. Vibratos are cyclic
 variations of the sound's pitch. Typically, this effect is created by a
 synthesizer's LFO, or an external LFO like the
 [Pulsar Dual LFO](https://www.reasonstudios.com/en/reason/utilities/pulsar)
@@ -797,11 +778,11 @@ affecting a device's pitch.
 - Default: `0`
 - Controllable: yes (see [Controlling Numbers](#controlling-numbers))
 
-##### channels.elements.effects.chorus
+##### tracks.elements.effects.chorus
 
 [[/images/quartet.jpg|Quartet Chorus Ensemble]]
 
-Defines how much chorus is applied to the channel's sound. Chorus effects add
+Defines how much chorus is applied to the track's sound. Chorus effects add
 warmth and depth to the sound. Some synthesizers in Reason like
 [Thor](https://www.reasonstudios.com/en/reason/instruments/thor) have a chorus
 built in. Besides the basic CF-101 device, Reason 11 and later comes with the
@@ -812,11 +793,11 @@ that can be used for chorus.
 - Default: `0`
 - Controllable: yes (see [Controlling Numbers](#controlling-numbers))
 
-##### channels.elements.effects.unison
+##### tracks.elements.effects.unison
 
 [[/images/europa.png|Europa]]
 
-Defines how much unison is applied to the channel's sound. Unison fattens up the
+Defines how much unison is applied to the track's sound. Unison fattens up the
 sound by duplicating voices with detune. Besides the basic UN-16 device, the
 [Europa](https://www.reasonstudios.com/en/reason/instruments/europa) synthesizer
 has a powerful unison section.
@@ -825,11 +806,11 @@ has a powerful unison section.
 - Default: `0`
 - Controllable: yes (see [Controlling Numbers](#controlling-numbers))
 
-##### channels.elements.effects.flanger
+##### tracks.elements.effects.flanger
 
 [[/images/sweeper-flanger.png|Sweeper Modulation Effect]]
 
-Defines how much flanging is applied to the channel's sound. Flangers add an
+Defines how much flanging is applied to the track's sound. Flangers add an
 additional voice to the signal which is delayed by a small and gradually
 changing period. Besides the basic CF-101 device, in Reason 11 and later, the
 [Sweeper Modulation Effect](https://www.reasonstudios.com/en/reason/effects/sweeper)
@@ -839,11 +820,11 @@ can be used for flanging.
 - Default: `0`
 - Controllable: yes (see [Controlling Numbers](#controlling-numbers))
 
-##### channels.elements.effects.phaser
+##### tracks.elements.effects.phaser
 
 [[/images/sweeper.jpg|Sweeper Modulation Effect]]
 
-Defines how much phaser is applied to the channel's sound. Phasers add a series
+Defines how much phaser is applied to the track's sound. Phasers add a series
 of peaks and troughs to the signal's frequency spectrum that are modulated over
 time. Besides the basic PH-90 device, in Reason 11 and later, the
 [Sweeper Modulation Effect](https://www.reasonstudios.com/en/reason/effects/sweeper)
@@ -853,11 +834,11 @@ can be used for phasing.
 - Default: `0`
 - Controllable: yes (see [Controlling Numbers](#controlling-numbers))
 
-##### channels.elements.effects.vocoder
+##### tracks.elements.effects.vocoder
 
 [[/images/bv512.jpg|BV512]]
 
-Defines how much vocoder is applied to the channel's sound. Vocoders allow to
+Defines how much vocoder is applied to the track's sound. Vocoders allow to
 change the sound texture and pitch to be changed independently, creating “robot
 voice” kinds of effects. This is typically done with the
 [BV512](https://www.reasonstudios.com/en/reason/effects/bv-512) rack device in
@@ -867,11 +848,11 @@ Reason.
 - Default: `0`
 - Controllable: yes (see [Controlling Numbers](#controlling-numbers))
 
-##### channels.elements.effects.gater
+##### tracks.elements.effects.gater
 
 [[/images/alligator.jpg|Alligator Filter Gate]]
 
-Defines how much gating is applied to the channel's sound. Gating is a technique
+Defines how much gating is applied to the track's sound. Gating is a technique
 where modulation of frequency and/or volume is applied rhythmically. It is
 popular in genres like trance and typically done with the
 [Alligator Filter Gate](https://www.reasonstudios.com/en/reason/effects/alligator)
@@ -881,13 +862,13 @@ in the Reason rack.
 - Default: `0`
 - Controllable: yes (see [Controlling Numbers](#controlling-numbers))
 
-##### channels.elements.effects.filter
+##### tracks.elements.effects.filter
 
-Defines how much filtering is applied to the channel's sound. For the sake of
+Defines how much filtering is applied to the track's sound. For the sake of
 Zapperment configuration, by filtering, we mean filters effects that change the
 sound over time, like a sweeping effect. If filters are applied rhythmically
 rather than changing more slowly, use
-[channels.elements.effects.gater](#channelselementseffectsgater) instead. We
+[tracks.elements.effects.gater](#trackselementseffectsgater) instead. We
 don't distinguish between low-pass, high-pass, band-pass or notch here – if it
 is sweeping, it's a filter effect.
 
@@ -898,11 +879,11 @@ synthesizer in the Reason rack.
 - Default: `0`
 - Controllable: yes (see [Controlling Numbers](#controlling-numbers))
 
-##### channels.elements.effects.sidechain
+##### tracks.elements.effects.sidechain
 
 [[/images/m-compressor.jpg|MClass Compressor]]
 
-Defines how much sidechaining is applied to the channel's sound. Sidechain
+Defines how much sidechaining is applied to the track's sound. Sidechain
 compression means the dynamics of one signal is feed into a compressor to
 control the dynamics of another, producing “pumping” effects. Typical devices
 for this are the
@@ -915,11 +896,11 @@ that was added in Reason 11.
 - Default: `0`
 - Controllable: yes (see [Controlling Numbers](#controlling-numbers))
 
-##### channels.elements.effects.pitchshift
+##### tracks.elements.effects.pitchshift
 
 [[/images/neptune.jpg|Neptune Pitch Adjuster]]
 
-Defines how much pitch shifting is applied to the channel's signal. Typically
+Defines how much pitch shifting is applied to the track's signal. Typically
 used for vocals. Pitch shifters can sound natural to create additional voices
 for making a choir out of a solo voice or make up for a singer's lacking talent.
 They can also sound extreme to create the kind of robot voice that is popular in
@@ -935,7 +916,7 @@ added in Reason 11.
 - Default: `0`
 - Controllable: yes (see [Controlling Numbers](#controlling-numbers))
 
-##### channels.elements.effects.slap
+##### tracks.elements.effects.slap
 
 This is a special effect that makes the sound weird, time-stretched, stuttering.
 
@@ -946,9 +927,9 @@ Pulveriser.
 - Default: `0`
 - Controllable: yes (see [Controlling Numbers](#controlling-numbers))
 
-#### channels.elements.timbre
+#### tracks.elements.timbre
 
-The _timbre_ element describes to Zapperment what the channel sounds like by
+The _timbre_ element describes to Zapperment what the track sounds like by
 using the names of well-known musical instruments. Select from one of the
 [pre-defined timbres](#timbres) to approximate the sound.
 
@@ -956,11 +937,11 @@ Of course, many times you will find that your sound is so unique that it doesn't
 properly match any of the available timbres. In this case, just try to come up
 with something as close as possible using what's available.
 
-You can mix any number of timbres you like to describe the channel sound.
+You can mix any number of timbres you like to describe the track sound.
 
 The _timbre_ element is a JSON object with keys that correspond to the keys in
 the [timbre tables](#timbres) in the Addendum and values that rate how much this
-channel sounds like this timbre on a scale from 0-127.
+track sounds like this timbre on a scale from 0-127.
 
 - Type: object
 - Required (no default)
@@ -972,7 +953,7 @@ channel sounds like this timbre on a scale from 0-127.
 
 ##### 💡 Examples for Fixed Timbres
 
-This is the most basic way of defining the timbre for a channel that plays a
+This is the most basic way of defining the timbre for a track that plays a
 piano sound:
 
 ```json
@@ -995,7 +976,7 @@ synthesizer pad, you might configure something like this:
 }
 ```
 
-For a channel that plays a drum beat, you can use the drum and percussion
+For a track that plays a drum beat, you can use the drum and percussion
 timbres. The values should represent how dominantly (loud and often) the sound
 can be heard:
 
@@ -1056,9 +1037,9 @@ The JSON code would look like this:
 Now Zapperment can take control and find out which combination of saxophone,
 trombone and trumpet the audience likes best!
 
-#### channels.elements.sound
+#### tracks.elements.sound
 
-The type element is used to describe what basic type of sound the channel is
+The type element is used to describe what basic type of sound the track is
 playing. There are only three sound types:
 
 | Name       | Key            |
@@ -1077,9 +1058,9 @@ playing. There are only three sound types:
   well as sampled natural sounds that are highly processed and not intended to
   sound like an electric or acoustic instrument
 
-Similar to the [channels.elements.timbre](#channelselementstimbre) element, the
+Similar to the [tracks.elements.timbre](#trackselementstimbre) element, the
 _sound_ element is a JSON object with keys that correspond to the keys in the
-table above and values that rate how much this channel's sound type corresponds
+table above and values that rate how much this track's sound type corresponds
 to the type on a scale from 0-127.
 
 - Type: object
@@ -1092,13 +1073,13 @@ to the type on a scale from 0-127.
 
 ##### 💡 Example: Controlling the Sound Type
 
-Let's say you have a channel that plays the guitar. You've configured the
-channel's Combinator button to switch between an acoustic and an electric guitar
+Let's say you have a track that plays the guitar. You've configured the
+track's Combinator button to switch between an acoustic and an electric guitar
 sound:
 
 [[/images/guitar-example.png|Guitar channel]]
 
-You let Zapperment control if the channel plays an electric or acoustic guitar
+You let Zapperment control if the track plays an electric or acoustic guitar
 by making the _sound_ element controllable, through button 2:
 
 ```json
@@ -1120,9 +1101,9 @@ by making the _sound_ element controllable, through button 2:
 }
 ```
 
-#### channels.elements.type
+#### tracks.elements.type
 
-Use _type_ to describe the type of musical and rhythmic pattern the channel is
+Use _type_ to describe the type of musical and rhythmic pattern the track is
 playing. It becomes clearer when you look at the available types below.
 
 | Name       | Key            |
@@ -1142,45 +1123,45 @@ playing. It becomes clearer when you look at the available types below.
 | Beat       | `"beat"`       |
 | Percussion | `"percussion"` |
 
-- Use _melody_ for a channel that is playing a “linear succession of musical
+- Use _melody_ for a track that is playing a “linear succession of musical
   tones that the listener perceives as a single entity” (see
   [Wikipedia](https://en.wikipedia.org/wiki/Melody))
-- Use _solo_ for a channel where a single instrument is playing in a free,
+- Use _solo_ for a track where a single instrument is playing in a free,
   improvised way (see [Wikipedia](<https://en.wikipedia.org/wiki/Solo_(music)>))
-- Use _chords_ for a channel where an instrument is playing multiple notes
+- Use _chords_ for a track where an instrument is playing multiple notes
   together to form chords, typically a synthesizer pad or a piano (see
   [Wikipedia](<https://en.wikipedia.org/wiki/Chord_(music)>))
-- Use _arpeggio_ for a channel where an instrument is playing chords that are
+- Use _arpeggio_ for a track where an instrument is playing chords that are
   broken into a sequence of notes, rising or ascending, repeating cyclically
   (see [Wikipedia](https://en.wikipedia.org/wiki/Arpeggio))
-- Use _bassline_ for a channel where a monophonic instrument is playing notes in
+- Use _bassline_ for a track where a monophonic instrument is playing notes in
   a lower register (see [Wikipedia](https://en.wikipedia.org/wiki/Bassline))
-- Use _hook_ for a channel that is playing a short, catchy musical phrase (see
+- Use _hook_ for a track that is playing a short, catchy musical phrase (see
   [Wikipedia](<https://en.wikipedia.org/wiki/Hook_(music)>))
-- Use _riff_ for a channel that is playing “a brief, relaxed phrase” (see
+- Use _riff_ for a track that is playing “a brief, relaxed phrase” (see
   [Wikipedia](https://en.wikipedia.org/wiki/Ostinato#Riff))
-- Use _rampUp_ if the intensity of the channel is increasing throughout the
+- Use _rampUp_ if the intensity of the track is increasing throughout the
   length of the loop, e.g. a synthesizer's filter that is slowly opening
-- Use _rampDown_ if the intensity of the channel is decreasing throughout the
+- Use _rampDown_ if the intensity of the track is decreasing throughout the
   length of the loop, e.g. a synthesizer's filter that is slowly closing
-- Use _fill_ for a channel that is playing a short musical, percussive phrase or
+- Use _fill_ for a track that is playing a short musical, percussive phrase or
   sound effect at the end of the loop intended to lead over to the next loop
   iteration (see [Wikipedia](<https://en.wikipedia.org/wiki/Fill_(music)>))
-- Use _hit_ for a channel that is playing a percussive sound, sound effect or
+- Use _hit_ for a track that is playing a percussive sound, sound effect or
   musical phrase at the beginning of the loop intended to mark its beginning
-- Use _break_ for a channel that is playing nothing or very little – use this
-  for example if you have a channel that gives Zapperment control over various
+- Use _break_ for a track that is playing nothing or very little – use this
+  for example if you have a track that gives Zapperment control over various
   drum patterns (see [Wikipedia](<https://en.wikipedia.org/wiki/Break_(music)>))
-- Use _beat_ for a channel that is playing a steady drum pattern, typically with
+- Use _beat_ for a track that is playing a steady drum pattern, typically with
   a bass drum and a snare drum (see
   [Wikipedia](https://en.wikipedia.org/wiki/Drum_beat))
-- Use _percussion_ for a channel that is playing a percussion or drum pattern
+- Use _percussion_ for a track that is playing a percussion or drum pattern
   that does not fall into the _beat_ category – this could be something like a
   tambourine or congas
 
-Similar to the [channels.elements.timbre](#channelselementstimbre) element, the
+Similar to the [tracks.elements.timbre](#trackselementstimbre) element, the
 _type_ element is a JSON object with keys that correspond to the keys in the
-table above and values that rate how much this channel corresponds to the type
+table above and values that rate how much this track corresponds to the type
 on a scale from 0-127.
 
 - Type: object
@@ -1193,7 +1174,7 @@ on a scale from 0-127.
 
 ##### 💡 Basic Example: Synthesizer Pad
 
-For a Zapperment channel that plays a chord progression with a synthesizer pad
+For a Zapperment track that plays a chord progression with a synthesizer pad
 sound, without any controls, the JSON code looks like this:
 
 ```json
@@ -1206,7 +1187,7 @@ sound, without any controls, the JSON code looks like this:
 
 ##### 💡 Advanced Example: Controlling Drum Patterns
 
-Create a channel that gives Zapperment control over which pattern the
+Create a track that gives Zapperment control over which pattern the
 [Drum Sequencer](https://www.reasonstudios.com/shop/rack-extension/drum-sequencer/)
 is playing through rotary knob 1:
 
@@ -1242,10 +1223,10 @@ The JSON code to describe this looks like this:
 }
 ```
 
-#### channels.elements.texture
+#### tracks.elements.texture
 
 The _texture_ element describes how melodic and harmonic materials are combined
-in the channel (see
+in the track (see
 [Wikipedia](<https://en.wikipedia.org/wiki/Texture_(music)>)). While music
 theory describes a lot more kinds of textures, for the sake of describing our
 music to Zapperment, we'll just use these two basic ones:
@@ -1255,17 +1236,17 @@ music to Zapperment, we'll just use these two basic ones:
 | Monophonic | `"monophonic"` |
 | Polyphonic | `"polyphonic"` |
 
-- Use _monophonic_ for channels that play single melodic line, only one note at
+- Use _monophonic_ for tracks that play single melodic line, only one note at
   a time
-- Use _polyphonic_ for channels that play single melodic line, only one note at
+- Use _polyphonic_ for tracks that play single melodic line, only one note at
   a time
 
-Similar to the [channels.elements.timbre](#channelselementstimbre) element, the
+Similar to the [tracks.elements.timbre](#trackselementstimbre) element, the
 _texture_ element is a JSON object with keys that correspond to the keys in the
-table above and values that rate how much this channel corresponds to the
+table above and values that rate how much this track corresponds to the
 texture on a scale from 0-127.
 
-Use value `null` or omit entirely for channels that play drums, percussion,
+Use value `null` or omit entirely for tracks that play drums, percussion,
 noise or sound effects.
 
 - Type: object
@@ -1276,9 +1257,9 @@ noise or sound effects.
   - Control any sub-element using numbers (see
     [Controlling Numbers](#controlling-numbers))
 
-#### channels.elements.rhythm
+#### tracks.elements.rhythm
 
-The _rhythm_ element describes the kind of rhythm this channel is playing.
+The _rhythm_ element describes the kind of rhythm this track is playing.
 
 | Name       | Key            |
 | ---------- | -------------- |
@@ -1287,7 +1268,7 @@ The _rhythm_ element describes the kind of rhythm this channel is playing.
 | Syncopated | `"syncopated"` |
 | Straight   | `"straight"`   |
 
-- Use _groovy_ for channels that play a rhythm where the notes are not exactly
+- Use _groovy_ for tracks that play a rhythm where the notes are not exactly
   aligned to a grid of sixteenth notes, but intentionally a bit “off”, to create
   a human feel, together with slight velocity variations; this is typically done
   with Reason's (see
@@ -1295,7 +1276,7 @@ The _rhythm_ element describes the kind of rhythm this channel is playing.
   [ReGroove Mixer](https://www.reasonstudios.com/en/reason/recording/regroove),
   or a musician played a groovy piece of music or drum pattern live, without
   quantization applied
-- Use _shuffled_ for channels where more or less shuffle is applied to the
+- Use _shuffled_ for tracks where more or less shuffle is applied to the
   sixteenth notes from a sequencer or drum machine; this is similar to groove,
   but more mechanical and less humanized; most sequencers or drum machines have
   a shuffle setting
@@ -1303,15 +1284,15 @@ The _rhythm_ element describes the kind of rhythm this channel is playing.
   [Drum Sequencer](https://www.reasonstudios.com/en/reason/players/drum-sequencer),
   [Matrix](https://www.reasonstudios.com/en/reason/recording/matrix),
   [ReDrum](https://www.reasonstudios.com/en/reason/instruments/redrum))
-- Use _syncopated_ for channels where the rhythm is off-beat, mostly playing on
+- Use _syncopated_ for tracks where the rhythm is off-beat, mostly playing on
   non-accentuated notes (see
   [Wikipedia](https://en.wikipedia.org/wiki/Syncopation))
-- Use _straight_ for channels where the rhythm is _not_ groovy, syncopated or
+- Use _straight_ for tracks where the rhythm is _not_ groovy, syncopated or
   shuffled, i.e. notes are strictly quantized and mostly on the beat
 
-Similar to the [channels.elements.timbre](#channelselementstimbre) element, the
+Similar to the [tracks.elements.timbre](#trackselementstimbre) element, the
 _rhythm_ element is a JSON object with keys that correspond to the keys in the
-table above and values that rate how much this channel corresponds to the rhythm
+table above and values that rate how much this track corresponds to the rhythm
 on a scale from 0-127.
 
 - Type: object
@@ -1322,10 +1303,10 @@ on a scale from 0-127.
   - Control any sub-element using numbers (see
     [Controlling Numbers](#controlling-numbers))
 
-#### channels.elements.mood
+#### tracks.elements.mood
 
 The _mood_ element describes the mood, atmosphere, feeling that the sound played
-by a channel creates. This is the most unscientific, subjective element, but
+by a track creates. This is the most unscientific, subjective element, but
 possibly also the most powerful, if the producers of Zapperment tracks get it
 right.
 
@@ -1373,9 +1354,9 @@ right.
 | Stressful    | `"stressful"`    |
 | Sweet        | `"sweet"`        |
 
-Similar to the [channels.elements.timbre](#channelselementstimbre) element, the
+Similar to the [tracks.elements.timbre](#trackselementstimbre) element, the
 _rhythm_ element is a JSON object with keys that correspond to the keys in the
-table above and values that rate how much this channel corresponds to the rhythm
+table above and values that rate how much this track corresponds to the rhythm
 on a scale from 0-127.
 
 - Type: object
@@ -1388,9 +1369,9 @@ on a scale from 0-127.
 
 ##### 💡 Example: Mixed Moods
 
-You will rarely have a channel that matches just one of the available moods
+You will rarely have a track just one of the available moods
 100%. It is more common that you will use the available moods a kind of palette
-to describe the mood of your channel by combining multiple moods with different
+to describe the mood of your track by combining multiple moods with different
 values.
 
 This example describes a track that is playing some calm, gentle synthesizer
@@ -1430,9 +1411,9 @@ getting it 100% right.
 
 # Controlling Elements
 
-For each channel of your track, you can define how Zapperment can take control
+For each track of your track, you can define how Zapperment can take control
 of the music. This means Zapperment will be able to manipulate what the audience
-hears by turning the channel Combinators' knobs and buttons.
+hears by turning the track Combinators' knobs and buttons.
 
 A combined set of these control settings is called a scene. Zapperment will come
 up with a new scene with every loop iteration. It uses artificial intelligence
@@ -1445,20 +1426,20 @@ Throughout the [reference section](#reference) above, there are already some
 examples how you can let Zapperment take control of the music:
 
 - Using
-  [channels.playing](#-example-synth-lead-pad-bass-and-drums-playing-together)
-  to turn channels on and off – the most important control
+  [tracks.playing](#-example-synth-lead-pad-bass-and-drums-playing-together)
+  to turn tracks on and off – the most important control
 - Using
-  [channels.elements.brightness](#-example-controlling-a-synth-bass-filter-cutoff)
+  [tracks.elements.brightness](#-example-controlling-a-synth-bass-filter-cutoff)
   to make the sound duller or brighter
-- Using [channels.elements.timbre](#-example-making-the-timbre-controllable) to
-  change the timbre of the channel
-- Using [channels.elements.sound](#-example-controlling-the-sound-type) to
+- Using [tracks.elements.timbre](#-example-making-the-timbre-controllable) to
+  change the timbre of the track
+- Using [tracks.elements.sound](#-example-controlling-the-sound-type) to
   control the sound type
-- Using [channels.elements.type](#-advanced-example-controlling-drum-patterns)
+- Using [tracks.elements.type](#-advanced-example-controlling-drum-patterns)
   to control drum or sequencer patterns
 
 Throughout the [reference section](#reference), you can see if something can be
-defined as controllable or not. Most channel elements, as well as _playing_, are
+defined as controllable or not. Most track elements, as well as _playing_, are
 controllable.
 
 This section explains how to define controls in a more formal way than in the
@@ -1473,21 +1454,21 @@ There are three different types of values that you can define as controllable:
 
 ## Combinator Controls
 
-You can use up to 64 channels in Reason to make up a Zapperment track. Each
-channel is one layer of sound that can contain anything, from drums, bass,
+You can use up to 64 tracks in Reason to make up a Zapperment track. Each
+track is one layer of sound that can contain anything, from drums, bass,
 synthesizer, samples, audio tracks, etc. Each of these Channels has one
 [Combinator](https://www.reasonstudios.com/en/reason/utilities/combinator)
 device. Each Combinator device has four rotary knobs and four buttons that can
 be freely assigned to control any parameter of the synthesizers, effects,
-players or other devices contained in the channel's combinator.
+players or other devices contained in the track's combinator.
 
 In your Zapperment track definition JSON file, you can then assign these rotary
-knobs and buttons freely to channel elements. This means Zapperment has up to
-512 ways of controlling your music, eight for each channel.
+knobs and buttons freely to track elements. This means Zapperment has up to
+512 ways of controlling your music, eight for each track.
 
 [[/images/rotaries-and-buttons.png|Combinator Rotary Knobs and Buttons]]
 
-To make a channel element controllable, in the JSON code, instead of denoting
+To make a track element controllable, in the JSON code, instead of denoting
 the fixed value for an element, write an object instead, where the keys
 correspond to the name of the control:
 
@@ -1517,7 +1498,7 @@ object with _min_ and _max_ properties:
 }
 ```
 
-The values of the _min_ and _max_ properties are the values of the channel
+The values of the _min_ and _max_ properties are the values of the track
 element that you would otherwise use if you were specifying fixed element values
 (see example below). The values in most cases will be integer numbers from 0 to
 127 (see [Controlling Numbers](#controlling-numbers)), but can also be strings (
@@ -1540,8 +1521,8 @@ something drastically from one value to another, in a non-linear way.
 A typical case of this is assigning a rotary to the pattern selection of a
 sequencer. Depending on the position of the rotary, a different pattern is
 playing, which may result in different settings for
-[pitch](#channelselementspitch), [type](#channelselementstype),
-[texture](#channelselementsrhythm) or [mood](#channelselementsmood).
+[pitch](#trackselementspitch), [type](#trackselementstype),
+[texture](#trackselementsrhythm) or [mood](#trackselementsmood).
 
 In these cases, you don't want Zapperment to freely choose to turn the knob
 between 0 and 127. Instead, you want to tell Zapperment which exact values is
@@ -1568,7 +1549,7 @@ object instead of _min_ and _max_, like this, for example:
 A great rack extension you can use to fully utilize the power of this feature is
 the
 [CV Mutant Signal Shaper](https://www.reasonstudios.com/shop/rack-extension/cv-mutant/).
-This highly recommended devices lets you create channels with rotary knobs with
+This highly recommended devices lets you create tracks with rotary knobs with
 entirely different settings for any number of synth parameters across the range
 from 0 to 127.
 
@@ -1587,7 +1568,7 @@ object with _off_ and _on_ properties:
 }
 ```
 
-The values of the _min_ and _max_ properties are the values of the channel
+The values of the _min_ and _max_ properties are the values of the track
 element that you would otherwise use if you were specifying fixed element values
 (see example below). The values in most cases will be integer numbers from 0 to
 127 (see [Controlling Numbers](#controlling-numbers)), but can also be objects (
@@ -1606,7 +1587,7 @@ maximum, you only have two values of off and on.
 ## Controlling Numbers
 
 Numbers are the most common types of values used to give Zapperment control over
-the channel elements. When we talk of numbers in this documentation, we always
+the track elements. When we talk of numbers in this documentation, we always
 talk about integers from 0 to 127. See [Value Scale](#value-scale-from-0-to-127)
 in the addendum for an explanation (“Huh? Why not 0-100?”) and a reference
 table.
@@ -1631,7 +1612,7 @@ example:
 ```
 
 In this case, we tell Zapperment that when it turns the rotary knob all the way
-down, it produces a value of 0 for whatever channel element this is controlling.
+down, it produces a value of 0 for whatever track element this is controlling.
 When it turns the knob all the way up, it will produce a full value of 0.
 Zapperment will use the full range of the rotary, setting any value from 0
 to 127.
@@ -1664,7 +1645,7 @@ full, but only ever set to to zero **or** full, with nothing in between.
 
 ## Controlling Objects
 
-Many channel elements are split up into sub-elements, where each sub-element is
+Many track elements are split up into sub-elements, where each sub-element is
 optional and can have a number value from 0 to 127.
 
 These elements are denoted in JSON as objects with number values, like this:
@@ -1677,22 +1658,22 @@ These elements are denoted in JSON as objects with number values, like this:
 }
 ```
 
-- `ELEMENT_NAME` can be the name of any of these channel elements:
+- `ELEMENT_NAME` can be the name of any of these track elements:
 
-  - [pitch](#channelselementspitch)
-  - [pan](#channelselementspan)
-  - [effects](#channelselementseffects)
-  - [timbre](#channelselementstimbre)
-  - [sound](#channelselementssound)
-  - [type](#channelselementstype)
-  - [texture](#channelselementstexture)
-  - [rhythm](#channelselementsrhythm)
-  - [mood](#channelselementsmood)
+  - [pitch](#trackselementspitch)
+  - [pan](#trackselementspan)
+  - [effects](#trackselementseffects)
+  - [timbre](#trackselementstimbre)
+  - [sound](#trackselementssound)
+  - [type](#trackselementstype)
+  - [texture](#trackselementstexture)
+  - [rhythm](#trackselementsrhythm)
+  - [mood](#trackselementsmood)
 
-- `SUB_ELEMENT_NAME` can be any sub-element of the channel elements listed above
+- `SUB_ELEMENT_NAME` can be any sub-element of the track elements listed above
 
 - `VALUE` is an integer from 0 to 127 (or a note name string for
-  [pitch](#channelselementspitch))
+  [pitch](#trackselementspitch))
 
 Instead of denoting the control object with the sub-elements directly, we can
 use a control object to switch between sub-element objects:
@@ -1735,8 +1716,8 @@ use a control object to switch between sub-element objects:
 ##### 💡 Example: Mood Button
 
 After this formal definition, let's take, for example the
-[mood](#channelselementsmood) element, to see how this is used in the real
-world. Here's how you might describe a quiet, relaxed channel, for example a
+[mood](#trackselementsmood) element, to see how this is used in the real
+world. Here's how you might describe a quiet, relaxed track, for example a
 warm synthesizer pad playing chords:
 
 ```json
@@ -1748,7 +1729,7 @@ warm synthesizer pad playing chords:
 }
 ```
 
-Here's how you would describe a channel with an intense rhythm and driving
+Here's how you would describe a track with an intense rhythm and driving
 groove:
 
 ```json
@@ -1841,10 +1822,10 @@ in JSON means the value is either `true` or `false` (note that there are no
 quotes around the values here).
 
 There currently is only one part of the track definition that allows controlling
-a boolean value: [channels.playing](#channelsplaying).
+a boolean value: [tracks.playing](#tracksplaying).
 
 A boolean value is used here because it would make no sense to use a number – a
-channel is either playing or not playing, it cannot be playing just a little.
+track is either playing or not playing, it cannot be playing just a little.
 
 While it is possible to control a boolean value with a rotary knob, it makes
 more sense to use a button:
@@ -1864,7 +1845,7 @@ Buttons or rotary knobs can be used to control string values. A string value in
 JSON means a sequence of characters surrounded by double quotes.
 
 There currently is only one part of the track definition that allows controlling
-a string value: [channels.pitch](#channelselementspitch), to be more precise,
+a string value: [tracks.pitch](#trackselementspitch), to be more precise,
 its sub-elements _min_ and _max_.
 
 You can only use the value objects notation for controlling strings, i.e. tell
@@ -1936,8 +1917,8 @@ To spare you too much calculating in your head, here's a handy table:
 
 ## Timbres
 
-For setting the [channels.elements.timbre](#channelselementstimbre) element of
-channels in the Zapperment configuration, use the values in the list below.
+For setting the [tracks.elements.timbre](#trackselementstimbre) element of
+tracks in the Zapperment configuration, use the values in the list below.
 These are based on the instruments of the
 [General MIDI standard](https://en.wikipedia.org/wiki/General_MIDI), with some
 changes and additions.
@@ -2167,7 +2148,7 @@ changes and additions.
 
 ## Note Names
 
-For defining the [pitch element](#channelselementspitch) of a channel, use the
+For defining the [pitch element](#trackselementspitch) of a track, use the
 musical note from C to B, combined with the octave from -2 to 8. This
 corresponds to the MIDI standard.
 
@@ -2218,8 +2199,8 @@ corresponds to the MIDI standard.
 
 ## Colors
 
-Use one of the 32 “Reason colors” in [channels.meta.color](#channelsmetacolor)
-to determine what the channel looks like in the Reason rack:
+Use one of the 32 “Reason colors” in [tracks.meta.color](#tracksmetacolor)
+to determine what the track looks like in the Reason rack:
 
 | Color                                                           | Name             | Value               |
 | --------------------------------------------------------------- | ---------------- | ------------------- |
