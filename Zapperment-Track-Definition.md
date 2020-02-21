@@ -1,13 +1,16 @@
-This reference guide explains how to define a Zapperment track.
+This reference guide explains how to define Zapperment compositions.
 
-The Zapperment track definition explains to Zapperment what the Reason track
-that is playing sounds like and how Zapperment can take control of the sound.
+A composition is a collection of tracks that are playing together.
 
-Track definition is done through text files in
+The Zapperment composition definition explains to Zapperment what the tracks
+that Reason is playing sound like and how Zapperment can take control of the
+sound.
+
+Composition definition is done through text files in
 [JSON format](https://en.wikipedia.org/wiki/JSON) (JavaScript object notation).
 
-To get an idea what the track definition files and the accompanying Reason files
-look like, take a look at the
+To get an idea what the composition definition files and the accompanying Reason
+files look like, take a look at the
 [tracks](https://github.com/technology-ebay-de/zapperment/tree/master/tracks)
 directory, which contains several examples.
 
@@ -32,6 +35,7 @@ directory, which contains several examples.
   - [tempo](#tempo)
   - [barsPerLoop](#barsperloop)
   - [beatsPerBar](#beatsperbar)
+  - [daw](#daw)
   - [tracks](#tracks)
     - [meta](#tracksmeta)
       - [name](#tracksmetaname)
@@ -107,7 +111,7 @@ directory, which contains several examples.
 
 # Basic Structure
 
-The basic structure of a Zapperment track definition looks like this:
+The basic structure of a Zapperment composition definition looks like this:
 
     {
       "meta": { … },
@@ -135,17 +139,18 @@ The basic structure of a Zapperment track definition looks like this:
 
 # Reference
 
-Each of the parts of a Zapperment track definition are explained in this
+Each of the parts of a Zapperment composition definition are explained in this
 reference section.
 
 ## meta
 
-The meta section of your Zapperment file is used for general information about
-your track. It is irrelevant for Zapperment's music mixing algorithms, but may
-be interesting for human readers of your configuration, and may be displayed on
-the Zapperment website when the track is playing.
+The meta section of your Zapperment composition definition is used for general
+information about your composition. It is irrelevant for Zapperment's music
+mixing algorithms, but may be interesting for human readers of your
+configuration, and may be displayed on the Zapperment website when the
+composition is playing.
 
-##### 💡 Example: Meta Definition for Patrick's “Hamburg in Autumn” track
+##### 💡 Example: Meta Definition for Patrick's “Hamburg in Autumn” composition
 
 ```json
 {
@@ -181,14 +186,14 @@ the Zapperment website when the track is playing.
 
 ### meta.title
 
-The title of your track.
+The title of your composition.
 
 - Type: string
 - Required (no default)
 
 ### meta.description
 
-Description of your track, use 1-3 short sentences.
+Description of your composition, use 1-3 short sentences.
 
 - Type: string or `null`
 - Default: `null`
@@ -213,7 +218,7 @@ The name does not have to be a clear name, nick names or pseudonyms are fine.
 #### meta.artists.role
 
 The role of the artist, optional. Use this to describe what the artist
-contributed to this track, for example, what instrument they played.
+contributed to this composition, for example, what instrument they played.
 
 - Type: string or `null`
 - Default: `"Producer"`
@@ -228,7 +233,7 @@ example for links to their SoundCloud page or Twitter profile.
 
 ### meta.link
 
-Optional link for this track. Use it to promote this or other music on
+Optional link for this composition. Use it to promote this or other music on
 SoundCloud, Spotify, etc. Please be reasonable and don't spam. Don't link to
 sexual or offensive content.
 
@@ -263,7 +268,7 @@ Licensing information. Since Zapperment is an open source project, we strongly
 recommend using a permissive, open license for your work, such as
 [Creative Commons](https://creativecommons.org/).
 
-Pull requests to Zapperment with Reason tracks that are not published under the
+User submissions of Zapperment compositions that are not published under the
 Creative Commons license will be rejected.
 
 - Type: string
@@ -271,7 +276,7 @@ Creative Commons license will be rejected.
 
 ## tempo
 
-The tempo at which this Zapperment track is playing, measured in beats per
+The tempo at which this Zapperment composition is playing, measured in beats per
 minute (BPM).
 
 - Type: number (integer or floating point, 1–999)
@@ -279,8 +284,9 @@ minute (BPM).
 
 ## barsPerLoop
 
-How many bars Zapperment will play before changing the scene. Most likely,
-you'll want to use multiples of 4 for this, e.g. 4, 8, 16 or 32.
+How many bars Zapperment will play before changing the scene (combination of
+tracks and control settings). Most likely, you'll want to use multiples of 4 for
+this, e.g. 4, 8, 16 or 32.
 
 - Type: number (integer, 1-999)
 - Default: `4`
@@ -293,10 +299,26 @@ the default 4, which defines common four-four time.
 - Type: number (integer, 1-16)
 - Default: `4`
 
+## daw
+
+Specify which DAW (digital audio workstation) software is playing the music.
+Zapperment supports two DAWs, [Reason](https://www.reasonstudios.com/) and
+[Ableton Live](https://www.ableton.com/live/).
+
+- Type: string (either `"Reason"` or `"Ableton Live"`)
+- Required (no default)
+
+### ⚠️ Please Note
+
+Ableton Live support is currently experimental. This documentation explains
+composition definition for Reason, the settings for Live vary slightly, stay
+tuned for a proper documentation of this.
+
 ## tracks
 
-The tracks of a Zapperment track are the musical entities that play together to
-create a musical mix. You might have, for example, a track setup like this:
+The tracks of a Zapperment composition are the musical entities that play
+together to create a musical mix. You might have, for example, a track setup
+like this:
 
 | Channel | Description               |
 | ------- | ------------------------- |
@@ -312,9 +334,9 @@ In Reason, you should set up one
 [Combinator](https://www.reasonstudios.com/en/reason/utilities/combinator)
 device for each track, which can contain as many instruments, effects or players
 as you like. The devices in the combinator can be connected to as many mixer
-tracks as you like. The mixer is irrelevant to Zapperment – control of
+channels as you like. The mixer is irrelevant to Zapperment – control of
 Zapperment over the tracks is exacted exclusively over the Combinators' controls
-(in most cases, the rotary knobs and buttons)
+(rotary knobs and buttons)
 
 In our basic example, the Reason rack would look like this:
 
@@ -345,9 +367,9 @@ Additional description of the track, e.g.
 
 #### tracks.meta.color
 
-The color that this track's mixer tracks, rack devices and sequencer tracks
+The color that this track's mixer channels, rack devices and sequencer tracks
 have been set to in Reason. You can use this to identify which track in the JSON
-config relates to which parts in Reason more quickly.
+config relates to which parts in Reason quickly and visually.
 
 - Type: string or `null` (use one of Reason's colors, see [Colors](#colors) in
   Addendum)
@@ -367,18 +389,17 @@ reason through MIDI.
 - Type: number (integer 1 to 16)
 - Required (no default)
 
-The track number should correspond to the MIDI channel you have configured for
-the track in the “Advanced MIDI Device” in the Reason rack.
+The track number corresponds to the MIDI channel you have configured for the
+track in the “Advanced MIDI Device” in the Reason rack.
 
 [[/images/advanced-midi.png|Advanced MIDI Device]]
 
 ### tracks.playing
 
-Determines whether or not a track is playing – if its sound output can be
-heard.
+Determines whether or not a track is playing – if its sound output can be heard.
 
 This is the most important way for Zapperment to control the mix of your Reason
-track, so in most cases, you want to make this controllable.
+composition, so in most cases, you want to make this controllable.
 
 By convention, Combinator button 1 is used to turn _playing_ on and off.
 
@@ -387,8 +408,8 @@ By convention, Combinator button 1 is used to turn _playing_ on and off.
 - Controllable: yes – **recommended** (see
   [Controlling Booleans](#controlling-booleans))
 
-| Value   | Description                                                  |
-| ------- | ------------------------------------------------------------ |
+| Value   | Description                                                |
+| ------- | ---------------------------------------------------------- |
 | `true`  | The track is playing, its sound output can be heard        |
 | `false` | The track is not playing, its sound output cannot be heard |
 
@@ -398,11 +419,11 @@ For our basic example, where only the bass and drums are playing, this would
 mean the [playing](#tracksplaying) element is set like this:
 
 | Channel | `tracks.playing` |
-| ------- | ------------------ |
-| 1       | `false`            |
-| 2       | `false`            |
-| 3       | `true`             |
-| 4       | `true`             |
+| ------- | ---------------- |
+| 1       | `false`          |
+| 2       | `false`          |
+| 3       | `true`           |
+| 4       | `true`           |
 
 The resulting track definition JSON file:
 
@@ -433,9 +454,9 @@ The resulting track definition JSON file:
 }
 ```
 
-Note that while this is a valid track definition, it will produce extremely
-boring results – you will only ever hear the drums and bass tracks, because
-`playing` is set to fixed values on all tracks.
+Note that while this is a valid composition definition, it will produce
+extremely boring results – you will only ever hear the drums and bass tracks,
+because `playing` is set to fixed values on all tracks.
 
 Things become more interesting if you let Zapperment control which tracks are
 playing. You do this by defining `playing` as controlled:
@@ -475,14 +496,14 @@ playing. You do this by defining `playing` as controlled:
 }
 ```
 
-With this track configuration, for every loop iteration, Zapperment will create
-a different combination of the four tracks by deciding for each track's
+With this composition definition, for every loop iteration, Zapperment will
+create a different combination of the four tracks by deciding for each track's
 combinator device whether to turn button 1 on or off.
 
 ### tracks.elements
 
-Each track definition contains an elements object, which you use to describe
-the music the track is playing and determine how it can be changed through the
+Each track definition contains an elements object, which you use to describe the
+music the track is playing and determine how it can be changed through the
 Combinator controls.
 
 - Controllable: no (only the elements themselves are controllable, not the whole
@@ -609,8 +630,8 @@ occupies.
 This element describes how dull or bright the track sounds. Technically, this
 means how many overtones the sound has.
 
-A classic example is a synthesizer's cutoff frequency: If the cutoff is turned
-down, the sound is dull, when is turned up, it gets brighter.
+A classic example is a synthesizer's filter cutoff frequency: If the cutoff is
+turned down, the sound is dull, when is turned up, it gets brighter.
 
 It is recommended to always use this, be it as a fixed or controlled element. If
 you omit it, Zapperment will assume that the sound is moderately bright.
@@ -694,8 +715,8 @@ If you omit this, it will have no effect on the sound.
 #### tracks.elements.effects
 
 Reason has many, many effects devices to spice up the sound. This element
-describes which effects are used for the track to which extend and allows you
-to tell Zapperment to take control of effect settings.
+describes which effects are used for the track to which extend and allows you to
+tell Zapperment to take control of effect settings.
 
 If you omit this, Zapperment will assume that the track's sound is absolutely
 clean and dry.
@@ -824,8 +845,8 @@ can be used for flanging.
 
 [[/images/sweeper.jpg|Sweeper Modulation Effect]]
 
-Defines how much phaser is applied to the track's sound. Phasers add a series
-of peaks and troughs to the signal's frequency spectrum that are modulated over
+Defines how much phaser is applied to the track's sound. Phasers add a series of
+peaks and troughs to the signal's frequency spectrum that are modulated over
 time. Besides the basic PH-90 device, in Reason 11 and later, the
 [Sweeper Modulation Effect](https://www.reasonstudios.com/en/reason/effects/sweeper)
 can be used for phasing.
@@ -868,9 +889,9 @@ Defines how much filtering is applied to the track's sound. For the sake of
 Zapperment configuration, by filtering, we mean filters effects that change the
 sound over time, like a sweeping effect. If filters are applied rhythmically
 rather than changing more slowly, use
-[tracks.elements.effects.gater](#trackselementseffectsgater) instead. We
-don't distinguish between low-pass, high-pass, band-pass or notch here – if it
-is sweeping, it's a filter effect.
+[tracks.elements.effects.gater](#trackselementseffectsgater) instead. We don't
+distinguish between low-pass, high-pass, band-pass or notch here – if it is
+sweeping, it's a filter effect.
 
 Besides the basic ECF-42, filter effects can be done with pretty much any
 synthesizer in the Reason rack.
@@ -900,9 +921,9 @@ that was added in Reason 11.
 
 [[/images/neptune.jpg|Neptune Pitch Adjuster]]
 
-Defines how much pitch shifting is applied to the track's signal. Typically
-used for vocals. Pitch shifters can sound natural to create additional voices
-for making a choir out of a solo voice or make up for a singer's lacking talent.
+Defines how much pitch shifting is applied to the track's signal. Typically used
+for vocals. Pitch shifters can sound natural to create additional voices for
+making a choir out of a solo voice or make up for a singer's lacking talent.
 They can also sound extreme to create the kind of robot voice that is popular in
 genres like trap.
 
@@ -929,8 +950,8 @@ Pulveriser.
 
 #### tracks.elements.timbre
 
-The _timbre_ element describes to Zapperment what the track sounds like by
-using the names of well-known musical instruments. Select from one of the
+The _timbre_ element describes to Zapperment what the track sounds like by using
+the names of well-known musical instruments. Select from one of the
 [pre-defined timbres](#timbres) to approximate the sound.
 
 Of course, many times you will find that your sound is so unique that it doesn't
@@ -953,8 +974,8 @@ track sounds like this timbre on a scale from 0-127.
 
 ##### 💡 Examples for Fixed Timbres
 
-This is the most basic way of defining the timbre for a track that plays a
-piano sound:
+This is the most basic way of defining the timbre for a track that plays a piano
+sound:
 
 ```json
 {
@@ -976,9 +997,9 @@ synthesizer pad, you might configure something like this:
 }
 ```
 
-For a track that plays a drum beat, you can use the drum and percussion
-timbres. The values should represent how dominantly (loud and often) the sound
-can be heard:
+For a track that plays a drum beat, you can use the drum and percussion timbres.
+The values should represent how dominantly (loud and often) the sound can be
+heard:
 
 ```json
 {
@@ -1060,8 +1081,8 @@ playing. There are only three sound types:
 
 Similar to the [tracks.elements.timbre](#trackselementstimbre) element, the
 _sound_ element is a JSON object with keys that correspond to the keys in the
-table above and values that rate how much this track's sound type corresponds
-to the type on a scale from 0-127.
+table above and values that rate how much this track's sound type corresponds to
+the type on a scale from 0-127.
 
 - Type: object
 - Required (no default)
@@ -1073,14 +1094,13 @@ to the type on a scale from 0-127.
 
 ##### 💡 Example: Controlling the Sound Type
 
-Let's say you have a track that plays the guitar. You've configured the
-track's Combinator button to switch between an acoustic and an electric guitar
-sound:
+Let's say you have a track that plays the guitar. You've configured the track's
+Combinator button to switch between an acoustic and an electric guitar sound:
 
 [[/images/guitar-example.png|Guitar channel]]
 
-You let Zapperment control if the track plays an electric or acoustic guitar
-by making the _sound_ element controllable, through button 2:
+You let Zapperment control if the track plays an electric or acoustic guitar by
+making the _sound_ element controllable, through button 2:
 
 ```json
 {
@@ -1123,8 +1143,8 @@ playing. It becomes clearer when you look at the available types below.
 | Beat       | `"beat"`       |
 | Percussion | `"percussion"` |
 
-- Use _melody_ for a track that is playing a “linear succession of musical
-  tones that the listener perceives as a single entity” (see
+- Use _melody_ for a track that is playing a “linear succession of musical tones
+  that the listener perceives as a single entity” (see
   [Wikipedia](https://en.wikipedia.org/wiki/Melody))
 - Use _solo_ for a track where a single instrument is playing in a free,
   improvised way (see [Wikipedia](<https://en.wikipedia.org/wiki/Solo_(music)>))
@@ -1134,14 +1154,14 @@ playing. It becomes clearer when you look at the available types below.
 - Use _arpeggio_ for a track where an instrument is playing chords that are
   broken into a sequence of notes, rising or ascending, repeating cyclically
   (see [Wikipedia](https://en.wikipedia.org/wiki/Arpeggio))
-- Use _bassline_ for a track where a monophonic instrument is playing notes in
-  a lower register (see [Wikipedia](https://en.wikipedia.org/wiki/Bassline))
+- Use _bassline_ for a track where a monophonic instrument is playing notes in a
+  lower register (see [Wikipedia](https://en.wikipedia.org/wiki/Bassline))
 - Use _hook_ for a track that is playing a short, catchy musical phrase (see
   [Wikipedia](<https://en.wikipedia.org/wiki/Hook_(music)>))
 - Use _riff_ for a track that is playing “a brief, relaxed phrase” (see
   [Wikipedia](https://en.wikipedia.org/wiki/Ostinato#Riff))
-- Use _rampUp_ if the intensity of the track is increasing throughout the
-  length of the loop, e.g. a synthesizer's filter that is slowly opening
+- Use _rampUp_ if the intensity of the track is increasing throughout the length
+  of the loop, e.g. a synthesizer's filter that is slowly opening
 - Use _rampDown_ if the intensity of the track is decreasing throughout the
   length of the loop, e.g. a synthesizer's filter that is slowly closing
 - Use _fill_ for a track that is playing a short musical, percussive phrase or
@@ -1149,20 +1169,20 @@ playing. It becomes clearer when you look at the available types below.
   iteration (see [Wikipedia](<https://en.wikipedia.org/wiki/Fill_(music)>))
 - Use _hit_ for a track that is playing a percussive sound, sound effect or
   musical phrase at the beginning of the loop intended to mark its beginning
-- Use _break_ for a track that is playing nothing or very little – use this
-  for example if you have a track that gives Zapperment control over various
-  drum patterns (see [Wikipedia](<https://en.wikipedia.org/wiki/Break_(music)>))
-- Use _beat_ for a track that is playing a steady drum pattern, typically with
-  a bass drum and a snare drum (see
+- Use _break_ for a track that is playing nothing or very little – use this for
+  example if you have a track that gives Zapperment control over various drum
+  patterns (see [Wikipedia](<https://en.wikipedia.org/wiki/Break_(music)>))
+- Use _beat_ for a track that is playing a steady drum pattern, typically with a
+  bass drum and a snare drum (see
   [Wikipedia](https://en.wikipedia.org/wiki/Drum_beat))
-- Use _percussion_ for a track that is playing a percussion or drum pattern
-  that does not fall into the _beat_ category – this could be something like a
+- Use _percussion_ for a track that is playing a percussion or drum pattern that
+  does not fall into the _beat_ category – this could be something like a
   tambourine or congas
 
 Similar to the [tracks.elements.timbre](#trackselementstimbre) element, the
 _type_ element is a JSON object with keys that correspond to the keys in the
-table above and values that rate how much this track corresponds to the type
-on a scale from 0-127.
+table above and values that rate how much this track corresponds to the type on
+a scale from 0-127.
 
 - Type: object
 - Required (no default)
@@ -1226,28 +1246,27 @@ The JSON code to describe this looks like this:
 #### tracks.elements.texture
 
 The _texture_ element describes how melodic and harmonic materials are combined
-in the track (see
-[Wikipedia](<https://en.wikipedia.org/wiki/Texture_(music)>)). While music
-theory describes a lot more kinds of textures, for the sake of describing our
-music to Zapperment, we'll just use these two basic ones:
+in the track (see [Wikipedia](<https://en.wikipedia.org/wiki/Texture_(music)>)).
+While music theory describes a lot more kinds of textures, for the sake of
+describing our music to Zapperment, we'll just use these two basic ones:
 
 | Name       | Key            |
 | ---------- | -------------- |
 | Monophonic | `"monophonic"` |
 | Polyphonic | `"polyphonic"` |
 
-- Use _monophonic_ for tracks that play single melodic line, only one note at
-  a time
-- Use _polyphonic_ for tracks that play single melodic line, only one note at
-  a time
+- Use _monophonic_ for tracks that play single melodic line, only one note at a
+  time
+- Use _polyphonic_ for tracks that play single melodic line, only one note at a
+  time
 
 Similar to the [tracks.elements.timbre](#trackselementstimbre) element, the
 _texture_ element is a JSON object with keys that correspond to the keys in the
-table above and values that rate how much this track corresponds to the
-texture on a scale from 0-127.
+table above and values that rate how much this track corresponds to the texture
+on a scale from 0-127.
 
-Use value `null` or omit entirely for tracks that play drums, percussion,
-noise or sound effects.
+Use value `null` or omit entirely for tracks that play drums, percussion, noise
+or sound effects.
 
 - Type: object
 - Default: `"null"`
@@ -1369,10 +1388,9 @@ on a scale from 0-127.
 
 ##### 💡 Example: Mixed Moods
 
-You will rarely have a track just one of the available moods
-100%. It is more common that you will use the available moods a kind of palette
-to describe the mood of your track by combining multiple moods with different
-values.
+You will rarely have a track just one of the available moods 100%. It is more
+common that you will use the available moods a kind of palette to describe the
+mood of your track by combining multiple moods with different values.
 
 This example describes a track that is playing some calm, gentle synthesizer
 chords:
@@ -1411,9 +1429,9 @@ getting it 100% right.
 
 # Controlling Elements
 
-For each track of your track, you can define how Zapperment can take control
-of the music. This means Zapperment will be able to manipulate what the audience
-hears by turning the track Combinators' knobs and buttons.
+For each track of your composition, you can define how Zapperment can take
+control of the music. This means Zapperment will be able to manipulate what the
+audience hears by turning the track's Combinator knobs and buttons.
 
 A combined set of these control settings is called a scene. Zapperment will come
 up with a new scene with every loop iteration. It uses artificial intelligence
@@ -1426,17 +1444,17 @@ Throughout the [reference section](#reference) above, there are already some
 examples how you can let Zapperment take control of the music:
 
 - Using
-  [tracks.playing](#-example-synth-lead-pad-bass-and-drums-playing-together)
-  to turn tracks on and off – the most important control
+  [tracks.playing](#-example-synth-lead-pad-bass-and-drums-playing-together) to
+  turn tracks on and off – the most important control
 - Using
   [tracks.elements.brightness](#-example-controlling-a-synth-bass-filter-cutoff)
   to make the sound duller or brighter
 - Using [tracks.elements.timbre](#-example-making-the-timbre-controllable) to
   change the timbre of the track
-- Using [tracks.elements.sound](#-example-controlling-the-sound-type) to
-  control the sound type
-- Using [tracks.elements.type](#-advanced-example-controlling-drum-patterns)
-  to control drum or sequencer patterns
+- Using [tracks.elements.sound](#-example-controlling-the-sound-type) to control
+  the sound type
+- Using [tracks.elements.type](#-advanced-example-controlling-drum-patterns) to
+  control drum or sequencer patterns
 
 Throughout the [reference section](#reference), you can see if something can be
 defined as controllable or not. Most track elements, as well as _playing_, are
@@ -1454,23 +1472,23 @@ There are three different types of values that you can define as controllable:
 
 ## Combinator Controls
 
-You can use up to 64 tracks in Reason to make up a Zapperment track. Each
+You can use up to 16 tracks in Reason to make up a Zapperment composition. Each
 track is one layer of sound that can contain anything, from drums, bass,
-synthesizer, samples, audio tracks, etc. Each of these Channels has one
+synthesizer, samples, audio tracks, etc. Each of these tracks has one
 [Combinator](https://www.reasonstudios.com/en/reason/utilities/combinator)
 device. Each Combinator device has four rotary knobs and four buttons that can
 be freely assigned to control any parameter of the synthesizers, effects,
 players or other devices contained in the track's combinator.
 
-In your Zapperment track definition JSON file, you can then assign these rotary
-knobs and buttons freely to track elements. This means Zapperment has up to
-512 ways of controlling your music, eight for each track.
+In your Zapperment composition definition JSON file, you can then assign these
+rotary knobs and buttons freely to track elements. This means Zapperment has up
+to 128 ways of controlling your music, eight for each track.
 
 [[/images/rotaries-and-buttons.png|Combinator Rotary Knobs and Buttons]]
 
-To make a track element controllable, in the JSON code, instead of denoting
-the fixed value for an element, write an object instead, where the keys
-correspond to the name of the control:
+To make a track element controllable, in the JSON code, instead of denoting the
+fixed value for an element, write an object instead, where the keys correspond
+to the name of the control:
 
 | Name          | Key         |
 | ------------- | ----------- |
@@ -1498,11 +1516,11 @@ object with _min_ and _max_ properties:
 }
 ```
 
-The values of the _min_ and _max_ properties are the values of the track
-element that you would otherwise use if you were specifying fixed element values
-(see example below). The values in most cases will be integer numbers from 0 to
-127 (see [Controlling Numbers](#controlling-numbers)), but can also be strings (
-see [Controlling Strings](#controlling-strings)) or booleans
+The values of the _min_ and _max_ properties are the values of the track element
+that you would otherwise use if you were specifying fixed element values (see
+example below). The values in most cases will be integer numbers from 0 to 127
+(see [Controlling Numbers](#controlling-numbers)), but can also be strings ( see
+[Controlling Strings](#controlling-strings)) or booleans
 ([Controlling Booleans](#controlling-booleans)), in some exceptional cases.
 
 The values describe how the element will be set:
@@ -1568,11 +1586,11 @@ object with _off_ and _on_ properties:
 }
 ```
 
-The values of the _min_ and _max_ properties are the values of the track
-element that you would otherwise use if you were specifying fixed element values
-(see example below). The values in most cases will be integer numbers from 0 to
-127 (see [Controlling Numbers](#controlling-numbers)), but can also be objects (
-see [Controlling Strings](#controlling-strings)) or booleans
+The values of the _min_ and _max_ properties are the values of the track element
+that you would otherwise use if you were specifying fixed element values (see
+example below). The values in most cases will be integer numbers from 0 to 127
+(see [Controlling Numbers](#controlling-numbers)), but can also be objects ( see
+[Controlling Strings](#controlling-strings)) or booleans
 ([Controlling Booleans](#controlling-booleans)), in some exceptional cases.
 
 The values describe how the element will be set:
@@ -1709,16 +1727,16 @@ use a control object to switch between sub-element objects:
 
 ### Limitations
 
-- You can not use `min` and `max` for rotary knob controls
-- You can not nest number controls in object controls – if you use an object
+- You cannot use `min` and `max` for rotary knob controls
+- You cannot nest number controls in object controls – if you use an object
   control, the sub-elements must be fixed values
 
 ##### 💡 Example: Mood Button
 
 After this formal definition, let's take, for example the
-[mood](#trackselementsmood) element, to see how this is used in the real
-world. Here's how you might describe a quiet, relaxed track, for example a
-warm synthesizer pad playing chords:
+[mood](#trackselementsmood) element, to see how this is used in the real world.
+Here's how you might describe a quiet, relaxed track, for example a warm
+synthesizer pad playing chords:
 
 ```json
 {
@@ -1729,8 +1747,7 @@ warm synthesizer pad playing chords:
 }
 ```
 
-Here's how you would describe a track with an intense rhythm and driving
-groove:
+Here's how you would describe a track with an intense rhythm and driving groove:
 
 ```json
 {
@@ -1845,8 +1862,8 @@ Buttons or rotary knobs can be used to control string values. A string value in
 JSON means a sequence of characters surrounded by double quotes.
 
 There currently is only one part of the track definition that allows controlling
-a string value: [tracks.pitch](#trackselementspitch), to be more precise,
-its sub-elements _min_ and _max_.
+a string value: [tracks.pitch](#trackselementspitch), to be more precise, its
+sub-elements _min_ and _max_.
 
 You can only use the value objects notation for controlling strings, i.e. tell
 Zapperment at which rotary knob position it can expect which string.
@@ -1877,8 +1894,8 @@ Using a button:
 
 ## Value Scale from 0 to 127
 
-Most numerical values used for Zapperment track definitions are integers from 0
-to 127. This has historical reasons: the MIDI standard uses 7 bits for
+Most numerical values used for Zapperment composition definitions are integers
+from 0 to 127. This has historical reasons: the MIDI standard uses 7 bits for
 transmitting controller data, which allows for 128 distinct values. To continue
 the tradition and to make controlling Reason with MIDI easier, most instrument
 settings in Reason use this number range, as well, including the Combinator's
@@ -1918,8 +1935,8 @@ To spare you too much calculating in your head, here's a handy table:
 ## Timbres
 
 For setting the [tracks.elements.timbre](#trackselementstimbre) element of
-tracks in the Zapperment configuration, use the values in the list below.
-These are based on the instruments of the
+tracks in the Zapperment configuration, use the values in the list below. These
+are based on the instruments of the
 [General MIDI standard](https://en.wikipedia.org/wiki/General_MIDI), with some
 changes and additions.
 
@@ -2199,8 +2216,8 @@ corresponds to the MIDI standard.
 
 ## Colors
 
-Use one of the 32 “Reason colors” in [tracks.meta.color](#tracksmetacolor)
-to determine what the track looks like in the Reason rack:
+Use one of the 32 “Reason colors” in [tracks.meta.color](#tracksmetacolor) to
+determine what the track looks like in the Reason rack:
 
 | Color                                                           | Name             | Value               |
 | --------------------------------------------------------------- | ---------------- | ------------------- |
@@ -2242,6 +2259,7 @@ to determine what the track looks like in the Reason rack:
 The version of this document, the Zapperment track definition specification,
 relates to versions of the Zapperment software.
 
-| Version | Description                                                                               |
-| ------- | ----------------------------------------------------------------------------------------- |
-| 0.2.0   | Initial release – in previous versions, there was no way of specifying a track definition |
+| Version | Description                                                                                                                                         |
+| ------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0.2.0   | Initial release – in previous versions, there was no way of specifying a composition definition                                                     |
+| 0.2.2   | Renaming: what was previously called a Zapperment track is now called a composition, and what was previously called a channel is now called a track |
