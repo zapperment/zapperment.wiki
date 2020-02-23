@@ -469,28 +469,36 @@ playing. You do this by defining `playing` as controlled:
       "meta": { "name": "Synthesizer lead (melody)" },
       "trackNumber": 1,
       "playing": {
-        "button1": { "on": true, "off": false }
+        "control": "button1",
+        "on": true,
+        "off": false
       }
     },
     {
       "meta": { "name": "Synthesizer pad (chords)" },
       "trackNumber": 2,
       "playing": {
-        "button1": { "on": true, "off": false }
+        "control": "button1",
+        "on": true,
+        "off": false
       }
     },
     {
       "meta": { "name": "Bass" },
       "trackNumber": 3,
       "playing": {
-        "button1": { "on": true, "off": false }
+        "control": "button1",
+        "on": true,
+        "off": false
       }
     },
     {
       "meta": { "name": "Drums" },
       "trackNumber": 4,
       "playing": {
-        "button1": { "on": true, "off": false }
+        "control": "button1",
+        "on": true,
+        "off": false
       }
     }
   ]
@@ -672,10 +680,9 @@ sound brighter, you use the _brightness_ element like this:
 ```json
 {
   "brightness": {
-    "rotary1": {
-      "min": 31,
-      "max": 95
-    }
+    "control": "rotary1",
+    "min": 31,
+    "max": 95
   }
 }
 ```
@@ -1035,22 +1042,19 @@ The JSON code would look like this:
 {
   "timbre": {
     "sopranoSax": {
-      "rotary1": {
-        "min": 0,
-        "max": 127
-      }
+      "control": "rotary1",
+      "min": 0,
+      "max": 127
     },
     "trombone": {
-      "rotary2": {
-        "min": 0,
-        "max": 127
-      }
+      "control": "rotary2",
+      "min": 0,
+      "max": 127
     },
     "trumpet": {
-      "rotary3": {
-        "min": 0,
-        "max": 127
-      }
+      "control": "rotary3",
+      "min": 0,
+      "max": 127
     }
   }
 }
@@ -1107,16 +1111,14 @@ making the _sound_ element controllable, through button 2:
 {
   "sound": {
     "acoustic": {
-      "button2": {
-        "min": 127,
-        "max": 0
-      }
+      "control": "button2",
+      "min": 127,
+      "max": 0
     },
     "electric": {
-      "button2": {
-        "min": 0,
-        "max": 127
-      }
+      "control": "button2",
+      "min": 0,
+      "max": 127
     }
   }
 }
@@ -1224,21 +1226,20 @@ The JSON code to describe this looks like this:
 ```json
 {
   "type": {
-    "rotary1": {
-      "0": {
-        "beat": 127
-      },
-      "43": {
-        "beat": 127,
-        "fill": 127
-      },
-      "85": {
-        "beat": 127,
-        "hit": 127
-      },
-      "127": {
-        "break": 127
-      }
+    "control": "rotary1",
+    "0": {
+      "beat": 127
+    },
+    "43": {
+      "beat": 127,
+      "fill": 127
+    },
+    "85": {
+      "beat": 127,
+      "hit": 127
+    },
+    "127": {
+      "break": 127
     }
   }
 }
@@ -1488,32 +1489,31 @@ to 128 ways of controlling your music, eight for each track.
 [[/images/rotaries-and-buttons.png|Combinator Rotary Knobs and Buttons]]
 
 To make a track element controllable, in the JSON code, instead of denoting the
-fixed value for an element, write an object instead, where the keys correspond
-to the name of the control:
+fixed value for an element, write an object instead, where the first key is
+`control`, with the value set corresponding to the name of the control:
 
-| Name          | Key         |
-| ------------- | ----------- |
-| Button 1      | `"button1"` |
-| Button 2      | `"button2"` |
-| Button 3      | `"button3"` |
-| Button 4      | `"button4"` |
-| Rotary Knob 1 | `"rotary1"` |
-| Rotary Knob 2 | `"rotary2"` |
-| Rotary Knob 3 | `"rotary3"` |
-| Rotary Knob 4 | `"rotary4"` |
+| Name          | Control value |
+| ------------- | ------------- |
+| Button 1      | `"button1"`   |
+| Button 2      | `"button2"`   |
+| Button 3      | `"button3"`   |
+| Button 4      | `"button4"`   |
+| Rotary Knob 1 | `"rotary1"`   |
+| Rotary Knob 2 | `"rotary2"`   |
+| Rotary Knob 3 | `"rotary3"`   |
+| Rotary Knob 4 | `"rotary4"`   |
 
 ### Rotary Knobs
 
 To make an element controllable through a rotary knob, specify an object with a
-property `rotary1`, `rotary2`, `rotary3` or `rotary4`, the value of which is an
-object with _min_ and _max_ properties:
+property `control` and value set to `rotary1`, `rotary2`, `rotary3` or
+`rotary4`, followed by `min` and `max` properties:
 
 ```json
 {
-  "rotary1": {
-    "min": 0,
-    "max": 127
-  }
+  "control": "rotary1",
+  "min": 0,
+  "max": 127
 }
 ```
 
@@ -1552,11 +1552,10 @@ object instead of _min_ and _max_, like this, for example:
 
 ```json
 {
-  "rotary1": {
-    "0": 120,
-    "63": 20,
-    "127": 56
-  }
+  "control": "rotary1",
+  "0": 120,
+  "63": 20,
+  "127": 56
 }
 ```
 
@@ -1575,19 +1574,18 @@ from 0 to 127.
 ### Buttons
 
 To make an element controllable through a button, specify an object with a
-property `button1`, `button2`, `button3` or `button4`, the value of which is an
-object with _off_ and _on_ properties:
+property `control` set to `button1`, `button2`, `button3` or `button4`, followed
+by `off` and `on? properties:
 
 ```json
 {
-  "button2": {
-    "off": 0,
-    "on": 127
-  }
+  "control": "button2",
+  "off": 0,
+  "on": 127
 }
 ```
 
-The values of the _min_ and _max_ properties are the values of the track element
+The values of the _on_ and _off_ properties are the values of the track element
 that you would otherwise use if you were specifying fixed element values (see
 example below). The values in most cases will be integer numbers from 0 to 127
 (see [Controlling Numbers](#controlling-numbers)), but can also be objects ( see
@@ -1623,10 +1621,9 @@ example:
 
 ```json
 {
-  "rotary1": {
-    "min": 0,
-    "max": 127
-  }
+  "control": "rotary1",
+  "min": 0,
+  "max": 127
 }
 ```
 
@@ -1652,10 +1649,9 @@ Example:
 
 ```json
 {
-  "rotary1": {
-    "0": 0,
-    "127": 127
-  }
+  "control": "rotary1",
+  "0": 0,
+  "127": 127
 }
 ```
 
@@ -1700,10 +1696,9 @@ use a control object to switch between sub-element objects:
 ```
 {
   ELEMENT_NAME: {
-    CONTROL_NAME: {
-      CONTROL_STATE_NAME: {
-        SUB_ELEMENT_NAME: VALUE
-      }
+    "control": CONTROL_NAME,
+    CONTROL_STATE_NAME: {
+      SUB_ELEMENT_NAME: VALUE
     }
   }
 }
@@ -1712,19 +1707,19 @@ use a control object to switch between sub-element objects:
 - `CONTROL_NAME` can be the name of a [Rotary Knob](#rotary-knobs) or
   [Button](#buttons) control:
 
-  - `rotary1`
-  - `rotary2`
-  - `rotary3`
-  - `rotary4`
-  - `button1`
-  - `button2`
-  - `button3`
-  - `button4`
+  - `"rotary1"`
+  - `"rotary2"`
+  - `"rotary3"`
+  - `"rotary4"`
+  - `"button1"`
+  - `"button2"`
+  - `"button3"`
+  - `"button4"`
 
 - `CONTROL_STATE` can be the name of the button's or rotary knob's state:
 
   - Rotary knobs: number value as string from `"0"` to `"127"`
-  - Buttons: `on` / `off`
+  - Buttons: `"on"` / `"off"`
 
 ### Limitations
 
@@ -1779,28 +1774,24 @@ being activated, the JSON code looks like this:
 {
   "mood": {
     "relaxed": {
-      "button2": {
-        "on": 0,
-        "off": 127
-      }
+      "control": "button2",
+      "on": 0,
+      "off": 127
     },
     "peaceful": {
-      "button2": {
-        "on": 0,
-        "off": 127
-      }
+      "control": "button2",
+      "on": 0,
+      "off": 127
     },
     "agitated": {
-      "button2": {
-        "on": 127,
-        "off": 0
-      }
+      "control": "button2",
+      "on": 127,
+      "off": 0
     },
     "busy": {
-      "button2": {
-        "on": 127,
-        "off": 0
-      }
+      "control": "button2",
+      "on": 127,
+      "off": 0
     }
   }
 }
@@ -1815,15 +1806,14 @@ a control object, like this:
 ```json
 {
   "mood": {
-    "button2": {
-      "off": {
-        "relaxed": 127,
-        "peaceful": 127
-      },
-      "on": {
-        "agitated": 127,
-        "busy": 127
-      }
+    "control": "button2",
+    "off": {
+      "relaxed": 127,
+      "peaceful": 127
+    },
+    "on": {
+      "agitated": 127,
+      "busy": 127
     }
   }
 }
@@ -1873,10 +1863,9 @@ Using a rotary:
 
 ```json
 {
-  "rotary1": {
-    "0": "C3",
-    "127": "D3"
-  }
+  "control": "rotary1",
+  "0": "C3",
+  "127": "D3"
 }
 ```
 
@@ -1884,10 +1873,9 @@ Using a button:
 
 ```json
 {
-  "button2": {
-    "off": "C3",
-    "on": "D3"
-  }
+  "control": "button2",
+  "off": "C3",
+  "on": "D3"
 }
 ```
 
@@ -2264,3 +2252,4 @@ relates to versions of the Zapperment software.
 | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 0.2.0   | Initial release – in previous versions, there was no way of specifying a composition definition                                                     |
 | 0.2.2   | Renaming: what was previously called a Zapperment track is now called a composition, and what was previously called a channel is now called a track |
+| 0.2.3   | Syntax for controlled elements is different: flat object with a “control” property                                                                  |
