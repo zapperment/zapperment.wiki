@@ -1,6 +1,6 @@
 <!-- prettier-ignore -->
 For defining the 
-[[pitch element]|Zapperment Composition Definition#trackselementspitch]]
+[[pitch element|Zapperment Composition Definition#trackselementspitch]]
 of a track, use the musical note from C to B, combined with the octave from -2 to 8. This
 corresponds to the MIDI standard.
 

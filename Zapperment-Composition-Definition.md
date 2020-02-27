@@ -129,29 +129,7 @@ mixing algorithms, but may be interesting for human readers of your
 configuration, and may be displayed on the Zapperment website when the
 composition is playing.
 
-##### 💡 Example: Meta Definition for Patrick's “Hamburg in Autumn” composition
-
-```json
-{
-  "meta": {
-    "title": "Hamburg in Autumn",
-    "description": "Moderate tempo chill-out track for concentrating at work",
-    "artists": [
-      {
-        "name": "Patrick Hund",
-        "role": "Producer",
-        "url": "https://www.twitter.com/wiekatz"
-      }
-    ],
-    "link": {
-      "text": "Visit Zapperment!",
-      "url": "http://zapperment.rocks/"
-    },
-    "copyright": "©2019 Patrick Hund",
-    "license": "Creative Commons Attribution 4.0 International"
-  }
-}
-```
+💡 [[Example: Meta Definition for Patrick's “Hamburg in Autumn” composition|Example Composition Meta]]
 
 ##### ⚠️ Please Note
 
@@ -350,7 +328,7 @@ The color that this track's mixer channels, rack devices and sequencer tracks
 have been set to in Reason. You can use this to identify which track in the JSON
 config relates to which parts in Reason quickly and visually.
 
-- Type: string or `null` (use one of Reason's colors, see [[Colors]] 
+- Type: string or `null` (use one of Reason's colors, see [[Colors]])
 - Default: `null`
 
 ##### 💡 Tip
@@ -534,8 +512,7 @@ That being said, there are scenarios where it _does_ make sense, for example:
 
 The lowest musical note this track is playing.
 
-- Type: string – the note name plus octave, e.g. `"C#3"` – see
-  [[Note Names]]
+- Type: string – the note name plus octave, e.g. `"C#3"` – see [[Note Names]]
 - Default: `C-2`
 - Controllable: yes (see [Controlling Strings](#controlling-strings))
 
@@ -543,8 +520,7 @@ The lowest musical note this track is playing.
 
 The highest musical note this track is playing.
 
-- Type: string – the note name plus octave, e.g. `"C#3"` – see
-  [[Note Names]]
+- Type: string – the note name plus octave, e.g. `"C#3"` – see [[Note Names]]
 - Default: `G8`
 - Controllable: yes (see [Controlling Strings](#controlling-strings))
 
@@ -946,8 +922,8 @@ with something as close as possible using what's available.
 You can mix any number of timbres you like to describe the track sound.
 
 The _timbre_ element is a JSON object with keys that correspond to the keys in
-the [[timbre tables|Timbres]] and values that rate how much this
-track sounds like this timbre on a scale from 0-127.
+the [[timbre tables|Timbres]] and values that rate how much this track sounds
+like this timbre on a scale from 0-127.
 
 - Type: object
 - Required (no default)
@@ -1582,9 +1558,8 @@ maximum, you only have two values of off and on.
 
 Numbers are the most common types of values used to give Zapperment control over
 the track elements. When we talk of numbers in this documentation, we always
-talk about integers from 0 to 127. See [[Value Scale from 0 to 127]]
-in the addendum for an explanation (“Huh? Why not 0-100?”) and a reference
-table.
+talk about integers from 0 to 127. See [[Value Scale from 0 to 127]] for an
+explanation (“Huh? Why not 0-100?”) and a reference table.
 
 Defining controllable number elements is done by replacing the fixed number
 value with an object.
