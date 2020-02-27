@@ -84,28 +84,6 @@ directory, which contains several examples.
   - [Controlling Objects](#controlling-objects)
   - [Controlling Booleans](#controlling-booleans)
   - [Controlling Strings](#controlling-strings)
-- [Addendum](#addendum)
-  - [Value Scale from 0 to 127](#value-scale-from-0-to-127)
-  - [Timbres](#timbres)
-    - [Piano](#piano)
-    - [Chromatic Percussion](#chromatic-percussion)
-    - [Organ](#organ)
-    - [Guitar](#guitar)
-    - [Bass](#bass)
-    - [Strings](#strings)
-    - [Ensemble](#ensemble)
-    - [Voice](#voice)
-    - [Brass](#brass)
-    - [Reed](#reed)
-    - [Pipe](#pipe)
-    - [Synth Lead](#synth-lead)
-    - [Synth Pad](#synth-pad)
-    - [Ethnic](#ethnic)
-    - [Percussive](#percussive)
-    - [Sound Effects](#sound-effects)
-    - [Drums and Percussion](#drums-and-percussion)
-  - [Note Names](#note-names)
-  - [Colors](#colors)
 - [Version History](#version-history)
 
 </details>
@@ -372,8 +350,7 @@ The color that this track's mixer channels, rack devices and sequencer tracks
 have been set to in Reason. You can use this to identify which track in the JSON
 config relates to which parts in Reason quickly and visually.
 
-- Type: string or `null` (use one of Reason's colors, see [Colors](#colors) in
-  Addendum)
+- Type: string or `null` (use one of Reason's colors, see [[Colors]] 
 - Default: `null`
 
 ##### 💡 Tip
@@ -558,7 +535,7 @@ That being said, there are scenarios where it _does_ make sense, for example:
 The lowest musical note this track is playing.
 
 - Type: string – the note name plus octave, e.g. `"C#3"` – see
-  [Note Names](#note-names) in the addendum below
+  [[Note Names]]
 - Default: `C-2`
 - Controllable: yes (see [Controlling Strings](#controlling-strings))
 
@@ -567,7 +544,7 @@ The lowest musical note this track is playing.
 The highest musical note this track is playing.
 
 - Type: string – the note name plus octave, e.g. `"C#3"` – see
-  [Note Names](#note-names) in the addendum below
+  [[Note Names]]
 - Default: `G8`
 - Controllable: yes (see [Controlling Strings](#controlling-strings))
 
@@ -960,7 +937,7 @@ Pulveriser.
 
 The _timbre_ element describes to Zapperment what the track sounds like by using
 the names of well-known musical instruments. Select from one of the
-[pre-defined timbres](#timbres) to approximate the sound.
+[[pre-defined timbres|Timbres]] to approximate the sound.
 
 Of course, many times you will find that your sound is so unique that it doesn't
 properly match any of the available timbres. In this case, just try to come up
@@ -969,7 +946,7 @@ with something as close as possible using what's available.
 You can mix any number of timbres you like to describe the track sound.
 
 The _timbre_ element is a JSON object with keys that correspond to the keys in
-the [timbre tables](#timbres) in the Addendum and values that rate how much this
+the [[timbre tables|Timbres]] and values that rate how much this
 track sounds like this timbre on a scale from 0-127.
 
 - Type: object
@@ -1605,7 +1582,7 @@ maximum, you only have two values of off and on.
 
 Numbers are the most common types of values used to give Zapperment control over
 the track elements. When we talk of numbers in this documentation, we always
-talk about integers from 0 to 127. See [Value Scale](#value-scale-from-0-to-127)
+talk about integers from 0 to 127. See [[Value Scale from 0 to 127]]
 in the addendum for an explanation (“Huh? Why not 0-100?”) and a reference
 table.
 
@@ -1878,370 +1855,6 @@ Using a button:
   "on": "D3"
 }
 ```
-
-# Addendum
-
-## Value Scale from 0 to 127
-
-Most numerical values used for Zapperment composition definitions are integers
-from 0 to 127. This has historical reasons: the MIDI standard uses 7 bits for
-transmitting controller data, which allows for 128 distinct values. To continue
-the tradition and to make controlling Reason with MIDI easier, most instrument
-settings in Reason use this number range, as well, including the Combinator's
-rotary knobs. If you crank a Combinator rotary all the way up and hover the
-mouse over it, it will show you that the knob is set to value 127.
-
-The downside of this is that sometimes you have to ponder: “Hm, if I set this
-knob to 75%, what value would that be? Umm... 128 divided by four, multiplied by
-three, minus one…“
-
-To spare you too much calculating in your head, here's a handy table:
-
-| Rotary                                        | Value | Percentage | Fraction | Musical | Mixer Fader          | Mixer Pan      |
-| --------------------------------------------- | ----- | ---------- | -------- | ------- | -------------------- | -------------- |
-| [[/images/rotary0.png\|Rotary knob at 0]]     | `0`   | 0%         |          |         | -∞ dB                | -100           |
-|                                               | `7`   | 6.25%      |          |         | -62.52 dB            | -89            |
-| [[/images/rotary15.png\|Rotary knob at 15]]   | `15`  | 12.5%      | ⅛        | ppp     | -47.63 dB            | -77            |
-|                                               | `23`  | 18.75%     |          |         | -36.48 dB            | -64            |
-| [[/images/rotary31.png\|Rotary knob at 31]]   | `31`  | 25%        | ¼        | pp      | -28.70 dB            | -52            |
-|                                               | `39`  | 31.25%     |          |         | -22.71 dB            | -39            |
-| [[/images/rotary47.png\|Rotary knob at 47]]   | `47`  | 37.5%      | ⅜        | p       | -17.85 dB            | -27            |
-|                                               | `55`  | 43.75%     |          |         | -13.75 dB            | -14            |
-| [[/images/rotary63.png\|Rotary knob at 63]]   | `63`  | 50%        | ½        | mp      | -10.21 dB            | -2<sup>2</sup> |
-|                                               | `71`  | 56.25%     |          |         | -7.10 dB             | +11            |
-| [[/images/rotary79.png\|Rotary knob at 79]]   | `79`  | 62.5%      | ⅝        | mf      | -4.31dB              | +24            |
-|                                               | `87`  | 68.75%     |          |         | -1.80 dB             | +37            |
-| [[/images/rotary95.png\|Rotary knob at 95]]   | `95`  | 75%        | ¾        | f       | +0.49 dB<sup>1</sup> | +49            |
-|                                               | `103` | 81.25%     |          |         | +2.60 dB             | +62            |
-| [[/images/rotary111.png\|Rotary knob at 111]] | `111` | 87.5%      | ⅞        | ff      | +4.55 dB             | +75            |
-|                                               | `119` | 93.75%     |          |         | +6.36 dB             | +87            |
-| [[/images/rotary127.png\|Rotary knob at 127]] | `127` | 100%       |          | fff     | +8.06 dB             | +100           |
-
-<sup>1</sup>The reason mixer's fader is at 0 between value `92` and `93`
-
-<sup>2</sup>The reason mixer's pan potentiometer is at 0 at value `64`
-
-## Timbres
-
-For setting the [tracks.elements.timbre](#trackselementstimbre) element of
-tracks in the Zapperment configuration, use the values in the list below. These
-are based on the instruments of the
-[General MIDI standard](https://en.wikipedia.org/wiki/General_MIDI), with some
-changes and additions.
-
-### Piano
-
-| Name                   | Key                      |
-| ---------------------- | ------------------------ |
-| Acoustic Piano         | `"acousticPiano"`        |
-| Electric Piano         | `"electricPiano"`        |
-| Digital Electric Piano | `"digitalElectricPiano"` |
-| Harpsichord            | `"harpsichord"`          |
-| Clavinet               | `"clavinet"`             |
-
-### Chromatic Percussion
-
-| Name          | Key              |
-| ------------- | ---------------- |
-| Celesta       | `"celesta"`      |
-| Glockenspiel  | `"glockenspiel"` |
-| Music Box     | `"musicBox"`     |
-| Vibraphone    | `"vibraphone"`   |
-| Marimba       | `"marimba"`      |
-| Xylophone     | `"xylophone"`    |
-| Tubular Bells | `"tubularBells"` |
-| Dulcimer      | `"dulcimer"`     |
-
-### Organ
-
-| Name            | Key                |
-| --------------- | ------------------ |
-| Rock Organ      | `"rockOrgan"`      |
-| Church Organ    | `"churchOrgan"`    |
-| Accordion       | `"accordion"`      |
-| Harmonica       | `"harmonica"`      |
-| Tango Accordion | `"tangoAccordion"` |
-
-### Guitar
-
-| Name                  | Key                     |
-| --------------------- | ----------------------- |
-| Nylon Acoustic Guitar | `"nylonAcousticGuitar"` |
-| Steel Acoustic Guitar | `"steelAcousticGuitar"` |
-| Clean Electric Guitar | `"cleanElectricGuitar"` |
-| Muted Electric Guitar | `"mutedElectricGuitar"` |
-| Overdriven Guitar     | `"overdrivenGuitar"`    |
-| Guitar Harmonics      | `"guitarHarmonics"`     |
-| Guitar Fret Noise     | `"guitarFretNoise"`     |
-
-### Bass
-
-| Name                   | Key                      |
-| ---------------------- | ------------------------ |
-| Acoustic Bass          | `"acousticBass"`         |
-| Fingered Electric Bass | `"fingeredElectricBass"` |
-| Picked Electric Bass   | `"pickedElectricBass"`   |
-| Fretless Bass          | `"fretlessBass"`         |
-| Slap Bass              | `"slapBass"`             |
-| Bass Fret Noise        | `"bassFretNoise"`        |
-| Analogue Synth Bass    | `"analogueSynthBass"`    |
-| Digital Synth Bass     | `"digitalSynthBass"`     |
-
-### Strings
-
-| Name              | Key                  |
-| ----------------- | -------------------- |
-| Violin            | `"violin"`           |
-| Viola             | `"viola"`            |
-| Cello             | `"cello"`            |
-| Contrabass        | `"contrabass"`       |
-| Tremolo Strings   | `"tremoloStrings"`   |
-| Pizzicato Strings | `"pizzicatoStrings"` |
-| Orchestral Harp   | `"orchestralHarp"`   |
-| Timpani           | `"timpani"`          |
-
-### Ensemble
-
-| Name            | Key                |
-| --------------- | ------------------ |
-| String Ensemble | `"stringEnsemble"` |
-| Synth Strings   | `"synthStrings"`   |
-| Synth Choir     | `"synthChoir"`     |
-| Orchestra Hit   | `"orchestraHit"`   |
-
-### Voice
-
-| Name                | Key                 |
-| ------------------- | ------------------- |
-| Female Solo Voice   | `"femaleSoloVoice"` |
-| Male Solo Voice     | `"maleSoloVoice"`   |
-| Child Solo Voice    | `"childSoloVoice"`  |
-| Falsetto Solo Voice | `"falsettoVoice"`   |
-| Women's Choir       | "`womensChoir`"     |
-| Men's Choir         | "`mensChoir`"       |
-| Mixed Choir         | "`mixedChoir`"      |
-| Children's Choir    | "`childrensChoir`"  |
-
-### Brass
-
-| Name          | Key              |
-| ------------- | ---------------- |
-| Trumpet       | `"trumpet"`      |
-| Trombone      | `"trombone"`     |
-| Tuba          | `"tuba"`         |
-| Muted Trumpet | `"mutedTrumpet"` |
-| French Horn   | `"frenchHorn"`   |
-| Brass Section | `"brassSection"` |
-| Synth Brass   | `"synthBrass"`   |
-
-### Reed
-
-| Name         | Key             |
-| ------------ | --------------- |
-| Soprano Sax  | `"sopranoSax"`  |
-| Alto Sax     | `"altoSax"`     |
-| Tenor Sax    | `"tenorSax"`    |
-| Baritone Sax | `"baritoneSax"` |
-| Oboe         | `"oboe"`        |
-| English Horn | `"englishHorn"` |
-| Bassoon      | `"bassoon"`     |
-| Clarinet     | `"clarinet"`    |
-
-### Pipe
-
-| Name         | Key             |
-| ------------ | --------------- |
-| Piccolo      | `"piccolo"`     |
-| Flute        | `"flute"`       |
-| Recorder     | `"recorder"`    |
-| Pan Flute    | `"panFlute"`    |
-| Blown Bottle | `"blownBottle"` |
-| Shakuhachi   | `"shakuhachi"`  |
-| Whistle      | `"whistle"`     |
-| Ocarina      | `"ocarina"`     |
-
-### Synth Lead
-
-| Name          | Key              |
-| ------------- | ---------------- |
-| Square Lead   | `"squareLead"`   |
-| Sawtooth Lead | `"sawtoothLead"` |
-| Calliope Lead | `"calliopeLead"` |
-| Chiff Lead    | `"chiffLead"`    |
-| Charang Lead  | `"charangLead"`  |
-| Voice Lead    | `"voiceLead"`    |
-| Fifth Lead    | `"fifthLead"`    |
-
-### Synth Pad
-
-| Name          | Key              |
-| ------------- | ---------------- |
-| New Age Pad   | `"newAgePad"`    |
-| Warm Pad      | `"warmPad"`      |
-| Polysynth Pad | `"polysynthPad"` |
-| Choir Pad     | `"choirPad"`     |
-| Bowed Pad     | `"bowedPad"`     |
-| Metallic Pad  | `"metallicPad"`  |
-| Halo Pad      | `"haloPad"`      |
-| Sweep Pad     | `"sweepPad"`     |
-
-### Ethnic
-
-| Name     | Key          |
-| -------- | ------------ |
-| Sitar    | `"sitar"`    |
-| Banjo    | `"banjo"`    |
-| Shamisen | `"shamisen"` |
-| Koto     | `"koto"`     |
-| Kalimba  | `"kalimba"`  |
-| Bagpipe  | `"bagpipe"`  |
-| Fiddle   | `"fiddle"`   |
-| Shanai   | `"shanai"`   |
-
-### Percussive
-
-| Name           | Key               |
-| -------------- | ----------------- |
-| Tinkle Bell    | `"tinkleBell"`    |
-| Steel Drums    | `"steelDrums"`    |
-| Woodblock      | `"woodblock"`     |
-| Taiko Drum     | `"taikoDrum"`     |
-| Melodic Tom    | `"melodicTom"`    |
-| Synth Drum     | `"synthDrum"`     |
-| Reverse Cymbal | `"reverseCymbal"` |
-
-### Sound Effects
-
-| Name                 | Key                    |
-| -------------------- | ---------------------- |
-| Voice Sample         | `"voiceSample"`        |
-| Synth Sound Effect   | `"synthSoundEffect"`   |
-| Natural Sound Effect | `"naturalSoundEffect"` |
-| Noise                | `"noise"`              |
-
-### Drums and Percussion
-
-| Name          | Key              |
-| ------------- | ---------------- |
-| Bass Drum     | `"bassDrum"`     |
-| Rimshot       | `"rimshot"`      |
-| Snare Drum    | `"snareDrum"`    |
-| Hand Clap     | `"handClap"`     |
-| Tom-tom       | `"tomTom"`       |
-| Closed Hi-Hat | `"closedHiHat"`  |
-| Open Hi-Hat   | `"openHiHat"`    |
-| Crash Cymbal  | `"crashCymbal"`  |
-| Ride Cymbal   | `"rideCymbal"`   |
-| Ride Bell     | `"rideBell"`     |
-| Splash Cymbal | `"splashCymbal"` |
-| Tambourine    | `"tambourine"`   |
-| Cowbell       | `"cowbell"`      |
-| Vibra Slap    | `"vibraSlap"`    |
-| Bongo         | `"bongo"`        |
-| Conga         | `"conga"`        |
-| Timbale       | `"timbale"`      |
-| Agogô         | `"agogo"`        |
-| Cabasa        | `"cabasa"`       |
-| Maracas       | `"maracas"`      |
-| Güiro         | `"guiro"`        |
-| Claves        | `"claves"`       |
-| Wood Block    | `"woodBlock"`    |
-| Cuíca         | `"cuica"`        |
-| Triangle      | `"triangle"`     |
-| Snap          | `"snap"`         |
-| Click         | `"click"`        |
-| Breakbeat     | `"breakbeat"`    |
-
-## Note Names
-
-For defining the [pitch element](#trackselementspitch) of a track, use the
-musical note from C to B, combined with the octave from -2 to 8. This
-corresponds to the MIDI standard.
-
-| Value    | Description  |
-| -------- | ------------ |
-| `"C-2"`  | MIDI note 0  |
-| `"C#-2"` | MIDI note 1  |
-| `"D-2"`  | MIDI note 2  |
-| `"D#-2"` | MIDI note 3  |
-| `"E-2"`  | MIDI note 4  |
-| `"F-2"`  | MIDI note 5  |
-| `"F#-2"` | MIDI note 6  |
-| `"G-2"`  | MIDI note 7  |
-| `"G#-2"` | MIDI note 8  |
-| `"A-2"`  | MIDI note 9  |
-| `"A#-2"` | MIDI note 10 |
-| `"B-2"`  | MIDI note 11 |
-
-(…)
-
-| Value   | Description  |
-| ------- | ------------ |
-| `"C3"`  | MIDI note 60 |
-| `"C#3"` | MIDI note 61 |
-| `"D3"`  | MIDI note 62 |
-| `"D#3"` | MIDI note 63 |
-| `"E3"`  | MIDI note 64 |
-| `"F3"`  | MIDI note 65 |
-| `"F#3"` | MIDI note 66 |
-| `"G3"`  | MIDI note 67 |
-| `"G#3"` | MIDI note 68 |
-| `"A3"`  | MIDI note 69 |
-| `"A#3"` | MIDI note 70 |
-| `"B3"`  | MIDI note 71 |
-
-(…)
-
-| Value   | Description   |
-| ------- | ------------- |
-| `"C8"`  | MIDI note 120 |
-| `"C#8"` | MIDI note 121 |
-| `"D8"`  | MIDI note 122 |
-| `"D#8"` | MIDI note 123 |
-| `"83"`  | MIDI note 124 |
-| `"F8"`  | MIDI note 125 |
-| `"F#8"` | MIDI note 126 |
-| `"G8"`  | MIDI note 127 |
-
-## Colors
-
-Use one of the 32 “Reason colors” in [tracks.meta.color](#tracksmetacolor) to
-determine what the track looks like in the Reason rack:
-
-| Color                                                           | Name             | Value               |
-| --------------------------------------------------------------- | ---------------- | ------------------- |
-| [[/images/reason-color-burgundy.png\|Burgundy]]                 | Burgundy         | `"burgundy"`        |
-| [[/images/reason-color-red.png\|Red]]                           | Red              | `"red"`             |
-| [[/images/reason-color-orange.png\|Orange]]                     | Orange           | `"orange"`          |
-| [[/images/reason-color-brown.png\|Brown]]                       | Brown            | `"brown"`           |
-| [[/images/reason-color-ochre.png\|Ochre]]                       | Ochre            | `"ochre"`           |
-| [[/images/reason-color-peach.png\|Peach]]                       | Peach            | `"peach"`           |
-| [[/images/reason-color-wheat.png\|Wheat]]                       | Wheat            | `"wheat"`           |
-| [[/images/reason-color-tangerine.png\|Tangerine]]               | Tangerine        | `"tangerine"`       |
-| [[/images/reason-color-pineapple.png\|Pineapple]]               | Pineapple        | `"pineapple"`       |
-| [[/images/reason-color-lemon.png\|Lemon]]                       | Lemon            | `"lemon"`           |
-| [[/images/reason-color-bright-lime.png\|Bright Lime]]           | Bright Lime      | `"brightLime"`      |
-| [[/images/reason-color-light-olive.png\|Light Olive]]           | Light Olive      | `"lightOlive"`      |
-| [[/images/reason-color-moss-green.png\|Moss Green]]             | Moss Green       | `"mossGreen"`       |
-| [[/images/reason-color-kelly-green.png\|Kelly Green]]           | Kelly Green      | `"kellyGreen"`      |
-| [[/images/reason-color-asparagus.png\|Asparagus]]               | Asparagus        | `"asparagus"`       |
-| [[/images/reason-color-dark-green.png\|Dark Green]]             | Dark Green       | `"darkGreen"`       |
-| [[/images/reason-color-camouflage-green.png\|Camouflage Green]] | Camouflage Green | `"camouflageGreen"` |
-| [[/images/reason-color-turquoise.png\|Turquoise]]               | Turquoise        | `"turquoise"`       |
-| [[/images/reason-color-blue-in-green.png\|Blue in Green]]       | Blue in Green    | `"blueInGreen"`     |
-| [[/images/reason-color-powder-blue.png\|Powder Blue]]           | Powder Blue      | `"powderBlue"`      |
-| [[/images/reason-color-light-blue.png\|Light Blue]]             | Light Blue       | `"lightBlue"`       |
-| [[/images/reason-color-sky-blue.png\|Sky Blue]]                 | Sky Blue         | `"skyBlue"`         |
-| [[/images/reason-color-steel-blue.png\|Steel Blue]]             | Steel Blue       | `"steelBlue"`       |
-| [[/images/reason-color-slate-blue.png\|Slate Blue]]             | Slate Blue       | `"slateBlue"`       |
-| [[/images/reason-color-dark-blue.png\|Dark Blue]]               | Dark Blue        | `"darkBlue"`        |
-| [[/images/reason-color-pink.png\|Pink]]                         | Pink             | `"pink"`            |
-| [[/images/reason-color-lilac.png\|Lilac]]                       | Lilac            | `"lilac"`           |
-| [[/images/reason-color-plum.png\|Plum]]                         | Plum             | `"plum"`            |
-| [[/images/reason-color-neon-violet.png\|Neon Violet]]           | Neon Violet      | `"neonViolet"`      |
-| [[/images/reason-color-deep-purple.png\|Deep Purple]]           | Deep Purple      | `"deepPurple"`      |
-| [[/images/reason-color-graphite.png\|Graphite]]                 | Graphite         | `"graphite"`        |
-| [[/images/reason-color-bright-grey.png\|Bright Grey]]           | Bright Grey      | `"brightGrey"`      |
 
 # Version History
 
