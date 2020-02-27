@@ -772,7 +772,8 @@ like this timbre on a scale from 0-127.
 
 💡 Basic examples: [[Fixed Timbres|Example Fixed Timbres]]
 
-💡 Advanced example: [[Making the Timbre Controllable|Example Reason Controllable Timbre]]
+💡 Advanced example: [[Making the Timbre Controllable|Example Reason
+Controllable Timbre]]
 
 #### tracks.elements.sound
 
@@ -883,7 +884,8 @@ a scale from 0-127.
 
 💡 Basic Example: [[Synthesizer Pad|Example Type]]
 
-💡 Advanced Example: [[Controlling Drum Patterns|Example Reason Controllable Type]]
+💡 Advanced Example: [[Controlling Drum Patterns|Example Reason Controllable
+Type]]
 
 #### tracks.elements.texture
 
@@ -1444,8 +1446,9 @@ more sense to use a button:
 By convention, _playing_ is controlled by button 1. You _can_ assign another
 button or rotary to _playing_, but it is not recommended.
 
-For code examples, take a look at the Reference section,
-[Example: Synth Lead, Pad, Bass and Drums Playing Together](#-example-synth-lead-pad-bass-and-drums-playing-together)
+<!-- prettier-ignore -->
+For code examples, take a look at the example of
+[[Synth Lead, Pad, Bass and Drums Playing Together|Example Reason Tracks Playing]] in Reason.
 
 ## Controlling Strings
 
