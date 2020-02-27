@@ -129,6 +129,7 @@ mixing algorithms, but may be interesting for human readers of your
 configuration, and may be displayed on the Zapperment website when the
 composition is playing.
 
+<!-- prettier-ignore -->
 💡 [[Example: Meta Definition for Patrick's “Hamburg in Autumn” composition|Example Composition Meta]]
 
 ##### ⚠️ Please Note
@@ -274,30 +275,12 @@ tuned for a proper documentation of this.
 ## tracks
 
 The tracks of a Zapperment composition are the musical entities that play
-together to create a musical mix. You might have, for example, a track setup
-like this:
-
-| Channel | Description               |
-| ------- | ------------------------- |
-| 1       | Synthesizer lead (melody) |
-| 2       | Synthesizer pad (chords)  |
-| 3       | Bass                      |
-| 4       | Drums                     |
+together to create a musical mix.
 
 At the most basic level, you can configure which tracks are playing, for
 example: “Let's just have the bass and drums playing.”
 
-In Reason, you should set up one
-[Combinator](https://www.reasonstudios.com/en/reason/utilities/combinator)
-device for each track, which can contain as many instruments, effects or players
-as you like. The devices in the combinator can be connected to as many mixer
-channels as you like. The mixer is irrelevant to Zapperment – control of
-Zapperment over the tracks is exacted exclusively over the Combinators' controls
-(rotary knobs and buttons)
-
-In our basic example, the Reason rack would look like this:
-
-[[/images/basic-zapperment-rack.png|Basic example]]
+💡 [[Example: Basic track setup in Reason|Example Reason Tracks]]
 
 ### tracks.meta
 
@@ -369,7 +352,8 @@ By convention, Combinator button 1 is used to turn _playing_ on and off.
 | `true`  | The track is playing, its sound output can be heard        |
 | `false` | The track is not playing, its sound output cannot be heard |
 
-💡 [[Example: Synth Lead, Pad, Bass and Drums Playing Together|Example Reason Tracks Playing]]
+💡 [[Example: Synth Lead, Pad, Bass and Drums Playing Together|Example Reason
+Tracks Playing]]
 
 ### tracks.elements
 
