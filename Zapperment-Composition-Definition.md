@@ -130,7 +130,7 @@ configuration, and may be displayed on the Zapperment website when the
 composition is playing.
 
 <!-- prettier-ignore -->
-💡 [[Example: Meta Definition for Patrick's “Hamburg in Autumn” composition|Example Composition Meta]]
+💡 Example: [[Meta Definition for Patrick's “Hamburg in Autumn” composition|Example Composition Meta]]
 
 ##### ⚠️ Please Note
 
@@ -277,7 +277,7 @@ tuned for a proper documentation of this.
 The tracks of a Zapperment composition are the musical entities that play
 together to create a musical mix.
 
-💡 [[Example: Basic track setup in Reason|Example Reason Tracks]]
+💡 Example: [[Basic track setup in Reason|Example Reason Tracks]]
 
 ### tracks.meta
 
@@ -350,7 +350,7 @@ By convention, Combinator button 1 is used to turn _playing_ on and off.
 | `false` | The track is not playing, its sound output cannot be heard |
 
 <!-- prettier-ignore -->
-💡 [[Example: Synth Lead, Pad, Bass and Drums Playing Together|Example Reason Tracks Playing]]
+💡 Example: [[Synth Lead, Pad, Bass and Drums Playing Together|Example Reason Tracks Playing]]
 
 ### tracks.elements
 
@@ -491,7 +491,7 @@ you omit it, Zapperment will assume that the sound is moderately bright.
 - Controllable: yes (see [Controlling Numbers](#controlling-numbers))
 
 <!-- prettier-ignore -->
-💡 [[Example: Controlling a Synth Bass Filter Cutoff|Example Reason Brightness]]
+💡 Example: [[Controlling a Synth Bass Filter Cutoff|Example Reason Brightness]]
 
 #### tracks.elements.decay
 
@@ -881,18 +881,7 @@ a scale from 0-127.
   - Control any sub-element using numbers (see
     [Controlling Numbers](#controlling-numbers))
 
-##### 💡 Basic Example: Synthesizer Pad
-
-For a Zapperment track that plays a chord progression with a synthesizer pad
-sound, without any controls, the JSON code looks like this:
-
-```json
-{
-  "type": {
-    "chords": 127
-  }
-}
-```
+💡 Basic Example: [[Synthesizer Pad|Example Type]]
 
 ##### 💡 Advanced Example: Controlling Drum Patterns
 
