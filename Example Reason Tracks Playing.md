@@ -1,4 +1,4 @@
-Consider a basic example for a Zapperment composition definition with four
+Consider a [[basic example|Example Reason Tracks]] for a Zapperment composition definition with four
 tracks, synth lead, synth pad, bass and drums.
 
 When only the bass and drums are playing, this would mean the
