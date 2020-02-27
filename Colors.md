@@ -1,7 +1,7 @@
 # Reason
 
 <!-- prettier-ignore -->
-Use one of the 32 “Reason colors” in 
+For Reason compositions, use one of the 32 “Reason colors” in 
 [[tracks.meta.color|Zapperment Composition Definition#tracksmetacolor]] 
 to determine what the track looks like in the Reason rack:
 
@@ -41,3 +41,10 @@ to determine what the track looks like in the Reason rack:
 | [[/images/reason-color-bright-grey.png\|Bright Grey]]           | Bright Grey      | `"brightGrey"`      |
 
 # Ableton Live
+
+<!-- prettier-ignore -->
+For Ableton Live compositions, use one of these 70 color index numbers in 
+[[tracks.meta.color|Zapperment Composition Definition#tracksmetacolor]] 
+to determine what the track looks like in Live:
+
+[[/images/ableton-live-colors.png|Ableton Live Colors]]
