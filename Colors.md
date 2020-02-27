@@ -1,3 +1,8 @@
+Colors are used in the meta description of tracks in compositions. They are not relevant for Zapperment's
+music algorithms, but may be used for graphical representation in Zapperment's GUI or website.
+
+[Reason](#reason) has color names, [Ableton Live](#ableton-live) doesn't – here, we use index numbers.
+
 # Reason
 
 <!-- prettier-ignore -->
