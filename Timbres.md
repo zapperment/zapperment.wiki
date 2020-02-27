@@ -1,8 +1,7 @@
+<!-- prettier-ignore -->
 For setting the [[tracks.elements.timbre|Zapperment Composition Definition#trackselementstimbre]] 
-element of tracks in a Zapperment
-configuration, use the values in the list below. These are based on the
-instruments of the
-[General MIDI standard](https://en.wikipedia.org/wiki/General_MIDI), with some
+element of tracks in a Zapperment configuration, use the values in the list below. These are based on the
+instruments of the [General MIDI standard](https://en.wikipedia.org/wiki/General_MIDI), with some
 changes and additions.
 
 # Piano
