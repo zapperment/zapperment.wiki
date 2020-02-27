@@ -277,9 +277,6 @@ tuned for a proper documentation of this.
 The tracks of a Zapperment composition are the musical entities that play
 together to create a musical mix.
 
-At the most basic level, you can configure which tracks are playing, for
-example: “Let's just have the bass and drums playing.”
-
 💡 [[Example: Basic track setup in Reason|Example Reason Tracks]]
 
 ### tracks.meta
@@ -352,8 +349,8 @@ By convention, Combinator button 1 is used to turn _playing_ on and off.
 | `true`  | The track is playing, its sound output can be heard        |
 | `false` | The track is not playing, its sound output cannot be heard |
 
-💡 [[Example: Synth Lead, Pad, Bass and Drums Playing Together|Example Reason
-Tracks Playing]]
+<!-- prettier-ignore -->
+💡 [[Example: Synth Lead, Pad, Bass and Drums Playing Together|Example Reason Tracks Playing]]
 
 ### tracks.elements
 
