@@ -808,32 +808,7 @@ the type on a scale from 0-127.
   - Control any sub-element using numbers (see
     [Controlling Numbers](#controlling-numbers))
 
-##### 💡 Example: Controlling the Sound Type
-
-Let's say you have a track that plays the guitar. You've configured the track's
-Combinator button to switch between an acoustic and an electric guitar sound:
-
-[[/images/guitar-example.png|Guitar channel]]
-
-You let Zapperment control if the track plays an electric or acoustic guitar by
-making the _sound_ element controllable, through button 2:
-
-```json
-{
-  "sound": {
-    "acoustic": {
-      "control": "button2",
-      "min": 127,
-      "max": 0
-    },
-    "electric": {
-      "control": "button2",
-      "min": 0,
-      "max": 127
-    }
-  }
-}
-```
+💡 Example: [[Controlling the Sound Type|Example Reason Controllable Sound]]
 
 #### tracks.elements.type
 
