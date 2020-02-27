@@ -35,4 +35,3 @@ To spare you too much calculating in your head, here's a handy table:
 <sup>1</sup>The reason mixer's fader is at 0 between value `92` and `93`
 
 <sup>2</sup>The reason mixer's pan potentiometer is at 0 at value `64`
-
