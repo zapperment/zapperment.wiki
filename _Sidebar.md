@@ -1,5 +1,3 @@
-<small>
-
 **[[Home]]**
 
 **Sections**
@@ -15,5 +13,3 @@
 - [[Note Names]]
 - [[Timbres]]
 - [[Value Scale from 0 to 127]]
-
-</small>
