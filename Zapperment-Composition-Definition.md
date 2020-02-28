@@ -100,6 +100,8 @@ The basic structure of a Zapperment composition definition looks like this:
             "brighness": …,
             "effects": { … },
             "timbre": { … },
+            "sound": { … },
+            "type": { … },
             "texture": { … },
             "rhythm": { … },
             "mood": { … }
