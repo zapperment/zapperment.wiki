@@ -76,7 +76,6 @@ directory, which contains several examples.
       - [texture](#trackselementstexture)
       - [rhythm](#trackselementsrhythm)
       - [mood](#trackselementsmood)
-- [Version History](#version-history)
 
 </details>
 
