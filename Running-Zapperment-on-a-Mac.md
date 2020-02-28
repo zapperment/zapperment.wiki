@@ -5,6 +5,28 @@ This includes versions
 [0.0.10](https://github.com/technology-ebay-de/zapperment/releases/tag/v0.0.10)
 or newer.
 
+# Contents
+
+<details><summary>show</summary>
+
+- [Note on Sound Streaming](#note-on-sound-streaming)
+- [Prerequisites](#prerequisites)
+- [Installation](#installation)
+  - [MongoDB](#mongodb)
+  - [Reason](#setting-up-reason)
+  - [Command Line](#command-line)
+  - [Frontend and Backend Configuration](#frontend-and-backend-configuration)
+- [Running the Servers](#running-the-servers)
+- [Additional Instructions for Streaming Audio](#additional-instructions-for-streaming-audio)
+  - [Audio Streaming Prerequisites](#audio-streaming-prerequisites)
+  - [MacOS](#macos)
+  - [Setting up Reason](#setting-up-reason)
+  - [Setting up Icecast](#setting-up-icecast)
+  - [Setting up Frontend Config](#setting-up-frontend-config)
+  - [Running the Server](#running-the-server)
+
+</details>
+
 # Note on Sound Streaming
 
 In its current version, streaming sound through the browser is not working in a
@@ -48,10 +70,10 @@ the data from the JSON file into that collection.
 
 ## Reason
 
-There are several demo tracks you can download for free, see this page for
+There are several demo compositions you can download for free, see this page for
 instructions how to download and install them:
 
-- [[Demo Tracks]]
+- [[Demo Compositions]]
 
 In Reason, load the file you want Zapperment to play.
 
@@ -125,7 +147,7 @@ played before, not the currently playing one.
 We are working on fixing this, until it is done, please consider this feature
 experimental – use at your own risk.
 
-## Prerequisites
+## Audio Streaming Prerequisites
 
 - [SoundFlower](https://soundflower.en.softonic.com/mac) (allows different
   applications to access your soundcard) at least version 2.0.b2
