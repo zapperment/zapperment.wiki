@@ -91,7 +91,7 @@ The basic structure of a Zapperment composition definition looks like this:
       "tracks": [
         {
           "meta": { … },
-          "midi": { … },
+          "trackNumber": { … },
           "playing": …,
           "elements": {
             "pitch": { … },
