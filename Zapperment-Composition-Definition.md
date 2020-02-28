@@ -15,7 +15,7 @@ files look like, take a look at the
 [tracks](https://github.com/technology-ebay-de/zapperment/tree/master/tracks)
 directory, which contains several examples.
 
-# Table of Contents
+# Contents
 
 <details><summary>show</summary>
 
@@ -76,14 +76,6 @@ directory, which contains several examples.
       - [texture](#trackselementstexture)
       - [rhythm](#trackselementsrhythm)
       - [mood](#trackselementsmood)
-- [Controlling Elements](#controlling-elements)
-  - [Combinator Controls](#combinator-controls)
-    - [Rotary Knobs](#rotary-knobs)
-    - [Buttons](#buttons)
-  - [Controlling Numbers](#controlling-numbers)
-  - [Controlling Objects](#controlling-objects)
-  - [Controlling Booleans](#controlling-booleans)
-  - [Controlling Strings](#controlling-strings)
 - [Version History](#version-history)
 
 </details>
@@ -339,10 +331,11 @@ composition, so in most cases, you want to make this controllable.
 
 By convention, Combinator button 1 is used to turn _playing_ on and off.
 
+<!-- prettier-ignore -->
 - Type: boolean
 - Default: `true`
 - Controllable: yes – **recommended** (see
-  [Controlling Booleans](#controlling-booleans))
+  [[Controlling Booleans|Controlling Elements in a Composition Definition#controlling-booleans]])
 
 | Value   | Description                                                |
 | ------- | ---------------------------------------------------------- |
@@ -375,13 +368,14 @@ traditional sense, just omit this element or set it to `null`.
 This makes sense for track content like drums, percussion, sound effects or
 noise.
 
+<!-- prettier-ignore -->
 - Type: object or `null`
 - Default: `null`
 - Controllable: yes
   - Control the whole element using an object (see
-    [Controlling Objects](#controlling-objects))
+    [[Controlling Objects|Controlling Elements in a Composition Definition#controlling-objects]])
   - Control the sub-elements `min` and `max` using strings (see
-    [Controlling Strings](#controlling-strings))
+    [[Controlling Strings|Controlling Elements in a Composition Definition#controlling-strings]])
 
 ##### 💡 Tip
 
@@ -400,17 +394,21 @@ That being said, there are scenarios where it _does_ make sense, for example:
 
 The lowest musical note this track is playing.
 
+<!-- prettier-ignore -->
 - Type: string – the note name plus octave, e.g. `"C#3"` – see [[Note Names]]
 - Default: `C-2`
-- Controllable: yes (see [Controlling Strings](#controlling-strings))
+- Controllable: yes (see 
+  [[Controlling Strings|Controlling Elements in a Composition Definition#controlling-strings]])
 
 ##### tracks.elements.pitch.max
 
 The highest musical note this track is playing.
 
+<!-- prettier-ignore -->
 - Type: string – the note name plus octave, e.g. `"C#3"` – see [[Note Names]]
 - Default: `G8`
-- Controllable: yes (see [Controlling Strings](#controlling-strings))
+- Controllable: yes (see 
+  [[Controlling Strings|Controlling Elements in a Composition Definition#controlling-strings]])
 
 #### tracks.elements.volume
 
@@ -423,9 +421,11 @@ judgement, look at the volumes the track's devices have in the mixer and set
 this in relation to the volume of the other tracks, as well as in relation to
 the default volume of `95`, which would be a mixer fader at 75%.
 
+<!-- prettier-ignore -->
 - Type: number (integer, 0 to 127)
 - Default: `95`
-- Controllable: yes (see [Controlling Numbers](#controlling-numbers))
+- Controllable: yes (see 
+  [[Controlling Numbers|Controlling Elements in a Composition Definition#controlling-numbers]])
 
 #### tracks.elements.pan
 
@@ -435,13 +435,14 @@ output.
 If you omit this, as a default value, a position flat and square in the middle
 will be set.
 
+<!-- prettier-ignore -->
 - Type: object
 - Default: `{ "left": 64, "right": 64 }`
 - Controllable: yes
   - Control the whole element using an object (see
-    [Controlling Objects](#controlling-objects))
+    [[Controlling Objects|Controlling Elements in a Composition Definition#controlling-objects]])
   - Control the sub-elements `left` and `right` using numbers (see
-    [Controlling Numbers](#controlling-numbers))
+    [[Controlling Numbers|Controlling Elements in a Composition Definition#controlling-numbers]])
 
 ##### ⚠️ Please Note
 
@@ -460,20 +461,24 @@ think.
 The leftmost position in the stereo panorama that the signal from this track
 occupies.
 
+<!-- prettier-ignore -->
 - Type: number (integer 0-127, must be lower than or equal to
   [tracks.elements.pan.right](#trackselementspanright))
 - Default: `64`
-- Controllable: yes (see [Controlling Numbers](#controlling-numbers))
+- Controllable: yes (see 
+  [[Controlling Numbers|Controlling Elements in a Composition Definition#controlling-numbers]])
 
 ##### tracks.elements.pan.right
 
 The rightmost position in the stereo panorama that the signal from this track
 occupies.
 
+<!-- prettier-ignore -->
 - Type: number (integer 0-127, must be higher than or equal to
   [tracks.elements.pan.left](#trackselementspanleft))
 - Default: `64`
-- Controllable: yes (see [Controlling Numbers](#controlling-numbers))
+- Controllable: yes (see 
+  [[Controlling Numbers|Controlling Elements in a Composition Definition#controlling-numbers]])
 
 #### tracks.elements.brightness
 
@@ -486,9 +491,11 @@ turned down, the sound is dull, when is turned up, it gets brighter.
 It is recommended to always use this, be it as a fixed or controlled element. If
 you omit it, Zapperment will assume that the sound is moderately bright.
 
+<!-- prettier-ignore -->
 - Type: number (integer 0-127)
 - Default: `95`
-- Controllable: yes (see [Controlling Numbers](#controlling-numbers))
+- Controllable: yes (see 
+  [[Controlling Numbers|Controlling Elements in a Composition Definition#controlling-numbers]])
 
 <!-- prettier-ignore -->
 💡 Example: [[Controlling a Synth Bass Filter Cutoff|Example Reason Brightness]]
@@ -506,9 +513,11 @@ The values between 0 and 127 are interpreted like this:
 
 If you omit this, it will have no effect on the sound.
 
+<!-- prettier-ignore -->
 - Type: number (integer 0-127)
 - Default: `63`
-- Controllable: yes (see [Controlling Numbers](#controlling-numbers))
+- Controllable: yes (see 
+  [[Controlling Numbers|Controlling Elements in a Composition Definition#controlling-numbers]])
 
 #### tracks.elements.effects
 
@@ -519,13 +528,14 @@ tell Zapperment to take control of effect settings.
 If you omit this, Zapperment will assume that the track's sound is absolutely
 clean and dry.
 
+<!-- prettier-ignore -->
 - Type: object
 - Default: `{}` (empty object)
 - Controllable: yes
   - Control the whole element using an object (see
-    [Controlling Objects](#controlling-objects))
+    [[Controlling Objects|Controlling Elements in a Composition Definition#controlling-objects]])
   - Control any specific effect using numbers (see
-    [Controlling Numbers](#controlling-numbers))
+    [[Controlling Numbers|Controlling Elements in a Composition Definition#controlling-numbers]])
 
 You can configure as many of the effects listed below at the same time, just
 like you can slap as many effects devices on a sound source in the Reason rack.
@@ -541,9 +551,11 @@ distortion are
 [Scream 4](https://www.reasonstudios.com/en/reason/effects/scream-4) and
 [Pulveriser Demolition](https://www.reasonstudios.com/en/reason/effects/pulveriser).
 
+<!-- prettier-ignore -->
 - Type: number (integer 0-127)
 - Default: `0`
-- Controllable: yes (see [Controlling Numbers](#controlling-numbers))
+- Controllable: yes (see 
+  [[Controlling Numbers|Controlling Elements in a Composition Definition#controlling-numbers]])
 
 ##### tracks.elements.effects.reverb
 
@@ -552,9 +564,11 @@ distortion are
 Defines how much reverb is applied to the track's sound. Typical Reason rack
 device: [RV7000 MkII](https://www.reasonstudios.com/en/reason/effects/rv7000).
 
+<!-- prettier-ignore -->
 - Type: number (integer 0-127)
 - Default: `0`
-- Controllable: yes (see [Controlling Numbers](#controlling-numbers))
+- Controllable: yes (see 
+  [[Controlling Numbers|Controlling Elements in a Composition Definition#controlling-numbers]])
 
 ##### tracks.elements.effects.echo
 
@@ -565,9 +579,11 @@ Typical Reason rack devices:
 [The Echo](https://www.reasonstudios.com/en/reason/effects/the-echo) or
 [RV7000 MkII](https://www.reasonstudios.com/en/reason/effects/rv7000)
 
+<!-- prettier-ignore -->
 - Type: number (integer 0-127)
 - Default: `0`
-- Controllable: yes (see [Controlling Numbers](#controlling-numbers))
+- Controllable: yes (see 
+  [[Controlling Numbers|Controlling Elements in a Composition Definition#controlling-numbers]])
 
 ##### tracks.elements.effects.tremolo
 
@@ -579,9 +595,11 @@ variations of the sound's volume. Typical Reason rack device:
 (using the “Tremor” section). The effect may also be created by a synthesizer's
 LFO.
 
+<!-- prettier-ignore -->
 - Type: number (integer 0-127)
 - Default: `0`
-- Controllable: yes (see [Controlling Numbers](#controlling-numbers))
+- Controllable: yes (see 
+  [[Controlling Numbers|Controlling Elements in a Composition Definition#controlling-numbers]])
 
 ##### tracks.elements.effects.vibrato
 
@@ -593,9 +611,11 @@ synthesizer's LFO, or an external LFO like the
 [Pulsar Dual LFO](https://www.reasonstudios.com/en/reason/utilities/pulsar)
 affecting a device's pitch.
 
+<!-- prettier-ignore -->
 - Type: number (integer 0-127)
 - Default: `0`
-- Controllable: yes (see [Controlling Numbers](#controlling-numbers))
+- Controllable: yes (see 
+  [[Controlling Numbers|Controlling Elements in a Composition Definition#controlling-numbers]])
 
 ##### tracks.elements.effects.chorus
 
@@ -608,9 +628,11 @@ built in. Besides the basic CF-101 device, Reason 11 and later comes with the
 [Quartet Chorus Ensemble](https://www.reasonstudios.com/en/reason/effects/quartet)
 that can be used for chorus.
 
+<!-- prettier-ignore -->
 - Type: number (integer 0-127)
 - Default: `0`
-- Controllable: yes (see [Controlling Numbers](#controlling-numbers))
+- Controllable: yes (see 
+  [[Controlling Numbers|Controlling Elements in a Composition Definition#controlling-numbers]])
 
 ##### tracks.elements.effects.unison
 
@@ -621,9 +643,11 @@ sound by duplicating voices with detune. Besides the basic UN-16 device, the
 [Europa](https://www.reasonstudios.com/en/reason/instruments/europa) synthesizer
 has a powerful unison section.
 
+<!-- prettier-ignore -->
 - Type: number (integer 0-127)
 - Default: `0`
-- Controllable: yes (see [Controlling Numbers](#controlling-numbers))
+- Controllable: yes (see 
+  [[Controlling Numbers|Controlling Elements in a Composition Definition#controlling-numbers]])
 
 ##### tracks.elements.effects.flanger
 
@@ -635,9 +659,11 @@ changing period. Besides the basic CF-101 device, in Reason 11 and later, the
 [Sweeper Modulation Effect](https://www.reasonstudios.com/en/reason/effects/sweeper)
 can be used for flanging.
 
+<!-- prettier-ignore -->
 - Type: number (integer 0-127)
 - Default: `0`
-- Controllable: yes (see [Controlling Numbers](#controlling-numbers))
+- Controllable: yes (see 
+  [[Controlling Numbers|Controlling Elements in a Composition Definition#controlling-numbers]])
 
 ##### tracks.elements.effects.phaser
 
@@ -649,9 +675,11 @@ time. Besides the basic PH-90 device, in Reason 11 and later, the
 [Sweeper Modulation Effect](https://www.reasonstudios.com/en/reason/effects/sweeper)
 can be used for phasing.
 
+<!-- prettier-ignore -->
 - Type: number (integer 0-127)
 - Default: `0`
-- Controllable: yes (see [Controlling Numbers](#controlling-numbers))
+- Controllable: yes (see 
+  [[Controlling Numbers|Controlling Elements in a Composition Definition#controlling-numbers]])
 
 ##### tracks.elements.effects.vocoder
 
@@ -663,9 +691,11 @@ voice” kinds of effects. This is typically done with the
 [BV512](https://www.reasonstudios.com/en/reason/effects/bv-512) rack device in
 Reason.
 
+<!-- prettier-ignore -->
 - Type: number (integer 0-127)
 - Default: `0`
-- Controllable: yes (see [Controlling Numbers](#controlling-numbers))
+- Controllable: yes (see 
+  [[Controlling Numbers|Controlling Elements in a Composition Definition#controlling-numbers]])
 
 ##### tracks.elements.effects.gater
 
@@ -677,9 +707,11 @@ popular in genres like trance and typically done with the
 [Alligator Filter Gate](https://www.reasonstudios.com/en/reason/effects/alligator)
 in the Reason rack.
 
+<!-- prettier-ignore -->
 - Type: number (integer 0-127)
 - Default: `0`
-- Controllable: yes (see [Controlling Numbers](#controlling-numbers))
+- Controllable: yes (see 
+  [[Controlling Numbers|Controlling Elements in a Composition Definition#controlling-numbers]])
 
 ##### tracks.elements.effects.filter
 
@@ -694,9 +726,11 @@ sweeping, it's a filter effect.
 Besides the basic ECF-42, filter effects can be done with pretty much any
 synthesizer in the Reason rack.
 
+<!-- prettier-ignore -->
 - Type: number (integer 0-127)
 - Default: `0`
-- Controllable: yes (see [Controlling Numbers](#controlling-numbers))
+- Controllable: yes (see 
+  [[Controlling Numbers|Controlling Elements in a Composition Definition#controlling-numbers]])
 
 ##### tracks.elements.effects.sidechain
 
@@ -711,9 +745,11 @@ or the
 [Master Bus Compressor](https://www.reasonstudios.com/en/reason/effects/master-bus-compressor)
 that was added in Reason 11.
 
+<!-- prettier-ignore -->
 - Type: number (integer 0-127)
 - Default: `0`
-- Controllable: yes (see [Controlling Numbers](#controlling-numbers))
+- Controllable: yes (see 
+  [[Controlling Numbers|Controlling Elements in a Composition Definition#controlling-numbers]])
 
 ##### tracks.elements.effects.pitchshift
 
@@ -731,9 +767,11 @@ or the
 [Polar Dual Pitch Shifter](https://www.reasonstudios.com/en/reason/rack-extensions/polar)
 added in Reason 11.
 
+<!-- prettier-ignore -->
 - Type: number (integer 0-127)
 - Default: `0`
-- Controllable: yes (see [Controlling Numbers](#controlling-numbers))
+- Controllable: yes (see 
+  [[Controlling Numbers|Controlling Elements in a Composition Definition#controlling-numbers]])
 
 ##### tracks.elements.effects.slap
 
@@ -742,9 +780,11 @@ This is a special effect that makes the sound weird, time-stretched, stuttering.
 To get a sense of if, listen to the factory patch “Slap the Drums” of the
 Pulveriser.
 
+<!-- prettier-ignore -->
 - Type: number (integer 0-127)
 - Default: `0`
-- Controllable: yes (see [Controlling Numbers](#controlling-numbers))
+- Controllable: yes (see 
+  [[Controlling Numbers|Controlling Elements in a Composition Definition#controlling-numbers]])
 
 #### tracks.elements.timbre
 
@@ -762,13 +802,14 @@ The _timbre_ element is a JSON object with keys that correspond to the keys in
 the [[timbre tables|Timbres]] and values that rate how much this track sounds
 like this timbre on a scale from 0-127.
 
+<!-- prettier-ignore -->
 - Type: object
 - Required (no default)
 - Controllable: yes
   - Control the whole element using an object (see
-    [Controlling Objects](#controlling-objects))
+    [[Controlling Objects|Controlling Elements in a Composition Definition#controlling-objects]])
   - Control any specific timbre using numbers (see
-    [Controlling Numbers](#controlling-numbers))
+    [[Controlling Numbers|Controlling Elements in a Composition Definition#controlling-numbers]])
 
 💡 Basic examples: [[Fixed Timbres|Example Fixed Timbres]]
 
@@ -801,13 +842,14 @@ _sound_ element is a JSON object with keys that correspond to the keys in the
 table above and values that rate how much this track's sound type corresponds to
 the type on a scale from 0-127.
 
+<!-- prettier-ignore -->
 - Type: object
 - Required (no default)
 - Controllable: yes
   - Control the whole element using an object (see
-    [Controlling Objects](#controlling-objects))
+    [[Controlling Objects|Controlling Elements in a Composition Definition#controlling-objects]])
   - Control any sub-element using numbers (see
-    [Controlling Numbers](#controlling-numbers))
+    [[Controlling Numbers|Controlling Elements in a Composition Definition#controlling-numbers]])
 
 💡 Example: [[Controlling the Sound Type|Example Reason Controllable Sound]]
 
@@ -874,13 +916,14 @@ _type_ element is a JSON object with keys that correspond to the keys in the
 table above and values that rate how much this track corresponds to the type on
 a scale from 0-127.
 
+<!-- prettier-ignore -->
 - Type: object
 - Required (no default)
 - Controllable: yes
   - Control the whole element using an object (see
-    [Controlling Objects](#controlling-objects))
+    [[Controlling Objects|Controlling Elements in a Composition Definition#controlling-objects]])
   - Control any sub-element using numbers (see
-    [Controlling Numbers](#controlling-numbers))
+    [[Controlling Numbers|Controlling Elements in a Composition Definition#controlling-numbers]])
 
 💡 Basic Example: [[Synthesizer Pad|Example Type]]
 
@@ -912,13 +955,14 @@ on a scale from 0-127.
 Use value `null` or omit entirely for tracks that play drums, percussion, noise
 or sound effects.
 
+<!-- prettier-ignore -->
 - Type: object
 - Default: `"null"`
 - Controllable: yes
   - Control the whole element using an object (see
-    [Controlling Objects](#controlling-objects))
+    [[Controlling Objects|Controlling Elements in a Composition Definition#controlling-objects]])
   - Control any sub-element using numbers (see
-    [Controlling Numbers](#controlling-numbers))
+    [[Controlling Numbers|Controlling Elements in a Composition Definition#controlling-numbers]])
 
 #### tracks.elements.rhythm
 
@@ -958,13 +1002,14 @@ _rhythm_ element is a JSON object with keys that correspond to the keys in the
 table above and values that rate how much this track corresponds to the rhythm
 on a scale from 0-127.
 
+<!-- prettier-ignore -->
 - Type: object
 - Required (no default)
 - Controllable: yes
   - Control the whole element using an object (see
-    [Controlling Objects](#controlling-objects))
+    [[Controlling Objects|Controlling Elements in a Composition Definition#controlling-objects]])
   - Control any sub-element using numbers (see
-    [Controlling Numbers](#controlling-numbers))
+    [[Controlling Numbers|Controlling Elements in a Composition Definition#controlling-numbers]])
 
 #### tracks.elements.mood
 
@@ -1022,473 +1067,13 @@ _rhythm_ element is a JSON object with keys that correspond to the keys in the
 table above and values that rate how much this track corresponds to the rhythm
 on a scale from 0-127.
 
+<!-- prettier-ignore -->
 - Type: object
 - Required (no default)
 - Controllable: yes
   - Control the whole element using an object (see
-    [Controlling Objects](#controlling-objects))
+    [[Controlling Objects|Controlling Elements in a Composition Definition#controlling-objects]])
   - Control any sub-element using numbers (see
-    [Controlling Numbers](#controlling-numbers))
+    [[Controlling Numbers|Controlling Elements in a Composition Definition#controlling-numbers]])
 
 💡 Example: [[Mixed Moods|Example Mood]]
-
-# Controlling Elements
-
-For each track of your composition, you can define how Zapperment can take
-control of the music. This means Zapperment will be able to manipulate what the
-audience hears by turning the track's Combinator knobs and buttons.
-
-A combined set of these control settings is called a scene. Zapperment will come
-up with a new scene with every loop iteration. It uses artificial intelligence
-to come up with scenes it “thinks” will get a positive response from the
-audience, based from what it learned before. Every time a listener clicks the
-“boo” or “applause” button on the Zapperment website, Zapperment learns a bit
-more about what people like to hear and what they don't.
-
-Throughout the [reference section](#reference) above, there are already some
-examples how you can let Zapperment take control of the music:
-
-- Using
-  [tracks.playing](#-example-synth-lead-pad-bass-and-drums-playing-together) to
-  turn tracks on and off – the most important control
-- Using
-  [tracks.elements.brightness](#-example-controlling-a-synth-bass-filter-cutoff)
-  to make the sound duller or brighter
-- Using [tracks.elements.timbre](#-example-making-the-timbre-controllable) to
-  change the timbre of the track
-- Using [tracks.elements.sound](#-example-controlling-the-sound-type) to control
-  the sound type
-- Using [tracks.elements.type](#-advanced-example-controlling-drum-patterns) to
-  control drum or sequencer patterns
-
-Throughout the [reference section](#reference), you can see if something can be
-defined as controllable or not. Most track elements, as well as _playing_, are
-controllable.
-
-This section explains how to define controls in a more formal way than in the
-examples above.
-
-There are three different types of values that you can define as controllable:
-
-- Boolean – on/off switches with two possible values: `true` or `false`
-- Numbers – all controllable numbers are integers ranging from 0 to 127
-- Objects – JSON structures that contain one or more properties, which in turn
-  have one value each
-
-## Combinator Controls
-
-You can use up to 16 tracks in Reason to make up a Zapperment composition. Each
-track is one layer of sound that can contain anything, from drums, bass,
-synthesizer, samples, audio tracks, etc. Each of these tracks has one
-[Combinator](https://www.reasonstudios.com/en/reason/utilities/combinator)
-device. Each Combinator device has four rotary knobs and four buttons that can
-be freely assigned to control any parameter of the synthesizers, effects,
-players or other devices contained in the track's combinator.
-
-In your Zapperment composition definition JSON file, you can then assign these
-rotary knobs and buttons freely to track elements. This means Zapperment has up
-to 128 ways of controlling your music, eight for each track.
-
-[[/images/rotaries-and-buttons.png|Combinator Rotary Knobs and Buttons]]
-
-To make a track element controllable, in the JSON code, instead of denoting the
-fixed value for an element, write an object instead, where the first key is
-`control`, with the value set corresponding to the name of the control:
-
-| Name          | Control value |
-| ------------- | ------------- |
-| Button 1      | `"button1"`   |
-| Button 2      | `"button2"`   |
-| Button 3      | `"button3"`   |
-| Button 4      | `"button4"`   |
-| Rotary Knob 1 | `"rotary1"`   |
-| Rotary Knob 2 | `"rotary2"`   |
-| Rotary Knob 3 | `"rotary3"`   |
-| Rotary Knob 4 | `"rotary4"`   |
-
-### Rotary Knobs
-
-To make an element controllable through a rotary knob, specify an object with a
-property `control` and value set to `rotary1`, `rotary2`, `rotary3` or
-`rotary4`, followed by `min` and `max` properties:
-
-```json
-{
-  "control": "rotary1",
-  "min": 0,
-  "max": 127
-}
-```
-
-The values of the _min_ and _max_ properties are the values of the track element
-that you would otherwise use if you were specifying fixed element values (see
-example below). The values in most cases will be integer numbers from 0 to 127
-(see [Controlling Numbers](#controlling-numbers)), but can also be strings ( see
-[Controlling Strings](#controlling-strings)) or booleans
-([Controlling Booleans](#controlling-booleans)), in some exceptional cases.
-
-The values describe how the element will be set:
-
-- _min_: at rotary position 0 (knob turned all the way down)
-- _max_: at rotary position 127 (knob turned all the way up)
-
-💡 See
-[Example: Controlling a Synth Bass Filter Cutoff](#-example-controlling-a-synth-bass-filter-cutoff)
-
-#### Using Value Objects Instead of Numbers for Rotary Knobs
-
-In some cases, you may have configured a Combinator rotary knob to change
-something drastically from one value to another, in a non-linear way.
-
-A typical case of this is assigning a rotary to the pattern selection of a
-sequencer. Depending on the position of the rotary, a different pattern is
-playing, which may result in different settings for
-[pitch](#trackselementspitch), [type](#trackselementstype),
-[texture](#trackselementsrhythm) or [mood](#trackselementsmood).
-
-In these cases, you don't want Zapperment to freely choose to turn the knob
-between 0 and 127. Instead, you want to tell Zapperment which exact values is
-may select using the rotary.
-
-You do this by using numerical values from 0 to 127 as keys for the control
-object instead of _min_ and _max_, like this, for example:
-
-```json
-{
-  "control": "rotary1",
-  "0": 120,
-  "63": 20,
-  "127": 56
-}
-```
-
-💡 See
-[Advanced Example: Controlling Drum Patterns](#-advanced-example-controlling-drum-patterns)
-
-##### 💡 Tip
-
-A great rack extension you can use to fully utilize the power of this feature is
-the
-[CV Mutant Signal Shaper](https://www.reasonstudios.com/shop/rack-extension/cv-mutant/).
-This highly recommended devices lets you create tracks with rotary knobs with
-entirely different settings for any number of synth parameters across the range
-from 0 to 127.
-
-### Buttons
-
-To make an element controllable through a button, specify an object with a
-property `control` set to `button1`, `button2`, `button3` or `button4`, followed
-by `off` and `on? properties:
-
-```json
-{
-  "control": "button2",
-  "off": 0,
-  "on": 127
-}
-```
-
-The values of the _on_ and _off_ properties are the values of the track element
-that you would otherwise use if you were specifying fixed element values (see
-example below). The values in most cases will be integer numbers from 0 to 127
-(see [Controlling Numbers](#controlling-numbers)), but can also be objects ( see
-[Controlling Strings](#controlling-strings)) or booleans
-([Controlling Booleans](#controlling-booleans)), in some exceptional cases.
-
-The values describe how the element will be set:
-
-- _off_: when the button is turned off
-- _max_: when the button is turned on
-
-Button controls work the same way that [rotary knob controls](#rotary-knobs)
-work, the only difference is that instead of a range of values from minimum and
-maximum, you only have two values of off and on.
-
-## Controlling Numbers
-
-Numbers are the most common types of values used to give Zapperment control over
-the track elements. When we talk of numbers in this documentation, we always
-talk about integers from 0 to 127. See [[Value Scale from 0 to 127]] for an
-explanation (“Huh? Why not 0-100?”) and a reference table.
-
-Defining controllable number elements is done by replacing the fixed number
-value with an object.
-
-There are two ways of defining this object:
-
-### Controlling Numbers with Min and Max
-
-You can control a number with an object that has _min_ and _max_ properties, for
-example:
-
-```json
-{
-  "control": "rotary1",
-  "min": 0,
-  "max": 127
-}
-```
-
-In this case, we tell Zapperment that when it turns the rotary knob all the way
-down, it produces a value of 0 for whatever track element this is controlling.
-When it turns the knob all the way up, it will produce a full value of 0.
-Zapperment will use the full range of the rotary, setting any value from 0
-to 127.
-
-### Controlling Numbers with Value Objects
-
-Sometimes, you don't want Zapperment to use the full range of the rotary knob,
-but rather tell it: “You can turn the knob to this, this and that value.” This
-makes sense, for example, for selecting sequencer patterns, or restricting the
-freedom of Zapperment to take control to some specific values that make the most
-artistic sense to you.
-
-In these cases, instead of _min_ and _max_, you use the values you want to allow
-Zapperment to use as object keys. Note that object keys in JSON cannot be
-numbers, so in this case, put then in quotes.
-
-Example:
-
-```json
-{
-  "control": "rotary1",
-  "0": 0,
-  "127": 127
-}
-```
-
-With this example, Zapperment will not set the rotary anywhere from zero to
-full, but only ever set to to zero **or** full, with nothing in between.
-
-## Controlling Objects
-
-Many track elements are split up into sub-elements, where each sub-element is
-optional and can have a number value from 0 to 127.
-
-These elements are denoted in JSON as objects with number values, like this:
-
-```
-{
-  ELEMENT_NAME: {
-    SUB_ELEMENT_NAME: VALUE
-  }
-}
-```
-
-- `ELEMENT_NAME` can be the name of any of these track elements:
-
-  - [pitch](#trackselementspitch)
-  - [pan](#trackselementspan)
-  - [effects](#trackselementseffects)
-  - [timbre](#trackselementstimbre)
-  - [sound](#trackselementssound)
-  - [type](#trackselementstype)
-  - [texture](#trackselementstexture)
-  - [rhythm](#trackselementsrhythm)
-  - [mood](#trackselementsmood)
-
-- `SUB_ELEMENT_NAME` can be any sub-element of the track elements listed above
-
-- `VALUE` is an integer from 0 to 127 (or a note name string for
-  [pitch](#trackselementspitch))
-
-Instead of denoting the control object with the sub-elements directly, we can
-use a control object to switch between sub-element objects:
-
-```
-{
-  ELEMENT_NAME: {
-    "control": CONTROL_NAME,
-    CONTROL_STATE_NAME: {
-      SUB_ELEMENT_NAME: VALUE
-    }
-  }
-}
-```
-
-- `CONTROL_NAME` can be the name of a [Rotary Knob](#rotary-knobs) or
-  [Button](#buttons) control:
-
-  - `"rotary1"`
-  - `"rotary2"`
-  - `"rotary3"`
-  - `"rotary4"`
-  - `"button1"`
-  - `"button2"`
-  - `"button3"`
-  - `"button4"`
-
-- `CONTROL_STATE` can be the name of the button's or rotary knob's state:
-
-  - Rotary knobs: number value as string from `"0"` to `"127"`
-  - Buttons: `"on"` / `"off"`
-
-### Limitations
-
-- You cannot use `min` and `max` for rotary knob controls
-- You cannot nest number controls in object controls – if you use an object
-  control, the sub-elements must be fixed values
-
-##### 💡 Example: Mood Button
-
-After this formal definition, let's take, for example the
-[mood](#trackselementsmood) element, to see how this is used in the real world.
-Here's how you might describe a quiet, relaxed track, for example a warm
-synthesizer pad playing chords:
-
-```json
-{
-  "mood": {
-    "relaxed": 127,
-    "peaceful": 127
-  }
-}
-```
-
-Here's how you would describe a track with an intense rhythm and driving groove:
-
-```json
-{
-  "type": {
-    "agitated": 127,
-    "busy": 127
-  }
-}
-```
-
-Let's say you want to assign a Combinator button to switch between moods. For
-example, the button turns on a
-[Alligator](https://www.reasonstudios.com/en/reason/effects/alligator) effect
-that adds an intense rhythm to the pad – switching the button now switches from
-mood “relaxed / peaceful” to “agitated / busy” by letting the 'gator loose on
-the pad!
-
-How do we describe to Zapperment what happens when it pushes the button?
-
-In the section [Controlling Numbers](#controlling-numbers), we've seen that we
-can replace most number values with control objects to specify how Zapperment
-can take control and make variations of the value.
-
-Just using number control, to change the _type_ element depending on a button
-being activated, the JSON code looks like this:
-
-```json
-{
-  "mood": {
-    "relaxed": {
-      "control": "button2",
-      "on": 0,
-      "off": 127
-    },
-    "peaceful": {
-      "control": "button2",
-      "on": 0,
-      "off": 127
-    },
-    "agitated": {
-      "control": "button2",
-      "on": 127,
-      "off": 0
-    },
-    "busy": {
-      "control": "button2",
-      "on": 127,
-      "off": 0
-    }
-  }
-}
-```
-
-Wow – that's a lot of JSON code to write. It is also increasingly harder to
-understand for human readers the more sub-elements you include.
-
-Luckily, you can shorthand this by replacing the whole sub-elements object with
-a control object, like this:
-
-```json
-{
-  "mood": {
-    "control": "button2",
-    "off": {
-      "relaxed": 127,
-      "peaceful": 127
-    },
-    "on": {
-      "agitated": 127,
-      "busy": 127
-    }
-  }
-}
-```
-
-This is more concise and easier to understand. Note that this actually just a
-short-hand to make life easier for you, the author of the Zapperment track
-definition. To Zapperment's algorithms, both versions have the same effect.
-
-## Controlling Booleans
-
-Buttons or rotary knobs can be used to control boolean values. A boolean value
-in JSON means the value is either `true` or `false` (note that there are no
-quotes around the values here).
-
-There currently is only one part of the track definition that allows controlling
-a boolean value: [tracks.playing](#tracksplaying).
-
-A boolean value is used here because it would make no sense to use a number – a
-track is either playing or not playing, it cannot be playing just a little.
-
-While it is possible to control a boolean value with a rotary knob, it makes
-more sense to use a button:
-
-- Button on – value `true`
-- Button off – value `false`
-
-By convention, _playing_ is controlled by button 1. You _can_ assign another
-button or rotary to _playing_, but it is not recommended.
-
-<!-- prettier-ignore -->
-For code examples, take a look at the example of
-[[Synth Lead, Pad, Bass and Drums Playing Together|Example Reason Tracks Playing]] in Reason.
-
-## Controlling Strings
-
-Buttons or rotary knobs can be used to control string values. A string value in
-JSON means a sequence of characters surrounded by double quotes.
-
-There currently is only one part of the track definition that allows controlling
-a string value: [tracks.pitch](#trackselementspitch), to be more precise, its
-sub-elements _min_ and _max_.
-
-You can only use the value objects notation for controlling strings, i.e. tell
-Zapperment at which rotary knob position it can expect which string.
-
-Using a rotary:
-
-```json
-{
-  "control": "rotary1",
-  "0": "C3",
-  "127": "D3"
-}
-```
-
-Using a button:
-
-```json
-{
-  "control": "button2",
-  "off": "C3",
-  "on": "D3"
-}
-```
-
-# Version History
-
-The version of this document, the Zapperment track definition specification,
-relates to versions of the Zapperment software.
-
-| Version | Description                                                                                                                                         |
-| ------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0.2.0   | Initial release – in previous versions, there was no way of specifying a composition definition                                                     |
-| 0.2.2   | Renaming: what was previously called a Zapperment track is now called a composition, and what was previously called a channel is now called a track |
-| 0.2.3   | Syntax for controlled elements is different: flat object with a “control” property                                                                  |

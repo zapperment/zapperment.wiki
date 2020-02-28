@@ -6,6 +6,7 @@ compositions.
 - [[Running Zapperment on a Mac]]
 - [[Demo Compositions]]
 - [[Zapperment Composition Definition]]
+- [[Controlling Elements in a Composition Definition]]
 
 Helper pages for composition definition authors:
 
