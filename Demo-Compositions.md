@@ -4,6 +4,15 @@ out Zapperment and learn how to author your own Zapperment compositions.
 If you attribute the author, you can even reuse these files to create your own
 compositions as you see fit (see [License](#license) below).
 
+# Contents
+
+<details><summary>show</summary>
+
+- [How to Use](#how-to-use)
+- [Compositions](#compositions)
+
+</details>
+
 # How to Use
 
 Follow this guide to set up Zapperment on a Mac computer:
