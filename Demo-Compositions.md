@@ -9,7 +9,9 @@ compositions as you see fit (see [License](#license) below).
 <details><summary>show</summary>
 
 - [How to Use](#how-to-use)
-- [Compositions](#compositions)
+- [Reason Compositions](#reason-compositions)
+- [Ableton Live Compositions](#ableton-live-compositions)
+- [License](#license)
 
 </details>
 
