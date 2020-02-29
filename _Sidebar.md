@@ -3,6 +3,7 @@
 **Sections**
 
 - [[Running Zapperment on a Mac]]
+- [[Using Zapperment with Ableton Live]]
 - [[Demo Compositions]]
 - [[Zapperment Composition Definition]]
 - [[Controlling Elements in a Composition Definition]]
