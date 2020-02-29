@@ -814,8 +814,8 @@ like this timbre on a scale from 0-127.
 
 💡 Basic examples: [[Fixed Timbres|Example Fixed Timbres]]
 
-💡 Advanced example: [[Making the Timbre Controllable|Example Reason
-Controllable Timbre]]
+<!-- prettier-ignore -->
+💡 Advanced example: [[Making the Timbre Controllable|Example Reason Controllable Timbre]]
 
 #### tracks.elements.sound
 
