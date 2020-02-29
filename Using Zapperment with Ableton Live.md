@@ -24,4 +24,4 @@ Make sure you:
 
 In the upper right-hand corner of the main window of Live, make sure *Ext* is turned on:
 
-[[/images/ableton-live-preferences.png|MIDI preferences in Ableton Live]]
+[[/images/ableton-live-ext.png|Ext button in Ableton Live]]
