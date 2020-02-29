@@ -6,7 +6,7 @@ You can download a zip file containing the control surface here:
 
 The zip file contains a directory _Zapperment_ which you can copy over to the
 _MIDI Remote Scripts_ directory of your local installation of Ableton Live.
-Where this directory is located depends on your systen, please refer to the
+Where this directory is located depends on your system, please refer to the
 [Ableton Knowledge Base](https://help.ableton.com/hc/articles/209072009-Installing-Third-Party-Control-Surfaces)
 for details.
 
