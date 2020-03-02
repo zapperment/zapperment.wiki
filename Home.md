@@ -15,3 +15,8 @@ Helper pages for composition definition authors:
 - [[Note Names]]
 - [[Timbres]]
 - [[Value Scale from 0 to 127]]
+
+Developer guide pages:
+
+- [[Testing the Machine Learning Algorithms]]
+

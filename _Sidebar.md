@@ -14,3 +14,8 @@
 - [[Note Names]]
 - [[Timbres]]
 - [[Value Scale from 0 to 127]]
+
+**Developer Guide**
+
+- [[Testing the Machine Learning Algorithms]]
+
