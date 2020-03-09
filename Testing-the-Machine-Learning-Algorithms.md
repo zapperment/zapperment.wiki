@@ -125,12 +125,15 @@ yarn run_test --select-training 'reference&&!1583060260481' --select-input 15830
 # Data Selection Expressions
 
 Most model test utility scripts allow you to specify which data to work with
-using data selection expressions. These are boolean expressions build out of
+using data selection expressions. These are boolean expressions built out of
 tags, IDs, operators and parentheses.
+
+* **Tags** – specify a tag as a lower-case string to select a group of data (see section [Reference Data Tags](#reference-data-tags)
+* **IDs** – specify the ID of a database entry as an integer number (hint: you can list database entries by using the test script [run_test]()
 
 💡 **Examples**
 
-Print data item with ID `1583653692169` to the console in CSV format:
+Print data item with ID `1583653692169`:
 
 ```
 yarn export_data --select 1583653692169
