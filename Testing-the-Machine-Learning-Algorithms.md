@@ -7,6 +7,21 @@ This allows developers to optimize the ML algorithms in a controlled environment
 with fixed testing data instead of having to create test data themselves and run
 the whole Zapperment software for testing.
 
+# Contents
+
+<details><summary>show</summary>
+
+- [Prerequisites](#prerequisites)
+- [Configuration](#configuration)
+  - [ZAPPERMENT_DATABASE_URL](#zapperment_database_url)
+- [Reference Data Tags](#reference-data-tags)
+- [Test Utility Script `export_data`](#test-utility-script-export_data)
+  - [Exporting to a File](#exporting-to-a-file)
+- [Test Utility Script `run_test`](#test-utility-script-run_test)
+- [Data Selection Expressions](#data-selection-expressions)
+
+</details>
+
 # Prerequisites
 
 Make sure you have the following installed on your computer:
@@ -135,7 +150,7 @@ tags, IDs, operators and parentheses.
   [export_data](#test-utility-script-export_data))
 - **“And”** – use the operator `&&` to combine arguments to select data that
   matches all of the specified arguments (example: `ref1&&bad`)
-- **“Or”** – use the operator `&&` to combine arguments to select data that
+- **“Or”** – use the operator `||` to combine arguments to select data that
   matches at least one of the specified arguments (example: `good||vgood`)
 - **“Not”** – use the operator `!` to negate an argument and select data that
   does not match the specified argument (example: `!vbad`)
