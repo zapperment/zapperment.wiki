@@ -107,8 +107,8 @@ To specify the data item to run against, specify a
 
 💡 **Examples**
 
-Train a neural network with reference data partition 1 and run it with
-reference data partition 2:
+Train a neural network with reference data partition 1 and run it with reference
+data partition 2:
 
 ```
 yarn run_test --select-training ref1 --select-input ref2
@@ -128,8 +128,24 @@ Most model test utility scripts allow you to specify which data to work with
 using data selection expressions. These are boolean expressions built out of
 tags, IDs, operators and parentheses.
 
-* **Tags** – specify a tag as a lower-case string to select a group of data (see section [Reference Data Tags](#reference-data-tags)
-* **IDs** – specify the ID of a database entry as an integer number (hint: you can list database entries by using the test script [run_test]()
+- **Tags** – specify a tag as a lower-case string to select a group of data (see
+  section [Reference Data Tags](#reference-data-tags))
+- **IDs** – specify the ID of a database entry as an integer number (hint: you
+  can list database entries by using the test script
+  [export_data](#test-utility-script-export_data))
+- **“And”** – use the operator `&&` to combine arguments to select data that
+  matches all of the specified arguments (example: `ref1&&bad`)
+- **“Or”** – use the operator `&&` to combine arguments to select data that
+  matches at least one of the specified arguments (example: `good||vgood`)
+- **“Not”** – use the operator `!` to negate an argument and select data that
+  does not match the specified argument (example: `!vbad`)
+- **Parentheses** – use parentheses (`()`) to group expressions (example:
+  `(good||vgood)&&(ref1||ref2)`)
+
+⚠️ **Caveat:** Use Single Quotes
+
+If your expression is not just one simple tag or ID, you need to wrap the expression
+in single quotes, otherwise you will get an error
 
 💡 **Examples**
 
@@ -149,4 +165,10 @@ Print all data tagged with `good` or `bad`:
 
 ```
 yarn export_data --select 'good||bad'
+```
+
+Print data tagged with `good` or `vgood`, and also tagged with `ref1` or `ref2`:
+
+```
+yarn export_data --select '(good||vgood)&&(ref1||ref2)'
 ```
